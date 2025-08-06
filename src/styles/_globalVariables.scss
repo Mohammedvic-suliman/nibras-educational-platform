@@ -1,0 +1,30 @@
+$primary-color: #0072ff;
+$secondary-color: #1fc675;
+$text-color: #333;
+$light-gray: #f5f5f5;
+$white: #ffffff;
+$dark-gray: #777;
+$glass-bg: rgba(255, 255, 255, 0.15);
+$glass-border: 1px solid rgba(255, 255, 255, 0.18);
+$dark: #333;
+$gray: #777;
+$error-color: #ff4757;
+
+$font-family-base: 'Tajawal', sans-serif;
+
+$primary-gradient: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 10%) 100%);
+$sidebar-gradient: linear-gradient(to bottom, $primary-color, $secondary-color);
+$dark-bg-primary: #121212;
+$dark-bg-secondary: #1e1e1e;
+$dark-bg-tertiary: #2d2d2d;
+$dark-bg-sidebar: #1a1a1a;
+$dark-text-primary: #ffffff;
+$dark-text-secondary: #e0e0e0;
+$dark-text-tertiary: rgba(255, 255, 255, 0.8);
+$dark-border-color: #444;
+$dark-divider-color: #444;
+$dark-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+$dark-dropdown-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+$dark-hover-bg: rgba(255, 255, 255, 0.1);
+$dark-switch-bg: #444;
+$dark-switch-handle: #666;

@@ -1,0 +1,471 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.library-container {
+  padding: 2rem;
+  font-family: $font-family-base;
+
+  .library-header {
+    margin-bottom: 2rem;
+    text-align: center;
+
+    h2 {
+      color: $primary-color;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: $dark-gray;
+      font-size: 1rem;
+    }
+  }
+
+  .library-controls {
+    margin-bottom: 2rem;
+
+    .search-bar {
+      position: relative;
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+
+      .search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $dark-gray;
+      }
+
+      input {
+        width: 100%;
+        padding: 0.8rem 1rem 0.8rem 2.5rem;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        font-size: 1rem;
+        transition: all 0.3s;
+
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+          box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        }
+      }
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      align-items: center;
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .filter-label {
+          font-size: 0.9rem;
+          color: $dark-gray;
+          display: flex;
+          align-items: center;
+          gap: 0.3rem;
+        }
+
+        .filter-btn {
+          padding: 0.5rem 1rem;
+          background-color: $light-gray;
+          border: none;
+          border-radius: 20px;
+          cursor: pointer;
+          font-size: 0.9rem;
+          transition: all 0.2s;
+
+          &:hover {
+            background-color: darken($light-gray, 5%);
+          }
+
+          &.active {
+            background-color: $primary-color;
+            color: white;
+          }
+        }
+
+        select {
+          padding: 0.5rem 1rem;
+          border: 1px solid #ddd;
+          border-radius: 20px;
+          background-color: white;
+          cursor: pointer;
+          font-size: 0.9rem;
+          transition: all 0.2s;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+  }
+
+  .materials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+
+    .material-card {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .material-image {
+        position: relative;
+        height: 180px;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform 0.5s;
+        }
+
+        &:hover img {
+          transform: scale(1.05);
+        }
+
+        .new-badge, .featured-badge {
+          position: absolute;
+          top: 10px;
+          padding: 0.3rem 0.8rem;
+          border-radius: 20px;
+          font-size: 0.7rem;
+          font-weight: 600;
+        }
+
+        .new-badge {
+          right: 10px;
+          background-color: #1fc675;
+          color: white;
+        }
+
+        .featured-badge {
+          right: 10px;
+          background-color: #ff9f43;
+          color: white;
+        }
+
+        .price-tag {
+          position: absolute;
+          bottom: 10px;
+          left: 10px;
+          background-color: rgba(0, 0, 0, 0.7);
+          color: white;
+          padding: 0.3rem 0.8rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          display: flex;
+          align-items: center;
+          gap: 0.3rem;
+        }
+      }
+
+      .material-info {
+        padding: 1.2rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        .material-type {
+          font-size: 0.8rem;
+          color: $primary-color;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+        }
+
+        .material-title {
+          margin: 0 0 0.5rem;
+          font-size: 1.1rem;
+          color: $text-color;
+          line-height: 1.4;
+        }
+
+        .material-author {
+          margin: 0 0 1rem;
+          font-size: 0.85rem;
+          color: $dark-gray;
+        }
+
+        .material-meta {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: auto;
+
+          .category-badge {
+            background-color: $light-gray;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: $dark-gray;
+          }
+
+          .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.85rem;
+            color: $dark-gray;
+
+            .star-icon {
+              color: #ff9f43;
+            }
+          }
+        }
+
+        .material-actions {
+          display: flex;
+          gap: 0.5rem;
+          margin-top: 1rem;
+
+          button {
+            flex: 1;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            transition: all 0.2s;
+
+            &.download-btn {
+              background-color: rgba($primary-color, 0.1);
+              color: $primary-color;
+
+              &:hover {
+                background-color: rgba($primary-color, 0.2);
+              }
+            }
+
+            &.purchase-btn {
+              background-color: rgba(#ff9f43, 0.1);
+              color: #ff9f43;
+
+              &:hover {
+                background-color: rgba(#ff9f43, 0.2);
+              }
+            }
+
+            &.preview-btn {
+              background-color: rgba($dark-gray, 0.1);
+              color: $dark-gray;
+
+              &:hover {
+                background-color: rgba($dark-gray, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      background-color: $light-gray;
+      border-radius: 12px;
+
+      p {
+        margin-bottom: 1rem;
+        color: $dark-gray;
+      }
+
+      .reset-filters {
+        padding: 0.6rem 1.2rem;
+        background-color: $primary-color;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: darken($primary-color, 10%);
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .library-container {
+    .library-header {
+      h2 {
+        color: $secondary-color;
+      }
+
+      p {
+        color: $dark-text-secondary;
+      }
+    }
+
+    .library-controls {
+      .search-bar {
+        input {
+          background-color: $dark-bg-secondary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+
+          &:focus {
+            border-color: $secondary-color;
+            box-shadow: 0 0 0 3px rgba($secondary-color, 0.1);
+          }
+        }
+
+        .search-icon {
+          color: $dark-text-secondary;
+        }
+      }
+
+      .filter-controls {
+        .filter-group {
+          .filter-btn {
+            background-color: $dark-bg-secondary;
+            color: $dark-text-secondary;
+
+            &:hover {
+              background-color: lighten($dark-bg-secondary, 5%);
+            }
+
+            &.active {
+              background-color: $secondary-color;
+              color: white;
+            }
+          }
+
+          select {
+            background-color: $dark-bg-secondary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+          }
+        }
+      }
+    }
+
+    .materials-grid {
+      .material-card {
+        background-color: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+
+        .material-info {
+          .material-type {
+            color: $secondary-color;
+          }
+
+          .material-title {
+            color: $dark-text-primary;
+          }
+
+          .material-author {
+            color: $dark-text-secondary;
+          }
+
+          .material-meta {
+            .category-badge {
+              background-color: $dark-bg-secondary;
+              color: $dark-text-secondary;
+            }
+
+            .rating {
+              color: $dark-text-secondary;
+            }
+          }
+
+          .material-actions {
+            button {
+              &.download-btn {
+                background-color: rgba($secondary-color, 0.1);
+                color: $secondary-color;
+
+                &:hover {
+                  background-color: rgba($secondary-color, 0.2);
+                }
+              }
+
+              &.purchase-btn {
+                background-color: rgba(#ff9f43, 0.1);
+                color: #ff9f43;
+
+                &:hover {
+                  background-color: rgba(#ff9f43, 0.2);
+                }
+              }
+
+              &.preview-btn {
+                background-color: rgba($dark-text-secondary, 0.1);
+                color: $dark-text-secondary;
+
+                &:hover {
+                  background-color: rgba($dark-text-secondary, 0.2);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .no-results {
+        background-color: $dark-bg-secondary;
+
+        p {
+          color: $dark-text-secondary;
+        }
+
+        .reset-filters {
+          background-color: $secondary-color;
+
+          &:hover {
+            background-color: darken($secondary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Styles
+@media (max-width: 768px) {
+  .library-container {
+    padding: 1rem;
+
+    .filter-controls {
+      flex-direction: column;
+      align-items: flex-start !important;
+      gap: 1rem !important;
+
+      .filter-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .materials-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

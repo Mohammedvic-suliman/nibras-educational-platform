@@ -1,0 +1,568 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.academic-dashboard {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  font-family: $font-family-base;
+
+  /* بطاقات الإحصائيات */
+  .stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+
+        .stat-icon-container {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          background: rgba(var(--accent), 0.1);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--accent);
+
+          .stat-icon {
+            font-size: 1.5rem;
+          }
+        }
+
+        .stat-trend {
+          font-size: 0.875rem;
+          font-weight: 600;
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+
+          &[data-trend="up"] {
+            background: rgba($secondary-color, 0.1);
+            color: $secondary-color;
+          }
+
+          &[data-trend="down"] {
+            background: rgba($error-color, 0.1);
+            color: $error-color;
+          }
+        }
+      }
+
+      .card-body {
+        .stat-title {
+          font-size: 0.9375rem;
+          color: $gray;
+          font-weight: 500;
+          margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+          font-size: 2rem;
+          font-weight: 700;
+          color: $dark;
+          line-height: 1;
+          margin-bottom: 0.25rem;
+
+          .unit {
+            font-size: 1rem;
+            font-weight: 400;
+            color: $gray;
+            margin-right: 0.25rem;
+          }
+        }
+
+        .stat-desc {
+          font-size: 0.8125rem;
+          color: $gray;
+          margin: 0;
+        }
+      }
+
+      .card-wave {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 100px;
+        height: 60px;
+        background: radial-gradient(circle at 70% 70%, rgba(var(--accent), 0.1) 0%, transparent 70%);
+        opacity: 0.6;
+      }
+    }
+  }
+
+  /* الجدول الأكاديمي */
+  .academic-table-container {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+
+    .table-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      .table-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: $dark;
+        margin: 0;
+      }
+
+      .table-filters {
+        display: flex;
+        gap: 0.5rem;
+
+        .filter-btn {
+          padding: 0.5rem 1rem;
+          border-radius: 8px;
+          border: none;
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+          font-size: 0.8125rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+
+          &.active {
+            background: $primary-color;
+            color: white;
+          }
+
+          &:hover:not(.active) {
+            background: rgba($primary-color, 0.2);
+          }
+        }
+      }
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .academic-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      min-width: 900px;
+
+      thead {
+        background: rgba(0, 0, 0, 0.02);
+
+        tr {
+          th {
+            padding: 1rem 1.25rem;
+            text-align: right;
+            font-weight: 600;
+            color: $gray;
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+
+            &.type-header { width: 150px; }
+            &.content-header { min-width: 300px; }
+            &.meta-header { width: 200px; }
+            &.status-header { width: 150px; }
+            &.action-header { width: 150px; }
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          transition: background 0.2s ease;
+          border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+
+          &:hover {
+            background: rgba($primary-color, 0.03);
+          }
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          td {
+            padding: 1rem 1.25rem;
+            vertical-align: middle;
+          }
+
+          /* أنماط أنواع الصفوف */
+          &.exam-row {
+            .type-indicator {
+              background: rgba(79, 70, 229, 0.1);
+              color: #4f46e5;
+            }
+          }
+
+          &.alert-row {
+            .type-indicator {
+              background: rgba(217, 70, 239, 0.1);
+              color: #d946ef;
+            }
+          }
+
+          &.course-row {
+            .type-indicator {
+              background: rgba(16, 185, 129, 0.1);
+              color: #10b981;
+            }
+          }
+        }
+      }
+
+      .type-cell {
+        .type-indicator {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.5rem;
+          padding: 0.5rem 0.75rem;
+          border-radius: 8px;
+          font-size: 0.8125rem;
+          font-weight: 500;
+
+          svg {
+            font-size: 1rem;
+          }
+        }
+      }
+
+      .content-cell {
+        .content-wrapper {
+          .item-title {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: $dark;
+            margin: 0 0 0.25rem;
+          }
+
+          .item-meta {
+            font-size: 0.8125rem;
+            color: $gray;
+            margin: 0;
+          }
+        }
+      }
+
+      .meta-cell {
+        .course-tag {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.875rem;
+          color: $dark-gray;
+
+          .course-icon {
+            color: $primary-color;
+          }
+        }
+
+        .progress-tracker {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .progress-bar {
+            flex: 1;
+            height: 6px;
+            background: rgba($secondary-color, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+
+            .progress-fill {
+              height: 100%;
+              background: $secondary-color;
+              border-radius: 3px;
+              transition: width 0.5s ease;
+            }
+          }
+
+          .progress-value {
+            font-size: 0.75rem;
+            color: $gray;
+            width: 40px;
+          }
+        }
+      }
+
+      .status-cell {
+        .status-badge {
+          display: inline-block;
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 500;
+
+          &.active {
+            background: rgba($secondary-color, 0.1);
+            color: $secondary-color;
+          }
+
+          &.pending {
+            background: rgba($primary-color, 0.1);
+            color: $primary-color;
+          }
+        }
+
+        .time-display {
+          display: flex;
+          flex-direction: column;
+          gap: 0.25rem;
+
+          .date {
+            font-size: 0.8125rem;
+            color: $dark;
+            font-weight: 500;
+          }
+
+          .time {
+            font-size: 0.75rem;
+            color: $gray;
+          }
+        }
+      }
+
+      .action-cell {
+        .action-buttons {
+          display: flex;
+          gap: 0.5rem;
+
+          .main-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+              opacity: 0.9;
+              transform: translateY(-1px);
+            }
+          }
+
+          .menu-action {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            border: none;
+            background: rgba(0, 0, 0, 0.05);
+            color: $gray;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+              background: rgba(0, 0, 0, 0.1);
+            }
+          }
+        }
+      }
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+      .rows-counter {
+        font-size: 0.8125rem;
+        color: $gray;
+      }
+
+      .view-all-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        background: none;
+        border: none;
+        color: $primary-color;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        &:hover {
+          color: darken($primary-color, 10%);
+        }
+
+        .chevron-icon {
+          transition: transform 0.2s ease;
+        }
+
+        &:hover .chevron-icon {
+          transform: translateX(3px);
+        }
+      }
+    }
+  }
+}
+
+/* أنماط الوضع الليلي */
+.dark-mode {
+  .academic-dashboard {
+    .stats-container .stat-card,
+    .academic-table-container {
+      background: $dark-bg-tertiary;
+      border-color: $dark-border-color;
+      box-shadow: $dark-shadow;
+    }
+
+    .stat-card {
+      .card-body {
+        .stat-title {
+          color: $dark-text-secondary;
+        }
+
+        .stat-value {
+          color: $dark-text-primary;
+        }
+
+        .stat-desc {
+          color: $dark-text-tertiary;
+        }
+      }
+    }
+
+    .academic-table-container {
+      .table-controls {
+        .table-title {
+          color: $dark-text-primary;
+        }
+
+        .table-filters {
+          .filter-btn {
+            background: rgba($primary-color, 0.2);
+            color: $primary-color;
+
+            &.active {
+              background: $primary-color;
+              color: white;
+            }
+
+            &:hover:not(.active) {
+              background: rgba($primary-color, 0.3);
+            }
+          }
+        }
+      }
+
+      .table-wrapper {
+        border-color: $dark-border-color;
+      }
+
+      .academic-table {
+        thead {
+          background: $dark-bg-secondary;
+
+          tr th {
+            color: $dark-text-secondary;
+            border-bottom-color: $dark-border-color;
+          }
+        }
+
+        tbody {
+          tr {
+            border-bottom-color: $dark-border-color;
+
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+
+            td {
+              .item-title {
+                color: $dark-text-primary;
+              }
+
+              .item-meta {
+                color: $dark-text-tertiary;
+              }
+
+              .course-tag {
+                color: $dark-text-secondary;
+              }
+            }
+          }
+        }
+      }
+
+      .table-footer {
+        border-top-color: $dark-border-color;
+
+        .rows-counter {
+          color: $dark-text-tertiary;
+        }
+      }
+    }
+  }
+}
+
+/* التجاوبية */
+@media (max-width: 1200px) {
+  .academic-dashboard {
+    padding: 1rem;
+
+    .stats-container {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .academic-dashboard {
+    .academic-table-container {
+      padding: 1rem;
+
+      .table-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .academic-table {
+        min-width: 700px;
+
+        thead tr th,
+        tbody tr td {
+          padding: 0.75rem;
+        }
+      }
+    }
+  }
+}

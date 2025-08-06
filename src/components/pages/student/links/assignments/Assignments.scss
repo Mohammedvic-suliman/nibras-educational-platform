@@ -1,0 +1,537 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.assignments-container {
+  padding: 2rem;
+  height: 100%;
+  overflow-y: auto;
+
+  .assignments-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    h1 {
+      color: $primary-color;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.8rem;
+    }
+
+    .assignments-tabs {
+      display: flex;
+      border-bottom: 1px solid $light-gray;
+      overflow-x: auto;
+      padding-bottom: 2px;
+
+      .tab-btn {
+        border: none;
+        background: transparent;
+        padding: 0.75rem 1.5rem;
+        cursor: pointer;
+        font-weight: 500;
+        color: $gray;
+        position: relative;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+
+        &.active {
+          color: $primary-color;
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: $primary-color;
+            border-radius: 3px 3px 0 0;
+          }
+        }
+
+        &:hover:not(.active) {
+          color: $dark;
+        }
+      }
+    }
+  }
+
+  .assignments-content {
+    .assignments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      .assignment-card {
+        background: $white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: all 0.3s ease;
+
+        &:hover {
+          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        &.expanded {
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .assignment-main {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 1.5rem;
+          cursor: pointer;
+
+          .assignment-info {
+            flex: 1;
+            min-width: 0;
+
+            h3 {
+              margin: 0 0 0.5rem;
+              color: $dark;
+              font-size: 1.1rem;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+
+            .assignment-meta {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 1rem;
+              font-size: 0.9rem;
+              color: $gray;
+
+              span {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+              }
+            }
+          }
+
+          .assignment-status {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.5rem;
+            margin-left: 1rem;
+
+            .due-date {
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+              font-size: 0.9rem;
+              color: $gray;
+            }
+
+            .status-badge {
+              padding: 0.35rem 0.75rem;
+              border-radius: 20px;
+              font-size: 0.85rem;
+              font-weight: 500;
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+
+              &.not-submitted {
+                background: rgba($error-color, 0.1);
+                color: $error-color;
+              }
+
+              &.submitted {
+                background: rgba($secondary-color, 0.1);
+                color: $secondary-color;
+              }
+
+              &.graded {
+                background: rgba(#4CAF50, 0.1);
+                color: #4CAF50;
+              }
+            }
+          }
+
+          .toggle-details-btn {
+            background: transparent;
+            border: none;
+            color: $primary-color;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+
+            &:hover {
+              transform: scale(1.1);
+            }
+          }
+        }
+
+        .assignment-details {
+          padding: 0 1.5rem 1.5rem;
+          border-top: 1px solid $light-gray;
+          animation: fadeIn 0.3s ease;
+
+          .details-section, 
+          .attachments-section,
+          .grading-section {
+            margin-bottom: 1.5rem;
+
+            h4 {
+              color: $primary-color;
+              margin-bottom: 0.75rem;
+              font-size: 1rem;
+            }
+
+            p {
+              margin: 0;
+              line-height: 1.6;
+              color: $dark;
+            }
+          }
+
+          .attachments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            .attachment-item {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              padding: 0.75rem;
+              background: rgba($light-gray, 0.5);
+              border-radius: 8px;
+
+              span {
+                flex: 1;
+                font-size: 0.9rem;
+              }
+
+              .download-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                background: rgba($primary-color, 0.1);
+                color: $primary-color;
+                border: none;
+                padding: 0.25rem 0.75rem;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                font-size: 0.85rem;
+
+                &:hover {
+                  background: rgba($primary-color, 0.2);
+                }
+              }
+            }
+          }
+
+          .grading-section {
+            .grade-display {
+              display: flex;
+              align-items: baseline;
+              gap: 0.5rem;
+              margin-bottom: 1rem;
+
+              .grade {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: $secondary-color;
+              }
+
+              .total {
+                font-size: 1.2rem;
+                color: $gray;
+              }
+
+              .percentage {
+                color: $dark;
+                font-weight: 500;
+              }
+            }
+
+            .correcting-status {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              color: #FF9800;
+              font-weight: 500;
+              margin-bottom: 1rem;
+            }
+
+            .feedback {
+              padding: 1rem;
+              background: rgba($light-gray, 0.5);
+              border-radius: 8px;
+            }
+          }
+
+          .actions-section {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+
+            .submit-btn {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              background: $primary-gradient;
+              color: $white;
+              border: none;
+              padding: 0.75rem 1.5rem;
+              border-radius: 6px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              font-weight: 500;
+
+              &:hover {
+                opacity: 0.9;
+                transform: translateY(-1px);
+              }
+            }
+
+            .edit-btn {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              background: rgba(#FF9800, 0.1);
+              color: #FF9800;
+              border: none;
+              padding: 0.75rem 1.5rem;
+              border-radius: 6px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              font-weight: 500;
+
+              &:hover {
+                background: rgba(#FF9800, 0.2);
+              }
+            }
+
+            .download-btn {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              background: rgba($secondary-color, 0.1);
+              color: $secondary-color;
+              border: none;
+              padding: 0.75rem 1.5rem;
+              border-radius: 6px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              font-weight: 500;
+
+              &:hover {
+                background: rgba($secondary-color, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .no-assignments {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem;
+      text-align: center;
+
+      img {
+        width: 200px;
+        height: auto;
+        margin-bottom: 1.5rem;
+        opacity: 0.7;
+      }
+
+      h3 {
+        color: $dark;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        color: $gray;
+        margin: 0;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dark Mode Styles */
+.dark-mode {
+  .assignments-container {
+    background-color: $dark-bg-secondary;
+
+    .assignments-header {
+      h1 {
+        color: $dark-text-primary;
+      }
+
+      .assignments-tabs {
+        border-bottom-color: $dark-border-color;
+
+        .tab-btn {
+          color: $dark-text-tertiary;
+
+          &.active {
+            color: $secondary-color;
+
+            &::after {
+              background: $secondary-color;
+            }
+          }
+
+          &:hover:not(.active) {
+            color: $dark-text-primary;
+          }
+        }
+      }
+    }
+
+    .assignments-content {
+      .assignments-list {
+        .assignment-card {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+
+          &:hover {
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+          }
+
+          .assignment-main {
+            .assignment-info {
+              h3 {
+                color: $dark-text-primary;
+              }
+
+              .assignment-meta {
+                color: $dark-text-tertiary;
+              }
+            }
+
+            .assignment-status {
+              .due-date {
+                color: $dark-text-tertiary;
+              }
+            }
+          }
+
+          .assignment-details {
+            border-top-color: $dark-border-color;
+
+            .details-section,
+            .attachments-section,
+            .grading-section {
+              h4 {
+                color: $secondary-color;
+              }
+
+              p {
+                color: $dark-text-primary;
+              }
+            }
+
+            .attachments-list {
+              .attachment-item {
+                background: $dark-bg-secondary;
+
+                .download-btn {
+                  background: rgba($secondary-color, 0.1);
+                  color: $secondary-color;
+
+                  &:hover {
+                    background: rgba($secondary-color, 0.2);
+                  }
+                }
+              }
+            }
+
+            .grading-section {
+              .feedback {
+                background: $dark-bg-secondary;
+              }
+            }
+          }
+        }
+      }
+
+      .no-assignments {
+        h3 {
+          color: $dark-text-primary;
+        }
+
+        p {
+          color: $dark-text-tertiary;
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .assignments-container {
+    padding: 1rem;
+
+    .assignments-header {
+      .assignments-tabs {
+        .tab-btn {
+          padding: 0.75rem;
+          font-size: 0.9rem;
+        }
+      }
+    }
+
+    .assignments-content {
+      .assignments-list {
+        .assignment-card {
+          .assignment-main {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+
+            .assignment-status {
+              flex-direction: row;
+              align-items: center;
+              width: 100%;
+              justify-content: space-between;
+              margin-left: 0;
+            }
+
+            .toggle-details-btn {
+              position: absolute;
+              top: 1.5rem;
+              left: 1.5rem;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .assignment-details {
+    .actions-section {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+}

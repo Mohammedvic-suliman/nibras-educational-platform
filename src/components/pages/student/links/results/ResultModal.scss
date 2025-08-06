@@ -1,0 +1,384 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.result-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease;
+
+  .result-modal {
+    background-color: white;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    position: relative;
+    transform: translateY(0);
+    animation: slideUp 0.4s ease;
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: $dark-gray;
+      cursor: pointer;
+      z-index: 10;
+      transition: color 0.2s;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+
+    .modal-header {
+      padding: 2rem 2rem 1rem;
+      text-align: center;
+      position: relative;
+      background: linear-gradient(135deg, rgba($primary-color, 0.1) 0%, rgba($secondary-color, 0.1) 100%);
+
+      h3 {
+        margin: 0 0 1rem;
+        color: $primary-color;
+        font-size: 1.5rem;
+      }
+
+      .result-type {
+        display: inline-block;
+        padding: 0.5rem 1.2rem;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+
+        &.نصفي {
+          background-color: rgba(#3498db, 0.1);
+          color: #3498db;
+          border: 1px solid rgba(#3498db, 0.3);
+        }
+
+        &.تجريبي {
+          background-color: rgba(#9b59b6, 0.1);
+          color: #9b59b6;
+          border: 1px solid rgba(#9b59b6, 0.3);
+        }
+
+        &.نهائي {
+          background-color: rgba(#e74c3c, 0.1);
+          color: #e74c3c;
+          border: 1px solid rgba(#e74c3c, 0.3);
+        }
+      }
+    }
+
+    .modal-body {
+      padding: 1.5rem 2rem 2rem;
+
+      .result-meta {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px dashed #eee;
+
+        .meta-item {
+          span {
+            display: block;
+            color: $dark-gray;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+          }
+
+          strong {
+            display: block;
+            font-size: 1.1rem;
+            color: $text-color;
+
+            &.status {
+              display: inline-block;
+              padding: 0.3rem 0.8rem;
+              border-radius: 20px;
+              font-size: 0.85rem;
+
+              &.published {
+                background-color: rgba(#1fc675, 0.1);
+                color: #1fc675;
+              }
+
+              &.pending {
+                background-color: rgba(#ffa502, 0.1);
+                color: #ffa502;
+              }
+            }
+          }
+        }
+      }
+
+      .security-notice {
+        display: flex;
+        align-items: center;
+        background-color: rgba($primary-color, 0.05);
+        padding: 0.8rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        border-right: 3px solid $primary-color;
+
+        .lock-icon {
+          margin-left: 0.5rem;
+          color: $primary-color;
+          font-size: 1.2rem;
+          flex-shrink: 0;
+        }
+
+        p {
+          margin: 0;
+          font-size: 0.85rem;
+          color: $dark-gray;
+        }
+      }
+
+      .unlock-section {
+        text-align: center;
+        padding: 1rem 0;
+
+        .unlock-btn {
+          background: linear-gradient(135deg, $primary-color 0%, darken($primary-color, 10%) 100%);
+          color: white;
+          border: none;
+          padding: 1rem 2rem;
+          border-radius: 8px;
+          font-size: 1rem;
+          font-weight: 500;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.7rem;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+          }
+
+          .lock-icon {
+            font-size: 1.2rem;
+          }
+        }
+
+        .hint {
+          margin: 1rem 0 0;
+          font-size: 0.8rem;
+          color: $dark-gray;
+        }
+      }
+
+      .result-details {
+        animation: fadeIn 0.5s ease;
+
+        h4 {
+          color: $primary-color;
+          margin: 0 0 1.5rem;
+          text-align: center;
+          font-size: 1.2rem;
+        }
+
+        .details-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+          gap: 1.5rem;
+          margin-bottom: 2rem;
+
+          .detail-item {
+            background-color: $light-gray;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+
+            span {
+              display: block;
+              font-size: 0.8rem;
+              color: $dark-gray;
+              margin-bottom: 0.5rem;
+            }
+
+            strong {
+              display: block;
+              font-size: 1.1rem;
+              color: $text-color;
+            }
+          }
+        }
+
+        .result-actions {
+          display: flex;
+          justify-content: center;
+          gap: 1rem;
+          margin-top: 2rem;
+
+          .action-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+
+            &.download {
+              background-color: rgba($primary-color, 0.1);
+              color: $primary-color;
+
+              &:hover {
+                background-color: rgba($primary-color, 0.2);
+              }
+            }
+
+            &.print {
+              background-color: rgba($dark-gray, 0.1);
+              color: $dark-gray;
+
+              &:hover {
+                background-color: rgba($dark-gray, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode .result-modal {
+  background-color: $dark-bg-tertiary;
+
+  .modal-header {
+    background: linear-gradient(135deg, rgba($secondary-color, 0.1) 0%, rgba($primary-color, 0.1) 100%);
+
+    h3 {
+      color: $secondary-color;
+    }
+  }
+
+  .modal-body {
+    .result-meta {
+      border-bottom-color: $dark-border-color;
+
+      .meta-item {
+        span {
+          color: $dark-text-secondary;
+        }
+
+        strong {
+          color: $dark-text-primary;
+
+          &.status {
+            &.published {
+              background-color: rgba(#1fc675, 0.2);
+            }
+
+            &.pending {
+              background-color: rgba(#ffa502, 0.2);
+            }
+          }
+        }
+      }
+    }
+
+    .security-notice {
+      background-color: rgba($secondary-color, 0.1);
+      border-right-color: $secondary-color;
+
+      .lock-icon {
+        color: $secondary-color;
+      }
+
+      p {
+        color: $dark-text-secondary;
+      }
+    }
+
+    .unlock-section {
+      .unlock-btn {
+        background: linear-gradient(135deg, $secondary-color 0%, darken($secondary-color, 10%) 100%);
+        box-shadow: 0 4px 12px rgba($secondary-color, 0.2);
+
+        &:hover {
+          box-shadow: 0 6px 16px rgba($secondary-color, 0.3);
+        }
+      }
+    }
+
+    .result-details {
+      .details-grid {
+        .detail-item {
+          background-color: $dark-bg-secondary;
+
+          span {
+            color: $dark-text-secondary;
+          }
+
+          strong {
+            color: $dark-text-primary;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to { 
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Responsive Styles
+@media (max-width: 600px) {
+  .result-modal {
+    .modal-body {
+      padding: 1.5rem 1rem !important;
+
+      .result-meta {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1rem !important;
+      }
+
+      .result-actions {
+        flex-direction: column;
+        gap: 0.5rem !important;
+      }
+    }
+  }
+}
