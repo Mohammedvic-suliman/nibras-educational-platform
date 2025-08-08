@@ -1,0 +1,70 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.emoji-picker-wrapper {
+  position: relative;
+  display: inline-block;
+
+  .emoji-trigger {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    color: $dark-gray;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+      color: $primary-color;
+    }
+  }
+
+  .emoji-picker-container {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    z-index: 1000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transform-origin: bottom left;
+    animation: fadeIn 0.2s ease;
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    em-emoji-picker {
+      --rgb-background: 255, 255, 255;
+      --rgb-color: 51, 51, 51;
+      --rgb-accent: 0, 114, 255;
+      --font-size: 14px;
+    }
+  }
+}
+
+.dark-mode {
+  .emoji-picker-wrapper {
+    .emoji-trigger {
+      color: $dark-text-secondary;
+
+      &:hover {
+        background-color: $dark-hover-bg;
+        color: $secondary-color;
+      }
+    }
+
+    .emoji-picker-container {
+      em-emoji-picker {
+        --rgb-background: 30, 30, 30;
+        --rgb-color: 224, 224, 224;
+        --rgb-accent: 31, 198, 117;
+      }
+    }
+  }
+}

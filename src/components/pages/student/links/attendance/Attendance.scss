@@ -1,722 +1,536 @@
 @use "../../../../../styles/globalVariables" as *;
 
-.attendance-dashboard {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  background-color: #f9fafb;
-  min-height: 100vh;
+.attendance-container {
+  padding: 20px;
+  direction: rtl;
+  height: 100%;
 
-  .dashboard-header {
+  .attendance-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba($text-color, 0.1);
+    margin-bottom: 25px;
 
-    .header-title {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-
-      h1 {
-        margin: 0;
-        font-size: 1.75rem;
-        color: $primary-color;
-        font-weight: 600;
-      }
-
-      .header-icon {
-        font-size: 2rem;
-        color: $secondary-color;
-      }
+    h2 {
+      color: $primary-color;
+      font-size: 1.5rem;
+      margin: 0;
     }
 
-    .class-selector {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      background-color: white;
-      padding: 0.75rem 1rem;
-      border-radius: 0.75rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-
-      .selector-icon {
-        color: $primary-color;
-        font-size: 1.25rem;
-      }
-
-      select {
+    .header-actions {
+      .download-btn {
+        background: $primary-gradient;
+        color: white;
         border: none;
-        background: none;
-        font-size: 1rem;
-        font-weight: 500;
-        color: $text-color;
-        cursor: pointer;
-        min-width: 200px;
-
-        &:focus {
-          outline: none;
-        }
-      }
-    }
-  }
-
-  .control-panel {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-    padding: 1rem 1.5rem;
-    background-color: white;
-    border-radius: 0.75rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-
-      .tab-btn {
+        padding: 8px 15px;
+        border-radius: 6px;
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 0.5rem;
-        border: none;
-        background-color: $light-gray;
-        color: $text-color;
-        font-size: 1rem;
+        gap: 8px;
         cursor: pointer;
         transition: all 0.3s ease;
 
         &:hover {
-          background-color: darken($light-gray, 5%);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 8px rgba($primary-color, 0.2);
         }
-
-        &.active {
-          background-color: $primary-color;
-          color: white;
-        }
-      }
-    }
-
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-
-      .action-btn {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 0.5rem;
-        border: none;
-        font-size: 1rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-
-        &.primary {
-          background-color: $primary-color;
-          color: white;
-
-          &:hover {
-            background-color: darken($primary-color, 10%);
-          }
-        }
-
-        &:not(.primary) {
-          background-color: white;
-          border: 1px solid $light-gray;
-
-          &:hover {
-            background-color: $light-gray;
-          }
-        }
-      }
-
-      .action-group {
-        display: flex;
-        gap: 0.5rem;
       }
     }
   }
 
-  .quick-stats {
+  .attendance-tabs {
+    display: flex;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+
+    .tab-btn {
+      padding: 10px 20px;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      color: $gray;
+      transition: all 0.3s ease;
+
+      &.active {
+        color: $primary-color;
+        border-bottom-color: $primary-color;
+      }
+
+      &:hover:not(.active) {
+        color: $dark-gray;
+      }
+    }
+  }
+
+  .stats-cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1.5rem;
+    gap: 15px;
+    margin-bottom: 25px;
 
     .stat-card {
-      background-color: white;
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      text-align: center;
       transition: transform 0.3s ease;
 
       &:hover {
         transform: translateY(-5px);
       }
 
-      .stat-icon {
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.75rem;
+      h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+        color: $gray;
+      }
 
-        &.total {
-          background-color: rgba($primary-color, 0.1);
-          color: $primary-color;
+      p {
+        margin: 0;
+        font-size: 1.8rem;
+        font-weight: bold;
+
+        span {
+          font-size: 0.9rem;
+          color: $gray;
+          font-weight: normal;
         }
+      }
+
+      &.present {
+        border-top: 4px solid #1fc675;
+        p { color: #1fc675; }
+      }
+
+      &.absent {
+        border-top: 4px solid #ff4757;
+        p { color: #ff4757; }
+      }
+
+      &.late {
+        border-top: 4px solid #ffa502;
+        p { color: #ffa502; }
+      }
+
+      &.total {
+        border-top: 4px solid $primary-color;
+        p { color: $primary-color; }
+      }
+    }
+  }
+
+  .chart-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .search-bar {
+    margin-bottom: 20px;
+
+    .search-input {
+      position: relative;
+      max-width: 500px;
+
+      .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: $gray;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 15px 10px 40px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+
+        &:focus {
+          border-color: $primary-color;
+          box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+          outline: none;
+        }
+      }
+    }
+  }
+
+  .attendance-table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+
+      th, td {
+        padding: 12px 15px;
+        text-align: right;
+      }
+
+      th {
+        background-color: #f8f9fa;
+        color: $dark-gray;
+        font-weight: 500;
+        border-bottom: 2px solid #eee;
+      }
+
+      td {
+        border-bottom: 1px solid #eee;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background-color: #f8f9fa;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
 
         &.present {
-          background-color: rgba($secondary-color, 0.1);
-          color: $secondary-color;
-        }
-
-        &.late {
-          background-color: rgba(#FFA500, 0.1);
-          color: #FFA500;
+          background-color: rgba(#1fc675, 0.1);
+          color: #1fc675;
         }
 
         &.absent {
-          background-color: rgba(#FF4757, 0.1);
-          color: #FF4757;
+          background-color: rgba(#ff4757, 0.1);
+          color: #ff4757;
+        }
+
+        &.late {
+          background-color: rgba(#ffa502, 0.1);
+          color: #ffa502;
         }
       }
+    }
+  }
 
-      .stat-info {
-        h3 {
-          margin: 0 0 0.25rem;
-          font-size: 1rem;
+  .monthly-filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+
+    select {
+      padding: 8px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background-color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+
+      &:focus {
+        border-color: $primary-color;
+        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        outline: none;
+      }
+    }
+  }
+
+  .monthly-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+
+    .monthly-stat {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+      h4 {
+        margin: 0 0 10px;
+        font-size: 0.9rem;
+        color: $gray;
+      }
+
+      .progress-bar {
+        height: 10px;
+        background-color: #f1f1f1;
+        border-radius: 5px;
+        position: relative;
+        overflow: hidden;
+
+        .progress-fill {
+          height: 100%;
+          background-color: $primary-color;
+          border-radius: 5px;
+          transition: width 0.5s ease;
+
+          &.absent {
+            background-color: #ff4757;
+          }
+
+          &.late {
+            background-color: #ffa502;
+          }
+        }
+
+        span {
+          position: absolute;
+          right: 5px;
+          top: 50%;
+          transform: translateY(-50%);
+          font-size: 0.7rem;
+          color: white;
+        }
+      }
+    }
+  }
+
+  .barcode-section {
+    display: flex;
+    justify-content: center;
+    padding: 30px 0;
+
+    .barcode-card {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+
+      h3 {
+        color: $primary-color;
+        margin-top: 0;
+      }
+
+      p {
+        color: $gray;
+        margin-bottom: 20px;
+      }
+
+      .barcode-container {
+        margin: 20px 0;
+        padding: 20px;
+        background: white;
+        border: 1px dashed #ddd;
+        border-radius: 8px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .barcode-number {
+        margin: 15px 0;
+        padding: 10px;
+        background: #f8f9fa;
+        border-radius: 6px;
+        font-family: monospace;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+      }
+
+      .barcode-instructions {
+        text-align: right;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+
+        h4 {
+          margin: 0 0 15px;
           color: $dark-gray;
-          font-weight: 500;
+        }
+
+        ol {
+          padding-right: 20px;
+          margin: 0;
+          color: $gray;
+
+          li {
+            margin-bottom: 8px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .attendance-container {
+    .attendance-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+    }
+
+    .attendance-tabs {
+      border-bottom-color: $dark-border-color;
+
+      .tab-btn {
+        color: $dark-text-secondary;
+
+        &.active {
+          color: $secondary-color;
+          border-bottom-color: $secondary-color;
+        }
+
+        &:hover:not(.active) {
+          color: $dark-text-primary;
+        }
+      }
+    }
+
+    .stats-cards {
+      .stat-card {
+        background: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+
+        h3 {
+          color: $dark-text-secondary;
+        }
+
+        p span {
+          color: $dark-text-secondary;
+        }
+      }
+    }
+
+    .chart-container {
+      background: $dark-bg-tertiary;
+      box-shadow: $dark-shadow;
+    }
+
+    .search-bar {
+      .search-input {
+        .search-icon {
+          color: $dark-text-secondary;
+        }
+
+        input {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+
+          &:focus {
+            border-color: $secondary-color;
+            box-shadow: 0 0 0 3px rgba($secondary-color, 0.1);
+          }
+        }
+      }
+    }
+
+    .attendance-table {
+      background: $dark-bg-tertiary;
+      box-shadow: $dark-shadow;
+
+      th {
+        background-color: $dark-bg-secondary;
+        color: $dark-text-secondary;
+        border-bottom-color: $dark-border-color;
+      }
+
+      td {
+        border-bottom-color: $dark-border-color;
+        color: $dark-text-primary;
+      }
+
+      tr:hover td {
+        background-color: $dark-hover-bg;
+      }
+    }
+
+    .monthly-filters {
+      select {
+        background: $dark-bg-tertiary;
+        border-color: $dark-border-color;
+        color: $dark-text-primary;
+
+        &:focus {
+          border-color: $secondary-color;
+          box-shadow: 0 0 0 3px rgba($secondary-color, 0.1);
+        }
+      }
+    }
+
+    .monthly-stats {
+      .monthly-stat {
+        background: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+
+        h4 {
+          color: $dark-text-secondary;
+        }
+
+        .progress-bar {
+          background-color: $dark-switch-bg;
+        }
+      }
+    }
+
+    .barcode-section {
+      .barcode-card {
+        background: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+
+        h3 {
+          color: $secondary-color;
         }
 
         p {
-          margin: 0;
-          font-size: 1.5rem;
-          font-weight: 700;
-          color: $text-color;
-
-          span {
-            font-size: 1rem;
-            color: $dark-gray;
-            font-weight: 400;
-          }
-        }
-      }
-    }
-  }
-
-  .attendance-modal {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background-color: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    backdrop-filter: blur(5px);
-
-    .modal-content {
-      background-color: white;
-      border-radius: 1rem;
-      width: 100%;
-      max-width: 500px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-      animation: modalFadeIn 0.3s ease;
-
-      .modal-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 1.5rem;
-        background-color: $primary-color;
-        color: white;
-
-        h2 {
-          margin: 0;
-          font-size: 1.5rem;
+          color: $dark-text-secondary;
         }
 
-        .close-btn {
-          background: none;
-          border: none;
-          color: white;
-          font-size: 2rem;
-          cursor: pointer;
-          line-height: 1;
-          padding: 0;
-        }
-      }
-
-      .auth-tabs {
-        display: flex;
-        border-bottom: 1px solid $light-gray;
-
-        .auth-tab {
-          flex: 1;
-          padding: 1rem;
-          border: none;
-          background: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 0.5rem;
-          font-size: 1rem;
-          cursor: pointer;
-          transition: all 0.3s ease;
-
-          &:hover {
-            background-color: $light-gray;
-          }
-
-          &.active {
-            background-color: rgba($primary-color, 0.1);
-            color: $primary-color;
-            font-weight: 500;
-          }
-        }
-      }
-
-      .auth-content {
-        padding: 2rem;
-
-        .code-auth {
-          .input-group {
-            margin-bottom: 1.5rem;
-
-            label {
-              display: block;
-              margin-bottom: 0.5rem;
-              font-weight: 500;
-            }
-
-            input {
-              width: 100%;
-              padding: 0.75rem 1rem;
-              border-radius: 0.5rem;
-              border: 1px solid $light-gray;
-              font-size: 1rem;
-
-              &:focus {
-                border-color: $primary-color;
-                outline: none;
-                box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
-              }
-            }
-          }
-
-          .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-          }
-
-          .submit-btn {
-            background-color: $primary-color;
-            color: white;
-            border: none;
-            border-radius: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            font-size: 1rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-
-            &:hover {
-              background-color: darken($primary-color, 10%);
-            }
-          }
+        .barcode-container {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
         }
 
-        .fingerprint-auth {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-
-          .scanner-animation {
-            position: relative;
-            margin-bottom: 1.5rem;
-
-            .fingerprint-icon {
-              font-size: 5rem;
-              color: $primary-color;
-            }
-
-            .scanning-effect {
-              position: absolute;
-              top: 0;
-              left: 0;
-              width: 100%;
-              height: 100%;
-              border-radius: 50%;
-              border: 3px solid rgba($primary-color, 0.3);
-              animation: pulse 2s infinite;
-            }
-          }
-
-          p {
-            margin-bottom: 1.5rem;
-            color: $dark-gray;
-          }
-
-          .alternative-btn {
-            background: none;
-            border: none;
-            color: $primary-color;
-            cursor: pointer;
-            font-size: 0.9rem;
-            text-decoration: underline;
-          }
-        }
-      }
-    }
-  }
-
-  .main-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-
-    .attendance-table-container {
-      background-color: white;
-      border-radius: 0.75rem;
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
-      .table-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-        padding: 1.5rem;
-        border-bottom: 1px solid $light-gray;
-
-        h2 {
-          margin: 0;
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-size: 1.25rem;
-
-          .class-name {
-            background-color: $light-gray;
-            padding: 0.25rem 0.75rem;
-            border-radius: 1rem;
-            font-size: 0.9rem;
-            margin-right: 0.5rem;
-          }
-        }
-
-        .table-actions {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-
-          .search-box {
-            display: flex;
-            align-items: center;
-            background-color: $light-gray;
-            border-radius: 0.5rem;
-            padding: 0.5rem 1rem;
-            min-width: 250px;
-
-            input {
-              border: none;
-              background: none;
-              flex: 1;
-              margin-right: 0.5rem;
-              font-size: 0.9rem;
-
-              &:focus {
-                outline: none;
-              }
-            }
-          }
-        }
-      }
-
-      .responsive-table {
-        overflow-x: auto;
-        width: 100%;
-
-        table {
-          width: 100%;
-          border-collapse: collapse;
-
-          th, td {
-            padding: 1rem;
-            text-align: right;
-            border-bottom: 1px solid $light-gray;
-          }
-
-          th {
-            background-color: rgba($primary-color, 0.05);
-            color: $primary-color;
-            font-weight: 600;
-            white-space: nowrap;
-          }
-
-          tr {
-            transition: background-color 0.3s ease;
-
-            &:hover {
-              background-color: rgba($primary-color, 0.03);
-            }
-
-            &.present {
-              .status-badge {
-                background-color: rgba($secondary-color, 0.1);
-                color: $secondary-color;
-              }
-            }
-
-            &.late {
-              .status-badge {
-                background-color: rgba(#FFA500, 0.1);
-                color: #FFA500;
-              }
-            }
-
-            &.absent {
-              .status-badge {
-                background-color: rgba(#FF4757, 0.1);
-                color: #FF4757;
-              }
-            }
-
-            .time-badge {
-              display: inline-flex;
-              align-items: center;
-              gap: 0.25rem;
-              background-color: $light-gray;
-              padding: 0.25rem 0.75rem;
-              border-radius: 1rem;
-              font-size: 0.85rem;
-            }
-
-            .status-badge {
-              display: inline-block;
-              padding: 0.25rem 0.75rem;
-              border-radius: 1rem;
-              font-size: 0.85rem;
-              font-weight: 500;
-            }
-          }
-
-          .no-records {
-            td {
-              text-align: center;
-              padding: 2rem;
-              color: $dark-gray;
-            }
-          }
-        }
-      }
-    }
-
-    .charts-section {
-      .chart-card {
-        background-color: white;
-        border-radius: 0.75rem;
-        padding: 1.5rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
-        .chart-header {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 1.5rem;
-
-          .time-filter {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-
-            select {
-              padding: 0.5rem 1rem;
-              border-radius: 0.5rem;
-              border: 1px solid $light-gray;
-              font-size: 0.9rem;
-              cursor: pointer;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.5;
-  }
-  50% {
-    transform: scale(1.05);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(0.95);
-    opacity: 0.5;
-  }
-}
-
-@media (max-width: 992px) {
-  .attendance-dashboard {
-    padding: 1rem;
-
-    .control-panel {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-
-      .actions {
-        width: 100%;
-        justify-content: space-between;
-      }
-    }
-
-    .quick-stats {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-}
-
-@media (max-width: 576px) {
-  .quick-stats {
-    grid-template-columns: 1fr !important;
-  }
-
-  .responsive-table {
-    table {
-      min-width: 600px;
-    }
-  }
-}
-
-.dark-mode {
-  .attendance-dashboard {
-    background-color: $dark-bg-primary;
-
-    .dashboard-header {
-      border-bottom-color: $dark-border-color;
-
-      .header-title h1 {
-        color: $dark-text-primary;
-      }
-
-      .class-selector {
-        background-color: $dark-bg-tertiary;
-        box-shadow: $dark-shadow;
-
-        select {
+        .barcode-number {
+          background: $dark-bg-secondary;
           color: $dark-text-primary;
         }
-      }
-    }
 
-    .control-panel {
-      background-color: $dark-bg-tertiary;
-      box-shadow: $dark-shadow;
+        .barcode-instructions {
+          border-top-color: $dark-border-color;
 
-      .tab-btn {
-        background-color: $dark-bg-secondary;
-        color: $dark-text-primary;
-
-        &.active {
-          background-color: $primary-color;
-        }
-      }
-
-      .action-btn:not(.primary) {
-        background-color: $dark-bg-secondary;
-        border-color: $dark-border-color;
-        color: $dark-text-primary;
-      }
-    }
-
-    .quick-stats .stat-card {
-      background-color: $dark-bg-tertiary;
-      box-shadow: $dark-shadow;
-
-      .stat-info p {
-        color: $dark-text-primary;
-      }
-    }
-
-    .main-content {
-      .attendance-table-container,
-      .chart-card {
-        background-color: $dark-bg-tertiary;
-        box-shadow: $dark-shadow;
-
-        table {
-          th {
-            background-color: $dark-hover-bg;
-          }
-
-          tr:hover {
-            background-color: $dark-hover-bg;
-          }
-
-          .time-badge {
-            background-color: $dark-bg-secondary;
+          h4 {
             color: $dark-text-primary;
           }
+
+          ol {
+            color: $dark-text-secondary;
+          }
         }
       }
     }
+  }
+}
 
-    .attendance-modal {
-      .modal-content {
-        background-color: $dark-bg-tertiary;
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 15px;
 
-        .auth-tabs .auth-tab {
-          color: $dark-text-primary;
+    .stats-cards {
+      grid-template-columns: 1fr 1fr;
+    }
 
-          &:hover {
-            background-color: $dark-hover-bg;
-          }
-        }
+    .attendance-table {
+      overflow-x: auto;
 
-        .auth-content {
-          .code-auth input {
-            background-color: $dark-bg-secondary;
-            border-color: $dark-border-color;
-            color: $dark-text-primary;
-          }
-        }
+      table {
+        min-width: 600px;
       }
     }
   }

@@ -1,988 +1,826 @@
 @use "../../../../../styles/globalVariables" as *;
 
-.announcements-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.5rem;
-  gap: 1.25rem;
-  
-  // شريط الأدوات العلوي
-  .announcements-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid rgba($text-color, 0.1);
+
+.creative-community {
+  padding: 0 1rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  direction: rtl;
+  font-family: $font-family-base;
+
+  .hero-header {
+    text-align: center;
+    padding: 2rem 0 3rem;
+    position: relative;
     
-    .toolbar-left {
+    h1 {
+      font-size: 3rem;
+      margin: 0;
+      background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      position: relative;
+      
+      span {
+        font-weight: 800;
+      }
+      
+      .sparkle {
+        position: absolute;
+        top: -10px;
+        left: -15px;
+        color: gold;
+        font-size: 1.5rem;
+        animation: sparkle 2s infinite alternate;
+      }
+    }
+    
+    p {
+      font-size: 1.2rem;
+      color: rgba($dark, 0.7);
+      margin-top: 0.5rem;
+    }
+    
+    .sparkle-icon {
+      font-size: 4rem;
+      color: rgba($primary-color, 0.1);
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+  }
+
+  .animated-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 50px;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 0.75rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      color: $dark-gray;
+      border: 2px solid transparent;
       
-      .view-title {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
+      svg {
+        font-size: 1.3rem;
+      }
+      
+      &.active {
+        background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+        color: white;
+        box-shadow: 0 5px 15px rgba($primary-color, 0.3);
+        border-color: white;
         
-        .title-icon {
-          font-size: 1.75rem;
+        .tab-badge {
+          background: white;
           color: $primary-color;
-        }
-        
-        h2 {
-          margin: 0;
-          font-size: 1.5rem;
-          font-weight: 600;
-          color: $text-color;
-        }
-        
-        .unread-count {
-          background-color: $secondary-color;
-          color: white;
-          font-size: 0.75rem;
-          padding: 0.25rem 0.5rem;
-          border-radius: 1rem;
-          font-weight: bold;
         }
       }
       
-      .view-actions {
+      .tab-badge {
+        position: absolute;
+        top: -10px;
+        left: -10px;
+        background: $secondary-color;
+        color: white;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .floating-action-btn {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba($primary-color, 0.4);
+    z-index: 100;
+    
+    svg {
+      animation: pulse 2s infinite;
+    }
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .post-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+    
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      
+      .author-info {
         display: flex;
         align-items: center;
-        gap: 0.5rem;
-        background-color: $light-gray;
-        border-radius: 0.75rem;
-        padding: 0.25rem;
+        gap: 1rem;
         
-        .view-btn {
-          background: none;
-          border: none;
-          width: 2.25rem;
-          height: 2.25rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          border-radius: 0.5rem;
-          cursor: pointer;
-          color: $dark-gray;
-          transition: all 0.2s ease;
+        .avatar-wrapper {
+          position: relative;
           
-          &:hover {
-            color: $primary-color;
-            background-color: rgba($primary-color, 0.1);
+          img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid $light-gray;
           }
           
-          &.active {
-            background-color: white;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          .avatar-fallback {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: $primary-color;
+            color: white;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 2px solid $light-gray;
+          }
+          
+          .contributor-badge {
+            position: absolute;
+            bottom: -5px;
+            right: -5px;
+            color: gold;
+            background: white;
+            border-radius: 50%;
+            font-size: 1rem;
+            padding: 0.2rem;
+          }
+        }
+        
+        h4 {
+          margin: 0;
+          font-size: 1rem;
+          display: flex;
+          align-items: center;
+          gap: 0.3rem;
+          
+          .verified-badge {
             color: $primary-color;
+          }
+        }
+        
+        .post-meta {
+          margin-top: 0.3rem;
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+          
+          .role-badge {
+            font-size: 0.7rem;
+            background: $light-gray;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            color: $dark-gray;
+          }
+          
+          .post-time {
+            font-size: 0.8rem;
+            color: $dark-gray;
+          }
+        }
+      }
+      
+      .bookmark-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: $dark-gray;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        
+        &.active {
+          color: $secondary-color;
+          fill: $secondary-color;
+        }
+      }
+    }
+    
+    .post-content {
+      margin-bottom: 1rem;
+      
+      p {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: $dark;
+        white-space: pre-line;
+      }
+      
+      .tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        
+        .tag {
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+          padding: 0.3rem 0.8rem;
+          border-radius: 4px;
+          font-size: 0.8rem;
+          font-weight: 500;
+        }
+      }
+    }
+    
+    .post-attachments {
+      margin-bottom: 1rem;
+      
+      .attachment {
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+        
+        img {
+          width: 100%;
+          max-height: 400px;
+          object-fit: cover;
+          display: block;
+        }
+      }
+    }
+    
+    .post-actions {
+      display: flex;
+      gap: 0.5rem;
+      border-top: 1px solid $light-gray;
+      padding-top: 1rem;
+      
+      .action-btn {
+        flex: 1;
+        background: none;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.5rem;
+        border-radius: 6px;
+        cursor: pointer;
+        color: $dark-gray;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        
+        &.liked {
+          color: $error-color;
+          
+          svg {
+            fill: $error-color;
+          }
+        }
+        
+        &:hover {
+          background: $light-gray;
+        }
+      }
+    }
+  }
+
+  .post-composer-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    width: 90%;
+    max-width: 600px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    
+    .composer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      
+      h3 {
+        margin: 0;
+        color: $primary-color;
+      }
+      
+      .close-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: $dark-gray;
+        
+        &:hover {
+          color: $dark;
+        }
+      }
+    }
+    
+    .composer-body {
+      textarea {
+        width: 100%;
+        min-height: 150px;
+        border: 1px solid $light-gray;
+        border-radius: 8px;
+        padding: 1rem;
+        resize: none;
+        font-family: inherit;
+        font-size: 1rem;
+        
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+        }
+      }
+      
+      .attachments-preview {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        
+        .attachment-item {
+          position: relative;
+          border-radius: 8px;
+          overflow: hidden;
+          
+          img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+          }
+          
+          .file-attachment {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem;
+            background: $light-gray;
+            border-radius: 8px;
+            width: 200px;
+            
+            svg {
+              margin-left: 0.5rem;
+            }
+          }
+          
+          button {
+            position: absolute;
+            top: 0.25rem;
+            left: 0.25rem;
+            background: rgba(0, 0, 0, 0.6);
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
           }
         }
       }
     }
     
-    .toolbar-right {
+    .composer-footer {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      margin-top: 1rem;
       
-      .search-container {
-        position: relative;
+      .action-buttons {
         display: flex;
-        align-items: center;
-        background-color: $light-gray;
-        border-radius: 0.75rem;
-        padding: 0.5rem 1rem;
-        transition: all 0.3s ease;
-        width: 250px;
+        gap: 0.5rem;
         
-        &:focus-within {
-          box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
-        }
-        
-        .search-icon {
-          color: $dark-gray;
-          margin-left: 0.5rem;
-        }
-        
-        input {
-          border: none;
-          background: transparent;
-          outline: none;
-          flex: 1;
-          font-size: 0.9rem;
-          color: $text-color;
-          
-          &::placeholder {
-            color: $dark-gray;
-          }
-        }
-        
-        .clear-search {
+        button {
           background: none;
           border: none;
-          color: $dark-gray;
-          cursor: pointer;
-          padding: 0.25rem;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
+          cursor: pointer;
+          color: $dark-gray;
           
           &:hover {
-            color: $text-color;
-          }
-        }
-      }
-      
-      .filter-container {
-        position: relative;
-        
-        .filter-btn {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          background-color: $light-gray;
-          border: none;
-          border-radius: 0.75rem;
-          padding: 0.5rem 1rem;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          font-size: 0.9rem;
-          color: $text-color;
-          
-          &:hover, &.active {
-            background-color: rgba($primary-color, 0.1);
+            background: $light-gray;
             color: $primary-color;
           }
         }
-        
-        .filter-dropdown {
-          position: absolute;
-          top: 100%;
-          left: 0;
-          background-color: white;
-          border-radius: 0.75rem;
-          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-          padding: 1rem;
-          width: 280px;
-          z-index: 100;
-          margin-top: 0.5rem;
-          animation: fadeIn 0.2s ease;
-          
-          .filter-section {
-            margin-bottom: 1rem;
-            
-            label {
-              display: block;
-              margin-bottom: 0.5rem;
-              font-size: 0.85rem;
-              color: $dark-gray;
-            }
-            
-            select {
-              width: 100%;
-              padding: 0.5rem 1rem;
-              border-radius: 0.5rem;
-              border: 1px solid #ddd;
-              background-color: white;
-              font-size: 0.9rem;
-              color: $text-color;
-              cursor: pointer;
-              
-              &:focus {
-                border-color: $primary-color;
-                outline: none;
-                box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
-              }
-            }
-          }
-          
-          .filter-actions {
-            display: flex;
-            justify-content: space-between;
-            margin-top: 1rem;
-            
-            button {
-              padding: 0.5rem 1rem;
-              border-radius: 0.5rem;
-              border: none;
-              cursor: pointer;
-              font-size: 0.85rem;
-              transition: all 0.2s ease;
-            }
-            
-            .filter-reset {
-              background: none;
-              color: $dark-gray;
-              
-              &:hover {
-                color: $text-color;
-                background-color: $light-gray;
-              }
-            }
-            
-            .filter-close {
-              background-color: $primary-color;
-              color: white;
-              
-              &:hover {
-                background-color: darken($primary-color, 10%);
-              }
-            }
-          }
-        }
       }
       
-      .mark-read-btn {
-        background-color: rgba($secondary-color, 0.1);
-        color: $secondary-color;
+      .post-button {
+        background: $primary-color;
+        color: white;
         border: none;
-        border-radius: 0.75rem;
-        padding: 0.5rem 1rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
         cursor: pointer;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-        
-        &:hover:not(:disabled) {
-          background-color: rgba($secondary-color, 0.2);
-        }
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
         
         &:disabled {
-          opacity: 0.5;
+          opacity: 0.6;
           cursor: not-allowed;
         }
       }
     }
   }
-  
-  // الفلاتر السريعة
-  .quick-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
+
+  .post-skeleton {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     
-    .quick-filter {
-      background-color: $light-gray;
-      border: none;
-      border-radius: 1rem;
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    .skeleton-header {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 1rem;
+      margin-bottom: 1rem;
       
-      &:hover {
-        background-color: darken($light-gray, 5%);
+      .skeleton-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: $light-gray;
       }
       
-      &.active {
-        background-color: $primary-color;
-        color: white;
+      .skeleton-author {
+        width: 120px;
+        height: 20px;
+        background: $light-gray;
+        border-radius: 4px;
       }
     }
-  }
-  
-  // محتوى الإعلانات
-  .announcements-content {
-    flex: 1;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
     
-    &.list {
-      .announcements-list {
-        flex: 1;
-        overflow-y: auto;
-        padding-right: 0.5rem;
-        
-        &::-webkit-scrollbar {
-          width: 6px;
-        }
-        
-        &::-webkit-scrollbar-track {
-          background: $light-gray;
-          border-radius: 3px;
-        }
-        
-        &::-webkit-scrollbar-thumb {
-          background: #ccc;
-          border-radius: 3px;
-        }
-      }
+    .skeleton-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       
-      .announcement-card {
-        background-color: white;
-        border-radius: 0.75rem;
-        margin-bottom: 1rem;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        overflow: hidden;
-        transition: all 0.3s ease;
+      .skeleton-line {
+        height: 12px;
+        background: $light-gray;
+        border-radius: 4px;
         
-        &.unread {
-          border-left: 4px solid $primary-color;
-        }
-        
-        &.pinned {
-          border-top: 3px solid $secondary-color;
-        }
-        
-        &.high {
-          .priority-badge.high {
-            background-color: #ff4757;
-            color: white;
-          }
+        &.short {
+          width: 30%;
         }
         
         &.medium {
-          .priority-badge {
-            background-color: #ffa502;
-            color: white;
-          }
+          width: 60%;
         }
         
-        &.low {
-          .priority-badge {
-            background-color: #2ed573;
-            color: white;
-          }
-        }
-        
-        .card-header {
-          display: flex;
-          align-items: center;
-          padding: 1.25rem;
-          cursor: pointer;
-          gap: 1rem;
-          
-          .card-badge {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            
-            .priority-badge {
-              font-size: 0.7rem;
-              padding: 0.25rem 0.5rem;
-              border-radius: 0.5rem;
-              white-space: nowrap;
-            }
-            
-            .unread-badge {
-              background-color: $primary-color;
-              color: white;
-              font-size: 0.7rem;
-              padding: 0.25rem 0.5rem;
-              border-radius: 0.5rem;
-              text-align: center;
-            }
-          }
-          
-          .card-main {
-            flex: 1;
-            
-            .card-title {
-              display: flex;
-              align-items: center;
-              gap: 0.5rem;
-              
-              h3 {
-                margin: 0;
-                font-size: 1.1rem;
-                color: $text-color;
-              }
-              
-              .pin-icon {
-                color: $secondary-color;
-                flex-shrink: 0;
-              }
-            }
-            
-            .card-meta {
-              display: flex;
-              align-items: center;
-              gap: 1rem;
-              margin-top: 0.5rem;
-              
-              .category {
-                background-color: $light-gray;
-                color: $text-color;
-                font-size: 0.75rem;
-                padding: 0.25rem 0.75rem;
-                border-radius: 1rem;
-              }
-              
-              .date {
-                display: flex;
-                align-items: center;
-                gap: 0.25rem;
-                font-size: 0.8rem;
-                color: $dark-gray;
-              }
-            }
-          }
-          
-          .toggle-btn {
-            background: none;
-            border: none;
-            color: $dark-gray;
-            cursor: pointer;
-            width: 2.5rem;
-            height: 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: all 0.2s ease;
-            
-            &:hover {
-              background-color: $light-gray;
-              color: $text-color;
-            }
-          }
-        }
-        
-        .card-details {
-          border-top: 1px solid $light-gray;
-          padding: 1.25rem;
-          
-          .card-content {
-            p {
-              margin: 0 0 1.5rem;
-              color: $text-color;
-              line-height: 1.6;
-            }
-            
-            .attachments {
-              margin-top: 1.5rem;
-              
-              h4 {
-                margin: 0 0 1rem;
-                font-size: 0.95rem;
-                color: $dark-gray;
-              }
-              
-              .attachment-list {
-                display: flex;
-                flex-direction: column;
-                gap: 0.75rem;
-                
-                .attachment-item {
-                  display: flex;
-                  justify-content: space-between;
-                  align-items: center;
-                  background-color: $light-gray;
-                  border-radius: 0.5rem;
-                  padding: 0.75rem 1rem;
-                  
-                  .file-info {
-                    .file-name {
-                      display: block;
-                      color: $text-color;
-                      font-size: 0.9rem;
-                      margin-bottom: 0.25rem;
-                    }
-                    
-                    .file-size {
-                      font-size: 0.8rem;
-                      color: $dark-gray;
-                    }
-                  }
-                  
-                  .download-btn {
-                    background-color: $primary-color;
-                    color: white;
-                    border: none;
-                    border-radius: 0.5rem;
-                    padding: 0.5rem 1rem;
-                    font-size: 0.85rem;
-                    cursor: pointer;
-                    display: flex;
-                    align-items: center;
-                    gap: 0.5rem;
-                    transition: all 0.3s ease;
-                    
-                    &:hover {
-                      background-color: darken($primary-color, 10%);
-                    }
-                  }
-                }
-              }
-            }
-          }
-          
-          .card-actions {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid $light-gray;
-            
-            .action-btn {
-              display: flex;
-              align-items: center;
-              gap: 0.5rem;
-              background-color: $light-gray;
-              border: none;
-              border-radius: 0.5rem;
-              padding: 0.5rem 1rem;
-              font-size: 0.85rem;
-              cursor: pointer;
-              transition: all 0.3s ease;
-              
-              &:hover {
-                background-color: darken($light-gray, 5%);
-              }
-              
-              &.read {
-                color: $dark-gray;
-              }
-              
-              &.pinned {
-                color: $secondary-color;
-                background-color: rgba($secondary-color, 0.1);
-              }
-            }
-          }
-        }
-      }
-    }
-    
-    &.grid {
-      .announcements-grid {
-        flex: 1;
-        overflow-y: auto;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-        gap: 1.25rem;
-        padding-right: 0.5rem;
-        align-content: flex-start;
-        
-        &::-webkit-scrollbar {
-          width: 6px;
-        }
-        
-        .announcement-card {
-          background-color: white;
-          border-radius: 0.75rem;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-          padding: 1.5rem;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          position: relative;
-          overflow: hidden;
-          border: 1px solid rgba($text-color, 0.05);
-          
-          &:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-          }
-          
-          &.unread::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 8px;
-            height: 100%;
-            background-color: $primary-color;
-          }
-          
-          &.pinned {
-            border-top: 3px solid $secondary-color;
-          }
-          
-          .card-badge {
-            position: absolute;
-            top: 1rem;
-            left: 1rem;
-            display: flex;
-            gap: 0.5rem;
-            
-            .priority-badge {
-              font-size: 0.7rem;
-              padding: 0.25rem 0.5rem;
-              border-radius: 0.5rem;
-              color: white;
-              
-              &.high {
-                background-color: #ff4757;
-              }
-            }
-            
-            .unread-badge {
-              background-color: $primary-color;
-              color: white;
-              font-size: 0.7rem;
-              padding: 0.25rem 0.5rem;
-              border-radius: 0.5rem;
-            }
-          }
-          
-          .pin-icon {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            color: $secondary-color;
-          }
-          
-          .card-main {
-            margin-top: 2rem;
-            
-            h3 {
-              margin: 0 0 1rem;
-              font-size: 1.1rem;
-              color: $text-color;
-              line-height: 1.4;
-            }
-            
-            .card-excerpt {
-              margin: 0;
-              color: $dark-gray;
-              font-size: 0.9rem;
-              line-height: 1.5;
-            }
-          }
-          
-          .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 1px solid $light-gray;
-            
-            .category {
-              background-color: $light-gray;
-              color: $text-color;
-              font-size: 0.75rem;
-              padding: 0.25rem 0.75rem;
-              border-radius: 1rem;
-            }
-            
-            .date {
-              display: flex;
-              align-items: center;
-              gap: 0.25rem;
-              font-size: 0.8rem;
-              color: $dark-gray;
-            }
-          }
-        }
-      }
-    }
-    
-    .empty-state {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      
-      .empty-icon {
-        font-size: 4rem;
-        color: $light-gray;
-        margin-bottom: 1.5rem;
-      }
-      
-      h3 {
-        margin: 0 0 0.5rem;
-        color: $text-color;
-        font-size: 1.5rem;
-      }
-      
-      p {
-        margin: 0;
-        color: $dark-gray;
-        font-size: 1rem;
-      }
-    }
-  }
-}
-
-// Dark Mode Styles
-.dark-mode {
-  .announcements-container {
-    .announcements-toolbar {
-      border-bottom-color: $dark-border-color;
-      
-      .toolbar-left {
-        .view-title {
-          h2 {
-            color: $dark-text-primary;
-          }
-        }
-        
-        .view-actions {
-          background-color: $dark-bg-secondary;
-          
-          .view-btn {
-            color: $dark-text-secondary;
-            
-            &:hover {
-              color: $primary-color;
-            }
-            
-            &.active {
-              background-color: $dark-bg-tertiary;
-              color: $primary-color;
-            }
-          }
-        }
-      }
-      
-      .toolbar-right {
-        .search-container {
-          background-color: $dark-bg-secondary;
-          
-          input {
-            color: $dark-text-primary;
-            
-            &::placeholder {
-              color: $dark-text-tertiary;
-            }
-          }
-        }
-        
-        .filter-container {
-          .filter-btn {
-            background-color: $dark-bg-secondary;
-            color: $dark-text-primary;
-            
-            &:hover, &.active {
-              background-color: $dark-hover-bg;
-              color: $primary-color;
-            }
-          }
-          
-          .filter-dropdown {
-            background-color: $dark-bg-tertiary;
-            
-            .filter-section {
-              label {
-                color: $dark-text-secondary;
-              }
-              
-              select {
-                background-color: $dark-bg-secondary;
-                border-color: $dark-border-color;
-                color: $dark-text-primary;
-              }
-            }
-            
-            .filter-actions {
-              .filter-reset {
-                color: $dark-text-secondary;
-                
-                &:hover {
-                  color: $dark-text-primary;
-                  background-color: $dark-hover-bg;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    
-    .quick-filters {
-      .quick-filter {
-        background-color: $dark-bg-secondary;
-        color: $dark-text-primary;
-        
-        &:hover {
-          background-color: $dark-hover-bg;
-        }
-        
-        &.active {
-          background-color: $primary-color;
-          color: white;
-        }
-      }
-    }
-    
-    .announcements-content {
-      &.list {
-        .announcement-card {
-          background-color: $dark-bg-tertiary;
-          box-shadow: $dark-shadow;
-          
-          &.unread {
-            border-left-color: $primary-color;
-          }
-          
-          &.pinned {
-            border-top-color: $secondary-color;
-          }
-          
-          .card-header {
-            .card-main {
-              h3 {
-                color: $dark-text-primary;
-              }
-              
-              .card-meta {
-                .category {
-                  background-color: $dark-bg-secondary;
-                  color: $dark-text-primary;
-                }
-                
-                .date {
-                  color: $dark-text-secondary;
-                }
-              }
-            }
-            
-            .toggle-btn {
-              color: $dark-text-secondary;
-              
-              &:hover {
-                background-color: $dark-hover-bg;
-                color: $dark-text-primary;
-              }
-            }
-          }
-          
-          .card-details {
-            border-top-color: $dark-border-color;
-            
-            .card-content {
-              p {
-                color: $dark-text-secondary;
-              }
-              
-              .attachments {
-                h4 {
-                  color: $dark-text-secondary;
-                }
-                
-                .attachment-list {
-                  .attachment-item {
-                    background-color: $dark-bg-secondary;
-                    
-                    .file-info {
-                      .file-name {
-                        color: $dark-text-primary;
-                      }
-                      
-                      .file-size {
-                        color: $dark-text-tertiary;
-                      }
-                    }
-                  }
-                }
-              }
-            }
-            
-            .card-actions {
-              border-top-color: $dark-border-color;
-              
-              .action-btn {
-                background-color: $dark-bg-secondary;
-                color: $dark-text-primary;
-                
-                &:hover {
-                  background-color: $dark-hover-bg;
-                }
-              }
-            }
-          }
-        }
-      }
-      
-      &.grid {
-        .announcements-grid {
-          .announcement-card {
-            background-color: $dark-bg-tertiary;
-            border-color: $dark-border-color;
-            box-shadow: $dark-shadow;
-            
-            .card-main {
-              h3 {
-                color: $dark-text-primary;
-              }
-              
-              .card-excerpt {
-                color: $dark-text-secondary;
-              }
-            }
-            
-            .card-footer {
-              border-top-color: $dark-border-color;
-              
-              .category {
-                background-color: $dark-bg-secondary;
-                color: $dark-text-primary;
-              }
-              
-              .date {
-                color: $dark-text-secondary;
-              }
-            }
-          }
-        }
-      }
-      
-      .empty-state {
-        .empty-icon {
-          color: $dark-border-color;
-        }
-        
-        h3 {
-          color: $dark-text-primary;
-        }
-        
-        p {
-          color: $dark-text-secondary;
-        }
-      }
-    }
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 768px) {
-  .announcements-container {
-    padding: 1rem;
-    
-    .announcements-toolbar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-      
-      .toolbar-left, .toolbar-right {
-        width: 100%;
-      }
-      
-      .toolbar-right {
-        .search-container {
+        &.long {
           width: 100%;
         }
       }
     }
     
-    .announcements-content {
-      &.grid {
-        .announcements-grid {
-          grid-template-columns: 1fr;
+    .skeleton-actions {
+      margin-top: 1.5rem;
+      height: 36px;
+      background: $light-gray;
+      border-radius: 8px;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 16px;
+    grid-column: 1 / -1;
+    
+    .empty-icon {
+      font-size: 3rem;
+      color: $light-gray;
+      margin-bottom: 1rem;
+    }
+    
+    h3 {
+      margin: 0 0 0.5rem;
+      color: $dark;
+    }
+    
+    p {
+      margin: 0;
+      color: $dark-gray;
+    }
+  }
+
+  .achievements-feed {
+    margin-top: 3rem;
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    grid-column: 1 / -1;
+    
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 1.5rem;
+      color: $primary-color;
+      
+      svg {
+        font-size: 1.5rem;
+      }
+    }
+    
+    .achievements-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .achievement-item {
+        .achievement-info {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 0.5rem;
+          font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+          height: 8px;
+          background: $light-gray;
+          border-radius: 4px;
+          overflow: hidden;
+          
+          .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, $primary-color, $secondary-color);
+            border-radius: 4px;
+          }
         }
       }
+    }
+  }
+
+  .emoji-picker-wrapper {
+    position: relative;
+    display: inline-block;
+    
+    .emoji-trigger {
+      background: none;
+      border: none;
+      padding: 0.5rem;
+      border-radius: 50%;
+      cursor: pointer;
+      color: $dark-gray;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      &:hover {
+        background-color: rgba($primary-color, 0.1);
+        color: $primary-color;
+      }
+    }
+    
+    .emoji-picker-container {
+      position: absolute;
+      bottom: 40px;
+      left: 0;
+      z-index: 1000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      transform-origin: bottom left;
+      animation: fadeIn 0.2s ease;
+    }
+  }
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+// أنماط الوضع الليلي
+.dark-mode {
+  .creative-community {
+    .hero-header {
+      h1 {
+        background: linear-gradient(135deg, lighten($primary-color, 10%) 0%, lighten($secondary-color, 10%) 100%);
+      }
+      
+      p {
+        color: rgba($dark-text-primary, 0.7);
+      }
+      
+      .sparkle-icon {
+        color: rgba($secondary-color, 0.1);
+      }
+    }
+    
+    .animated-tabs {
+      .tab-btn {
+        color: $dark-text-secondary;
+        
+        &.active {
+          box-shadow: 0 5px 15px rgba($secondary-color, 0.3);
+        }
+      }
+    }
+    
+    .floating-action-btn {
+      box-shadow: 0 5px 20px rgba($secondary-color, 0.4);
+    }
+    
+    .post-card {
+      background: $dark-bg-tertiary;
+      
+      .author-info {
+        .avatar-fallback {
+          background: $secondary-color;
+        }
+        
+        h4 {
+          color: $dark-text-primary;
+        }
+        
+        .post-meta {
+          .role-badge {
+            background: $dark-bg-secondary;
+            color: $dark-text-secondary;
+          }
+          
+          .post-time {
+            color: $dark-text-tertiary;
+          }
+        }
+      }
+      
+      .post-content {
+        p {
+          color: $dark-text-primary;
+        }
+        
+        .tag {
+          background: rgba($secondary-color, 0.1);
+          color: $secondary-color;
+        }
+      }
+      
+      .post-actions {
+        border-top-color: $dark-border-color;
+        
+        .action-btn {
+          color: $dark-text-secondary;
+          
+          &:hover {
+            background: $dark-hover-bg;
+          }
+        }
+      }
+    }
+    
+    .post-composer-modal {
+      background: $dark-bg-tertiary;
+      
+      .composer-header {
+        h3 {
+          color: $secondary-color;
+        }
+      }
+      
+      textarea {
+        background: $dark-bg-secondary;
+        color: $dark-text-primary;
+        border-color: $dark-border-color;
+      }
+      
+      .file-attachment {
+        background: $dark-bg-secondary;
+        color: $dark-text-primary;
+      }
+    }
+    
+    .post-skeleton {
+      background: $dark-bg-tertiary;
+      
+      .skeleton-avatar,
+      .skeleton-author,
+      .skeleton-line,
+      .skeleton-actions {
+        background: $dark-bg-secondary;
+      }
+    }
+    
+    .empty-state {
+      background: $dark-bg-tertiary;
+      
+      h3 {
+        color: $dark-text-primary;
+      }
+      
+      p {
+        color: $dark-text-secondary;
+      }
+    }
+    
+    .achievements-feed {
+      background: $dark-bg-tertiary;
+      
+      h3 {
+        color: $secondary-color;
+      }
+      
+      .progress-bar {
+        background: $dark-bg-secondary;
+      }
+    }
+    
+    .emoji-trigger {
+      color: $dark-text-secondary;
+      
+      &:hover {
+        color: $secondary-color;
+      }
+    }
+  }
+}
+
+// تصميم متجاوب
+@media (max-width: 768px) {
+  .creative-community {
+    .hero-header {
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+    
+    .animated-tabs {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .tab-btn {
+        width: 90%;
+        justify-content: center;
+      }
+    }
+    
+    .posts-grid {
+      grid-template-columns: 1fr;
     }
   }
 }

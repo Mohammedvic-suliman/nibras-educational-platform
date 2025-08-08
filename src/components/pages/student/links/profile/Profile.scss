@@ -1,0 +1,365 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.profile-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fc;
+  direction: rtl;
+
+  .profile-header {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: white;
+    box-shadow: 0 1px 15px rgba(0, 0, 0, 0.04);
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $dark;
+      font-weight: 600;
+    }
+
+    .profile-actions {
+      .academic-year {
+        background: $primary-color;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .profile-scroll-area {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+
+    &:hover {
+      .profile-content::-webkit-scrollbar-thumb {
+        opacity: 1;
+      }
+    }
+
+    .profile-content {
+      height: 100%;
+      overflow-y: auto;
+      padding: 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba($primary-color, 0.5) transparent;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      &::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      
+      &::-webkit-scrollbar-thumb {
+        background: rgba($primary-color, 0.5);
+        border-radius: 4px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+    }
+  }
+
+  .profile-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .profile-identity {
+    display: flex;
+    align-items: center;
+    padding: 30px;
+    gap: 20px;
+    border-bottom: 1px solid #f0f0f0;
+
+    .avatar-container {
+      .avatar-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid $primary-color;
+        overflow: hidden;
+        background: #f8f9fa;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+
+    .identity-info {
+      h2 {
+        margin: 0 0 5px;
+        font-size: 1.4rem;
+        color: $dark;
+      }
+
+      .academic-info {
+        margin: 0 0 8px;
+        color: $gray;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .divider {
+          opacity: 0.3;
+        }
+      }
+
+      .school-info {
+        margin: 0;
+        color: $primary-color;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .profile-sections {
+    padding: 20px;
+
+    .profile-section {
+      margin-bottom: 30px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 20px;
+        color: $primary-color;
+        font-size: 1.1rem;
+
+        .section-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 15px;
+      background: #f9fafc;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #f1f5fd;
+        transform: translateY(-2px);
+      }
+
+      .info-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: $gray;
+        font-size: 0.9rem;
+
+        .info-icon {
+          color: $primary-color;
+          font-size: 0.9rem;
+        }
+      }
+
+      .info-value {
+        font-weight: 500;
+        color: $dark;
+      }
+    }
+  }
+
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+
+    .stat-card {
+      --card-color: #{$primary-color};
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.03);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
+      }
+
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+
+      .stat-content {
+        h3 {
+          margin: 0 0 5px;
+          font-size: 0.9rem;
+          color: $gray;
+        }
+
+        p {
+          margin: 0;
+          font-size: 1.3rem;
+          font-weight: 600;
+          color: var(--card-color);
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .profile-container {
+    background: $dark-bg-primary;
+
+    .profile-header {
+      background: $dark-bg-tertiary;
+      box-shadow: $dark-shadow;
+
+      h1 {
+        color: $dark-text-primary;
+      }
+
+      .profile-actions {
+        .academic-year {
+          background: $secondary-color;
+        }
+      }
+    }
+
+    .profile-scroll-area {
+      .profile-content {
+        scrollbar-color: rgba($secondary-color, 0.5) transparent;
+
+        &::-webkit-scrollbar-thumb {
+          background: rgba($secondary-color, 0.5);
+        }
+      }
+    }
+
+    .profile-card {
+      background: $dark-bg-tertiary;
+      box-shadow: $dark-shadow;
+    }
+
+    .profile-identity {
+      border-bottom-color: $dark-border-color;
+
+      .identity-info {
+        h2 {
+          color: $dark-text-primary;
+        }
+
+        .academic-info {
+          color: $dark-text-secondary;
+        }
+
+        .school-info {
+          color: $secondary-color;
+        }
+      }
+    }
+
+    .info-grid {
+      .info-item {
+        background: $dark-bg-secondary;
+
+        &:hover {
+          background: lighten($dark-bg-secondary, 5%);
+        }
+
+        .info-label {
+          color: $dark-text-secondary;
+
+          .info-icon {
+            color: $secondary-color;
+          }
+        }
+
+        .info-value {
+          color: $dark-text-primary;
+        }
+      }
+    }
+
+    .stats-cards {
+      .stat-card {
+        background: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+
+        .stat-content {
+          h3 {
+            color: $dark-text-secondary;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-container {
+    .profile-header {
+      padding: 15px 20px;
+    }
+
+    .profile-scroll-area {
+      .profile-content {
+        padding: 15px;
+      }
+    }
+
+    .profile-identity {
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+
+      .identity-info {
+        text-align: center;
+      }
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stats-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,390 +1,330 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  FiCalendar, FiCheckCircle, FiClock, 
-  FiUser, FiLogIn, FiLogOut, FiSearch,
-  FiFilter, FiDownload, FiBarChart2,
-  FiHash, FiChevronDown, FiPrinter
-} from 'react-icons/fi';
-import { FaFingerprint, FaChalkboardTeacher } from 'react-icons/fa';
-import { MdToday, MdDateRange, MdClass } from 'react-icons/md';
-import { BiUserPin, BiCalendar } from 'react-icons/bi';
-import AttendanceChart from './AttendanceChart';
+import React, { useState } from 'react';
 import './Attendance.scss';
+import { FiCalendar, FiClock, FiCheckCircle, FiXCircle, FiAlertCircle, FiDownload, FiSearch } from 'react-icons/fi';
+import Barcode from 'react-barcode';
+import { Bar } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const Attendance = () => {
-  // حالات المكون
   const [activeTab, setActiveTab] = useState('today');
-  const [authMethod, setAuthMethod] = useState('fingerprint');
-  const [studentCode, setStudentCode] = useState('');
-  const [showScanner, setShowScanner] = useState(false);
-  const [selectedClass, setSelectedClass] = useState('الصف الأول الثانوي أ');
-  
-  // بيانات الفصول
-  const classes = [
-    'الصف الأول الثانوي أ',
-    'الصف الأول الثانوي ب',
-    'الصف الثاني الثانوي أ',
-    'الصف الثاني الثانوي ب',
-    'الصف الثالث الثانوي أ',
-    'الصف الثالث الثانوي ب'
-  ];
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth() + 1);
+  const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
 
-  // بيانات الحضور
-  const [attendanceData, setAttendanceData] = useState({
-    today: generateTodayData(),
-    history: generateHistoryData()
+  // بيانات الحضور الافتراضية
+  const [attendanceData] = useState([
+    { id: 1, date: '2023-10-01', time: '08:15', status: 'present', class: 'الرياضيات', teacher: 'أ. أحمد علي' },
+    { id: 2, date: '2023-10-02', time: '08:30', status: 'late', class: 'الفيزياء', teacher: 'أ. سارة محمد' },
+    { id: 3, date: '2023-10-03', time: '--:--', status: 'absent', class: 'الكيمياء', teacher: 'د. خالد عبدالله' },
+    { id: 4, date: '2023-10-04', time: '08:10', status: 'present', class: 'اللغة العربية', teacher: 'أ. فاطمة حسن' },
+    { id: 5, date: '2023-10-05', time: '09:05', status: 'late', class: 'اللغة الإنجليزية', teacher: 'أ. محمد عمر' },
+    { id: 6, date: '2023-10-08', time: '08:20', status: 'present', class: 'التاريخ', teacher: 'أ. علي محمود' },
+    { id: 7, date: '2023-10-09', time: '--:--', status: 'absent', class: 'الجغرافيا', teacher: 'أ. إيمان سعيد' },
+    { id: 8, date: '2023-10-10', time: '08:00', status: 'present', class: 'الرياضيات', teacher: 'أ. أحمد علي' },
+  ]);
+
+  // فلترة البيانات حسب البحث
+  const filteredData = attendanceData.filter(item => {
+    const searchTermLower = searchTerm.toLowerCase();
+    return (
+      item.date.includes(searchTermLower) ||
+      item.class.toLowerCase().includes(searchTermLower) ||
+      item.teacher.toLowerCase().includes(searchTermLower) ||
+      item.status.toLowerCase().includes(searchTermLower)
+    );
   });
 
-  // إنشاء بيانات اليوم
-  function generateTodayData() {
-    return [
+  // فلترة البيانات حسب الشهر والسنة
+  const monthlyData = attendanceData.filter(item => {
+    const date = new Date(item.date);
+    return (
+      date.getMonth() + 1 === selectedMonth &&
+      date.getFullYear() === selectedYear
+    );
+  });
+
+  // بيانات إحصائية
+  const stats = {
+    present: attendanceData.filter(item => item.status === 'present').length,
+    absent: attendanceData.filter(item => item.status === 'absent').length,
+    late: attendanceData.filter(item => item.status === 'late').length,
+    total: attendanceData.length,
+  };
+
+  // بيانات الرسم البياني
+  const chartData = {
+    labels: ['حاضر', 'غائب', 'متأخر'],
+    datasets: [
       {
-        id: 1,
-        studentId: 'S-2023-001',
-        name: 'أحمد محمد',
-        class: 'الصف الأول الثانوي أ',
-        checkIn: '07:45',
-        checkOut: '13:30',
-        status: 'present',
-        late: false,
-        teacher: 'أ. علي حسن'
+        label: 'إحصائيات الحضور',
+        data: [stats.present, stats.absent, stats.late],
+        backgroundColor: [
+          '#1fc675',
+          '#ff4757',
+          '#ffa502',
+        ],
+        borderColor: [
+          '#1fc675',
+          '#ff4757',
+          '#ffa502',
+        ],
+        borderWidth: 1,
       },
-      // ... بيانات إضافية
-    ];
-  }
-
-  // إنشاء بيانات تاريخية
-  function generateHistoryData() {
-    return [
-      {
-        id: 101,
-        studentId: 'S-2023-001',
-        name: 'أحمد محمد',
-        class: 'الصف الأول الثانوي أ',
-        checkIn: '07:50',
-        checkOut: '13:25',
-        status: 'present',
-        date: '2023-10-15',
-        teacher: 'أ. علي حسن'
-      },
-      // ... بيانات إضافية
-    ];
-  }
-
-  // تسجيل الحضور
-  const handleCheckIn = (method) => {
-    if (method === 'code' && !studentCode) {
-      alert('الرجاء إدخال الرقم الأكاديمي للطالب');
-      return;
-    }
-
-    const newRecord = {
-      id: Date.now(),
-      studentId: method === 'code' ? studentCode : 'FP-' + Math.floor(Math.random() * 10000),
-      name: 'طالب جديد',
-      class: selectedClass,
-      checkIn: new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }),
-      checkOut: '-',
-      status: 'present',
-      late: false,
-      teacher: 'أ. ' + ['علي حسن', 'محمد أحمد', 'سارة خالد'][Math.floor(Math.random() * 3)]
-    };
-
-    setAttendanceData(prev => ({
-      ...prev,
-      today: [newRecord, ...prev.today]
-    }));
-
-    setShowScanner(false);
-    setStudentCode('');
+    ],
   };
 
-  // تصدير البيانات
-  const exportData = () => {
-    const dataStr = JSON.stringify(filteredRecords, null, 2);
-    const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
-    const exportFileDefaultName = `حضور-طلاب-${selectedClass}.json`;
-    
-    const linkElement = document.createElement('a');
-    linkElement.setAttribute('href', dataUri);
-    linkElement.setAttribute('download', exportFileDefaultName);
-    linkElement.click();
-  };
-
-  // طباعة البيانات
-  const printData = () => {
-    window.print();
-  };
-
-  // تصفية البيانات
-  const filteredRecords = attendanceData[activeTab].filter(record => 
-    record.class === selectedClass
-  );
-
-  // إحصائيات الحضور
-  const attendanceStats = {
-    present: filteredRecords.filter(r => r.status === 'present').length,
-    absent: filteredRecords.filter(r => r.status === 'absent').length,
-    late: filteredRecords.filter(r => r.late).length,
-    total: filteredRecords.length
-  };
+  // توليد باركود فريد للطالب
+  const studentBarcode = `STD-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
 
   return (
-    <div className="attendance-dashboard">
-      {/* شريط العنوان */}
-      <div className="dashboard-header">
-        <div className="header-title">
-          <FaChalkboardTeacher className="header-icon" />
-          <h1>نظام الحضور والانصراف - المرحلة الثانوية</h1>
-        </div>
-        <div className="class-selector">
-          <MdClass className="selector-icon" />
-          <select 
-            value={selectedClass} 
-            onChange={(e) => setSelectedClass(e.target.value)}
-          >
-            {classes.map(cls => (
-              <option key={cls} value={cls}>{cls}</option>
-            ))}
-          </select>
+    <div className="attendance-container">
+      <div className="attendance-header">
+        <h2>سجل الحضور والغياب</h2>
+        <div className="header-actions">
+          <button className="download-btn">
+            <FiDownload /> تصدير البيانات
+          </button>
         </div>
       </div>
 
-      {/* شريط التحكم */}
-      <div className="control-panel">
-        <div className="tabs">
-          <button 
-            className={`tab-btn ${activeTab === 'today' ? 'active' : ''}`}
-            onClick={() => setActiveTab('today')}
-          >
-            <MdToday /> حضور اليوم
-          </button>
-          <button 
-            className={`tab-btn ${activeTab === 'history' ? 'active' : ''}`}
-            onClick={() => setActiveTab('history')}
-          >
-            <MdDateRange /> السجل التاريخي
-          </button>
-        </div>
-
-        <div className="actions">
-          <button 
-            className="action-btn primary"
-            onClick={() => setShowScanner(true)}
-          >
-            <FaFingerprint /> تسجيل حضور
-          </button>
-          <div className="action-group">
-            <button className="action-btn" onClick={exportData}>
-              <FiDownload /> تصدير
-            </button>
-            <button className="action-btn" onClick={printData}>
-              <FiPrinter /> طباعة
-            </button>
-          </div>
-        </div>
+      <div className="attendance-tabs">
+        <button
+          className={`tab-btn ${activeTab === 'today' ? 'active' : ''}`}
+          onClick={() => setActiveTab('today')}
+        >
+          حضور اليوم
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'monthly' ? 'active' : ''}`}
+          onClick={() => setActiveTab('monthly')}
+        >
+          الحضور الشهري
+        </button>
+        <button
+          className={`tab-btn ${activeTab === 'barcode' ? 'active' : ''}`}
+          onClick={() => setActiveTab('barcode')}
+        >
+          باركود الحضور
+        </button>
       </div>
 
-      {/* إحصائيات سريعة */}
-      <div className="quick-stats">
-        <div className="stat-card">
-          <div className="stat-icon total">
-            <BiUserPin />
-          </div>
-          <div className="stat-info">
-            <h3>إجمالي الطلاب</h3>
-            <p>{attendanceStats.total}</p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-icon present">
-            <FiCheckCircle />
-          </div>
-          <div className="stat-info">
-            <h3>الحضور</h3>
-            <p>{attendanceStats.present} <span>({attendanceStats.total > 0 ? Math.round((attendanceStats.present / attendanceStats.total) * 100) : 0}%)</span></p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-icon late">
-            <FiClock />
-          </div>
-          <div className="stat-info">
-            <h3>المتأخرين</h3>
-            <p>{attendanceStats.late}</p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <div className="stat-icon absent">
-            <FiUser />
-          </div>
-          <div className="stat-info">
-            <h3>الغياب</h3>
-            <p>{attendanceStats.absent}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* نافذة تسجيل الحضور */}
-      {showScanner && (
-        <div className="attendance-modal">
-          <div className="modal-content">
-            <div className="modal-header">
-              <h2>تسجيل حضور الطالب</h2>
-              <button 
-                className="close-btn"
-                onClick={() => setShowScanner(false)}
-              >
-                &times;
-              </button>
-            </div>
-
-            <div className="auth-tabs">
-              <button
-                className={`auth-tab ${authMethod === 'fingerprint' ? 'active' : ''}`}
-                onClick={() => setAuthMethod('fingerprint')}
-              >
-                <FaFingerprint /> البصمة
-              </button>
-              <button
-                className={`auth-tab ${authMethod === 'code' ? 'active' : ''}`}
-                onClick={() => setAuthMethod('code')}
-              >
-                <FiHash /> الرقم الأكاديمي
-              </button>
-            </div>
-
-            <div className="auth-content">
-              {authMethod === 'code' ? (
-                <div className="code-auth">
-                  <div className="input-group">
-                    <label>الرقم الأكاديمي:</label>
-                    <input
-                      type="text"
-                      value={studentCode}
-                      onChange={(e) => setStudentCode(e.target.value)}
-                      placeholder="أدخل الرقم الأكاديمي"
-                    />
-                  </div>
-                  <div className="modal-actions">
-                    <button 
-                      className="submit-btn"
-                      onClick={() => handleCheckIn('code')}
-                    >
-                      <FiLogIn /> تأكيد الحضور
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="fingerprint-auth">
-                  <div className="scanner-animation">
-                    <FaFingerprint className="fingerprint-icon" />
-                    <div className="scanning-effect"></div>
-                  </div>
-                  <p>يرجى وضع الإصبع على قارئ البصمة</p>
-                  <button 
-                    className="alternative-btn"
-                    onClick={() => setAuthMethod('code')}
-                  >
-                    استخدام الرقم الأكاديمي بدلاً من ذلك
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* محتوى رئيسي */}
-      <div className="main-content">
-        {/* جدول الحضور */}
-        <div className="attendance-table-container">
-          <div className="table-header">
-            <h2>
-              <FiCalendar /> {activeTab === 'today' ? 'حضور اليوم' : 'السجل التاريخي'}
-              <span className="class-name">{selectedClass}</span>
-            </h2>
-            <div className="table-actions">
-              <div className="search-box">
-                <FiSearch />
-                <input type="text" placeholder="ابحث عن طالب..." />
+      <div className="attendance-content">
+        {activeTab === 'today' && (
+          <>
+            <div className="stats-cards">
+              <div className="stat-card present">
+                <h3>حاضر</h3>
+                <p>{stats.present} <span>حصة</span></p>
+              </div>
+              <div className="stat-card absent">
+                <h3>غائب</h3>
+                <p>{stats.absent} <span>حصة</span></p>
+              </div>
+              <div className="stat-card late">
+                <h3>متأخر</h3>
+                <p>{stats.late} <span>حصة</span></p>
+              </div>
+              <div className="stat-card total">
+                <h3>المجموع</h3>
+                <p>{stats.total} <span>حصة</span></p>
               </div>
             </div>
-          </div>
 
-          <div className="responsive-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الرقم الأكاديمي</th>
-                  <th>اسم الطالب</th>
-                  <th>وقت الدخول</th>
-                  <th>وقت الخروج</th>
-                  <th>الحالة</th>
-                  <th>المعلم</th>
-                  {activeTab === 'history' && <th>التاريخ</th>}
-                </tr>
-              </thead>
-              <tbody>
-                {filteredRecords.length > 0 ? (
-                  filteredRecords.map((record, index) => (
-                    <tr key={record.id} className={record.status}>
-                      <td>{index + 1}</td>
-                      <td>{record.studentId}</td>
-                      <td>{record.name}</td>
-                      <td>
-                        <span className="time-badge">
-                          <FiLogIn /> {record.checkIn}
-                        </span>
-                      </td>
-                      <td>
-                        {record.checkOut !== '-' ? (
-                          <span className="time-badge">
-                            <FiLogOut /> {record.checkOut}
-                          </span>
-                        ) : '-'}
-                      </td>
-                      <td>
-                        <span className={`status-badge ${record.status} ${record.late ? 'late' : ''}`}>
-                          {record.status === 'present' ? (
-                            record.late ? 'متأخر' : 'حاضر'
-                          ) : 'غائب'}
-                        </span>
-                      </td>
-                      <td>{record.teacher}</td>
-                      {activeTab === 'history' && <td>{record.date}</td>}
-                    </tr>
-                  ))
-                ) : (
-                  <tr className="no-records">
-                    <td colSpan={activeTab === 'today' ? 7 : 8}>
-                      لا توجد سجلات متاحة للعرض
-                    </td>
+            <div className="chart-container">
+              <Bar data={chartData} />
+            </div>
+
+            <div className="search-bar">
+              <div className="search-input">
+                <FiSearch className="search-icon" />
+                <input
+                  type="text"
+                  placeholder="ابحث عن حصة، مدرس، تاريخ أو حالة..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <div className="attendance-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>الحصة</th>
+                    <th>المدرس</th>
+                    <th>وقت الحضور</th>
+                    <th>الحالة</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
+                </thead>
+                <tbody>
+                  {filteredData.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.date}</td>
+                      <td>{item.class}</td>
+                      <td>{item.teacher}</td>
+                      <td>{item.time}</td>
+                      <td>
+                        <span className={`status-badge ${item.status}`}>
+                          {item.status === 'present' && <><FiCheckCircle /> حاضر</>}
+                          {item.status === 'absent' && <><FiXCircle /> غائب</>}
+                          {item.status === 'late' && <><FiAlertCircle /> متأخر</>}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
 
-        {/* الرسوم البيانية */}
-        <div className="charts-section">
-          <div className="chart-card">
-            <div className="chart-header">
-              <h3><FiBarChart2 /> إحصائيات الحضور</h3>
-              <div className="time-filter">
-                <BiCalendar />
-                <select>
-                  <option>هذا الأسبوع</option>
-                  <option>هذا الشهر</option>
-                  <option>هذا الفصل</option>
-                </select>
+        {activeTab === 'monthly' && (
+          <>
+            <div className="monthly-filters">
+              <select
+                value={selectedMonth}
+                onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
+              >
+                <option value="1">يناير</option>
+                <option value="2">فبراير</option>
+                <option value="3">مارس</option>
+                <option value="4">أبريل</option>
+                <option value="5">مايو</option>
+                <option value="6">يونيو</option>
+                <option value="7">يوليو</option>
+                <option value="8">أغسطس</option>
+                <option value="9">سبتمبر</option>
+                <option value="10">أكتوبر</option>
+                <option value="11">نوفمبر</option>
+                <option value="12">ديسمبر</option>
+              </select>
+              
+              <select
+                value={selectedYear}
+                onChange={(e) => setSelectedYear(parseInt(e.target.value))}
+              >
+                <option value="2023">2023</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+              </select>
+            </div>
+
+            <div className="monthly-stats">
+              <div className="monthly-stat">
+                <h4>نسبة الحضور</h4>
+                <div className="progress-bar">
+                  <div 
+                    className="progress-fill" 
+                    style={{ width: `${(stats.present / stats.total) * 100}%` }}
+                  ></div>
+                  <span>{Math.round((stats.present / stats.total) * 100)}%</span>
+                </div>
+              </div>
+              
+              <div className="monthly-stat">
+                <h4>نسبة الغياب</h4>
+                <div className="progress-bar">
+                  <div 
+                    className="progress-fill absent" 
+                    style={{ width: `${(stats.absent / stats.total) * 100}%` }}
+                  ></div>
+                  <span>{Math.round((stats.absent / stats.total) * 100)}%</span>
+                </div>
+              </div>
+              
+              <div className="monthly-stat">
+                <h4>نسبة التأخر</h4>
+                <div className="progress-bar">
+                  <div 
+                    className="progress-fill late" 
+                    style={{ width: `${(stats.late / stats.total) * 100}%` }}
+                  ></div>
+                  <span>{Math.round((stats.late / stats.total) * 100)}%</span>
+                </div>
               </div>
             </div>
-            <AttendanceChart data={filteredRecords} />
+
+            <div className="attendance-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>التاريخ</th>
+                    <th>الحصة</th>
+                    <th>المدرس</th>
+                    <th>وقت الحضور</th>
+                    <th>الحالة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {monthlyData.map((item) => (
+                    <tr key={item.id}>
+                      <td>{item.date}</td>
+                      <td>{item.class}</td>
+                      <td>{item.teacher}</td>
+                      <td>{item.time}</td>
+                      <td>
+                        <span className={`status-badge ${item.status}`}>
+                          {item.status === 'present' && <><FiCheckCircle /> حاضر</>}
+                          {item.status === 'absent' && <><FiXCircle /> غائب</>}
+                          {item.status === 'late' && <><FiAlertCircle /> متأخر</>}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {activeTab === 'barcode' && (
+          <div className="barcode-section">
+            <div className="barcode-card">
+              <h3>باركود الحضور الخاص بك</h3>
+              <p>يمكنك استخدام هذا الباركود لتسجيل الحضور في الحصص</p>
+              
+              <div className="barcode-container">
+                <Barcode 
+                  value={studentBarcode} 
+                  width={2}
+                  height={100}
+                  displayValue={false}
+                />
+              </div>
+              
+              <div className="barcode-number">
+                <span>{studentBarcode}</span>
+              </div>
+              
+              <div className="barcode-instructions">
+                <h4>تعليمات الاستخدام:</h4>
+                <ol>
+                  <li>قم بعرض هذا الباركود أمام قارئ الباركود في الفصل</li>
+                  <li>انتظر سماع صوت تأكيد الحضور</li>
+                  <li>سيتم تسجيل حضورك تلقائياً في النظام</li>
+                </ol>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

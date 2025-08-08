@@ -21,6 +21,9 @@ import Messages from "./links/messages/Messages";
 import Community from "./links/community/Community";
 import Announcements from "./links/announcements/Announcements";
 import Attendance from "./links/attendance/Attendance";
+import Achievements from "./links/achievements/Achievements";
+import Profile from "./links/profile/Profile";
+import Settings from "./links/settings/Settings";
 
 const Dashboard = () => {
   const [darkMode, setDarkMode] = useState(false);
@@ -741,15 +744,15 @@ const Dashboard = () => {
             {activeTab === "students" && <div className="tab-content">محتويات النتائج قريباً</div>}
             {activeTab === "results" && <Results/>}
             {activeTab === "announcements" && <Announcements/>}
-            {activeTab === "profile" && <div className="tab-content">محتويات الملف الشخصي قريباً</div>}
-            {activeTab === "settings" && <div className="tab-content">محتويات الإعدادات قريباً</div>}           
+            {activeTab === "profile" && <Profile/>}
+            {activeTab === "settings" && <Settings/>}           
             {activeTab === "courses" &&<Courses/> }
             {activeTab === "library" &&<Library/>}
             {activeTab === "attendance" && <Attendance/>}
             {activeTab === "community" &&<Community/>}
             {activeTab === "messages" && <Messages/>}
             {activeTab === "assignments" &&<Assignments/>}
-            {activeTab === "achievements" &&<div></div> }
+            {activeTab === "achievements" &&<Achievements/> }
             {activeTab === "bookmarks" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
             {activeTab === "downloads" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
             {activeTab === "purchases" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
