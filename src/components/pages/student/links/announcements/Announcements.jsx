@@ -1,415 +1,230 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  FiBell, FiCalendar, FiFilter, FiSearch, 
-  FiX, FiChevronDown, FiChevronUp, 
-  FiDownload, FiEye, FiEyeOff, FiStar
-} from 'react-icons/fi';
-import { GrAnnounce } from 'react-icons/gr';
-import { RiNotificationBadgeLine } from 'react-icons/ri';
+import React, { useState } from 'react';
 import './Announcements.scss';
+import { 
+  FiBell, FiAlertTriangle, FiCalendar, FiAward, 
+  FiDollarSign, FiBook, FiClock, FiCheckCircle,
+  FiFilter, FiSearch, FiChevronDown, FiChevronUp
+} from 'react-icons/fi';
+import { FaChalkboardTeacher, FaSchool } from 'react-icons/fa';
+import { BsMegaphoneFill } from 'react-icons/bs';
 
 const Announcements = () => {
-  const [announcements, setAnnouncements] = useState([
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedAnnouncement, setExpandedAnnouncement] = useState(null);
+
+  const announcementTypes = {
+    exam: { name: 'امتحانات', icon: <FiBook />, color: '#ff4757' },
+    result: { name: 'نتائج', icon: <FiAward />, color: '#1fc675' },
+    payment: { name: 'رسوم', icon: <FiDollarSign />, color: '#0072ff' },
+    assignment: { name: 'واجبات', icon: <FiCheckCircle />, color: '#ffa502' },
+    delay: { name: 'تأجيل', icon: <FiClock />, color: '#57606f' },
+    event: { name: 'فعاليات', icon: <FiCalendar />, color: '#7d5fff' },
+    general: { name: 'عام', icon: <BsMegaphoneFill />, color: '#2ed573' }
+  };
+
+  const announcements = [
     {
       id: 1,
-      title: "بدء التسجيل للفصل الدراسي الجديد",
-      content: "يتوجب على جميع الطلاب إكمال عملية التسجيل للفصل الدراسي القادم قبل تاريخ 15 أكتوبر. يمكنكم الدخول إلى البوابة الأكاديمية لإتمام الإجراءات.",
-      date: "2023-10-01",
-      priority: "high",
-      category: "أكاديمي",
-      read: false,
-      pinned: true,
-      attachments: [
-        { name: "جدول الفصول.pdf", size: "2.4MB" },
-        { name: "تعليمات التسجيل.docx", size: "1.2MB" }
-      ]
+      title: 'جدول امتحانات منتصف الفصل',
+      type: 'exam',
+      date: '2023-10-15',
+      author: 'إدارة المدرسة',
+      content: 'سيتم عقد امتحانات منتصف الفصل للفصل الدراسي الأول خلال الفترة من 25/10/2023 إلى 30/10/2023. يرجى الاطلاع على الجدول المرفق والتأكد من مواعيد الامتحانات لكل مادة.',
+      attachment: 'exam_schedule.pdf',
+      priority: 'high',
+      isNew: true
     },
     {
       id: 2,
-      title: "إغلاق المبنى الرئيسي للصيانة",
-      content: "سيكون المبنى الرئيسي مغلقاً يوم السبت القادم الموافق 7 أكتوبر لإجراء أعمال صيانة دورية. نعتذر عن أي إزعاج قد يسببه ذلك.",
-      date: "2023-09-28",
-      priority: "medium",
-      category: "إداري",
-      read: true,
-      pinned: false,
-      attachments: []
+      title: 'نتائج اختبارات الشهر الأول',
+      type: 'result',
+      date: '2023-10-10',
+      author: 'قسم الرياضيات',
+      content: 'تم رفع نتائج اختبارات الشهر الأول لمادة الرياضيات. يمكن الاطلاع على النتائج من خلال نظام إدارة التعلم أو من خلال سكرتارية المدرسة.',
+      priority: 'medium',
+      isNew: true
     },
     {
       id: 3,
-      title: "ورشة عمل في البرمجة التقدمية",
-      content: "تدعو الكلية جميع الطلاب المهتمين لحضور ورشة عمل في البرمجة التقدمية والتي ستقام يوم الأربعاء القادم في القاعة 102 من الساعة 10 صباحاً حتى 2 ظهراً.",
-      date: "2023-09-25",
-      priority: "low",
-      category: "فعاليات",
-      read: false,
-      pinned: false,
-      attachments: [
-        { name: "جدول الورشة.pdf", size: "1.8MB" }
-      ]
+      title: 'سداد رسوم الفصل الدراسي الأول',
+      type: 'payment',
+      date: '2023-10-05',
+      author: 'الشؤون المالية',
+      content: 'يجب سداد رسوم الفصل الدراسي الأول كاملة قبل تاريخ 20/10/2023. يمكن السداد عبر البنك أو في مقر المدرسة خلال ساعات الدوام الرسمي.',
+      priority: 'high'
+    },
+    {
+      id: 4,
+      title: 'تأجيل محاضرة الفيزياء',
+      type: 'delay',
+      date: '2023-10-12',
+      author: 'أ. أحمد محمد',
+      content: 'نظرًا لظروف طارئة، سيتم تأجيل محاضرة الفيزياء المقررة ليوم الأحد 15/10/2023 إلى يوم الثلاثاء 17/10/2023 في نفس التوقيت.',
+      priority: 'low'
+    },
+    {
+      id: 5,
+      title: 'واجب الرياضيات الأسبوعي',
+      type: 'assignment',
+      date: '2023-10-08',
+      author: 'أ. سارة عبدالله',
+      content: 'الواجب الأسبوعي لمادة الرياضيات: حل التمارين من صفحة 45 إلى صفحة 48 من الكتاب المدرسي. سيتم تسليم الواجب يوم الأحد القادم 15/10/2023.',
+      priority: 'medium'
+    },
+    {
+      id: 6,
+      title: 'فعالية اليوم الوطني',
+      type: 'event',
+      date: '2023-09-20',
+      author: 'نشاط الطلاب',
+      content: 'تحتفل المدرسة باليوم الوطني يوم الأربعاء القادم 23/9/2023. سيتم تنظيم فعاليات وأنشطة متنوعة تبدأ من الساعة 8 صباحًا. نرحب بحضور جميع الطلاب.',
+      priority: 'medium'
+    },
+    {
+      id: 7,
+      title: 'تغيير موعد طابور الصباح',
+      type: 'general',
+      date: '2023-10-01',
+      author: 'الإدارة المدرسية',
+      content: 'اعتبارًا من يوم الأحد القادم 8/10/2023، سيتم تغيير موعد طابور الصباح ليبدأ في الساعة 7:15 صباحًا بدلاً من 7:30 صباحًا.',
+      priority: 'low'
     }
-  ]);
+  ];
 
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filters, setFilters] = useState({
-    category: 'all',
-    priority: 'all',
-    readStatus: 'all',
-    pinnedOnly: false
-  });
-  const [expandedId, setExpandedId] = useState(null);
-  const [viewMode, setViewMode] = useState('list'); // 'list' or 'grid'
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-
-  // تصفية الإعلانات حسب معايير البحث
-  const filteredAnnouncements = announcements.filter(ann => {
-    const matchesSearch = ann.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                         ann.content.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesCategory = filters.category === 'all' || ann.category === filters.category;
-    const matchesPriority = filters.priority === 'all' || ann.priority === filters.priority;
-    const matchesReadStatus = filters.readStatus === 'all' || 
-                            (filters.readStatus === 'read' && ann.read) || 
-                            (filters.readStatus === 'unread' && !ann.read);
-    const matchesPinned = !filters.pinnedOnly || ann.pinned;
-    
-    return matchesSearch && matchesCategory && matchesPriority && matchesReadStatus && matchesPinned;
+  const filteredAnnouncements = announcements.filter(announcement => {
+    const matchesFilter = activeFilter === 'all' || announcement.type === activeFilter;
+    const matchesSearch = announcement.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                         announcement.content.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesFilter && matchesSearch;
   });
 
-  // تنظيم الإعلانات حسب التثبيت والأولوية
-  const sortedAnnouncements = [...filteredAnnouncements].sort((a, b) => {
-    if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
-    if (a.priority === 'high' && b.priority !== 'high') return -1;
-    if (b.priority === 'high' && a.priority !== 'high') return 1;
-    return new Date(b.date) - new Date(a.date);
-  });
-
-  const categories = [...new Set(announcements.map(a => a.category))];
-  const unreadCount = announcements.filter(a => !a.read).length;
-
-  // إجراءات المستخدم
-  const toggleRead = (id) => {
-    setAnnouncements(announcements.map(a => 
-      a.id === id ? { ...a, read: !a.read } : a
-    ));
-  };
-
-  const togglePin = (id) => {
-    setAnnouncements(announcements.map(a => 
-      a.id === id ? { ...a, pinned: !a.pinned } : a
-    ));
-  };
-
-  const toggleExpand = (id) => {
-    setExpandedId(expandedId === id ? null : id);
-    if (expandedId !== id) {
-      markAsRead(id);
+  const toggleAnnouncement = (id) => {
+    if (expandedAnnouncement === id) {
+      setExpandedAnnouncement(null);
+    } else {
+      setExpandedAnnouncement(id);
     }
   };
 
-  const markAsRead = (id) => {
-    setAnnouncements(announcements.map(a => 
-      a.id === id ? { ...a, read: true } : a
-    ));
-  };
-
-  const markAllAsRead = () => {
-    setAnnouncements(announcements.map(a => ({ ...a, read: true })));
+  const formatDate = (dateString) => {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    return new Date(dateString).toLocaleDateString('ar-EG', options);
   };
 
   return (
     <div className="announcements-container">
-      {/* شريط التحكم العلوي */}
-      <div className="announcements-toolbar">
-        <div className="toolbar-left">
-          <div className="view-title">
-            <GrAnnounce className="title-icon" />
-            <h2>الإعلانات</h2>
-            {unreadCount > 0 && (
-              <span className="unread-count">{unreadCount}+</span>
-            )}
-          </div>
-          
-          <div className="view-actions">
-            <button 
-              className={`view-btn ${viewMode === 'list' ? 'active' : ''}`}
-              onClick={() => setViewMode('list')}
-              title="عرض قائمة"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="3" y="4" width="14" height="2" rx="1" fill="currentColor"/>
-                <rect x="3" y="9" width="14" height="2" rx="1" fill="currentColor"/>
-                <rect x="3" y="14" width="14" height="2" rx="1" fill="currentColor"/>
-              </svg>
-            </button>
-            <button 
-              className={`view-btn ${viewMode === 'grid' ? 'active' : ''}`}
-              onClick={() => setViewMode('grid')}
-              title="عرض شبكة"
-            >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <rect x="2" y="2" width="7" height="7" rx="1" fill="currentColor"/>
-                <rect x="11" y="2" width="7" height="7" rx="1" fill="currentColor"/>
-                <rect x="2" y="11" width="7" height="7" rx="1" fill="currentColor"/>
-                <rect x="11" y="11" width="7" height="7" rx="1" fill="currentColor"/>
-              </svg>
-            </button>
-          </div>
+      <div className="announcements-header">
+        <h2>
+          <BsMegaphoneFill className="header-icon" />
+          الإعلانات المدرسية
+        </h2>
+        <p>اطلع على آخر الإعلانات والتحديثات من المدرسة</p>
+      </div>
+
+      <div className="announcements-controls">
+        <div className="search-box">
+          <FiSearch className="search-icon" />
+          <input
+            type="text"
+            placeholder="ابحث في الإعلانات..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
         </div>
-        
-        <div className="toolbar-right">
-          <div className="search-container">
-            <FiSearch className="search-icon" />
-            <input
-              type="text"
-              placeholder="ابحث في الإعلانات..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-            {searchTerm && (
-              <button className="clear-search" onClick={() => setSearchTerm('')}>
-                <FiX />
-              </button>
-            )}
-          </div>
-          
-          <div className="filter-container">
-            <button 
-              className={`filter-btn ${isFilterOpen ? 'active' : ''}`}
-              onClick={() => setIsFilterOpen(!isFilterOpen)}
-            >
-              <FiFilter />
-              <span>تصفية</span>
-            </button>
-            
-            {isFilterOpen && (
-              <div className="filter-dropdown">
-                <div className="filter-section">
-                  <label>حالة الإعلان:</label>
-                  <select
-                    value={filters.readStatus}
-                    onChange={(e) => setFilters({...filters, readStatus: e.target.value})}
-                  >
-                    <option value="all">الكل</option>
-                    <option value="read">مقروء</option>
-                    <option value="unread">غير مقروء</option>
-                  </select>
-                </div>
-                
-                <div className="filter-section">
-                  <label>أولوية:</label>
-                  <select
-                    value={filters.priority}
-                    onChange={(e) => setFilters({...filters, priority: e.target.value})}
-                  >
-                    <option value="all">الكل</option>
-                    <option value="high">عالي</option>
-                    <option value="medium">متوسط</option>
-                    <option value="low">منخفض</option>
-                  </select>
-                </div>
-                
-                <div className="filter-section">
-                  <label>الفئة:</label>
-                  <select
-                    value={filters.category}
-                    onChange={(e) => setFilters({...filters, category: e.target.value})}
-                  >
-                    <option value="all">الكل</option>
-                    {categories.map(cat => (
-                      <option key={cat} value={cat}>{cat}</option>
-                    ))}
-                  </select>
-                </div>
-                
-                <div className="filter-actions">
-                  <button 
-                    className="filter-reset"
-                    onClick={() => setFilters({
-                      category: 'all',
-                      priority: 'all',
-                      readStatus: 'all',
-                      pinnedOnly: false
-                    })}
-                  >
-                    إعادة تعيين
-                  </button>
-                  <button 
-                    className="filter-close"
-                    onClick={() => setIsFilterOpen(false)}
-                  >
-                    تطبيق
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-          
+
+        <div className="filter-buttons">
           <button 
-            className="mark-read-btn"
-            onClick={markAllAsRead}
-            disabled={unreadCount === 0}
+            className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
+            onClick={() => setActiveFilter('all')}
           >
-            تعيين الكل كمقروء
+            الكل
           </button>
+          {Object.entries(announcementTypes).map(([key, value]) => (
+            <button
+              key={key}
+              className={`filter-btn ${activeFilter === key ? 'active' : ''}`}
+              onClick={() => setActiveFilter(key)}
+              style={{ color: activeFilter === key ? value.color : '' }}
+            >
+              {value.icon}
+              {value.name}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* لوحة الفلاتر السريعة */}
-      <div className="quick-filters">
-        <button 
-          className={`quick-filter ${filters.pinnedOnly ? 'active' : ''}`}
-          onClick={() => setFilters({...filters, pinnedOnly: !filters.pinnedOnly})}
-        >
-          <FiStar /> المثبتة فقط
-        </button>
-        {categories.map(cat => (
-          <button
-            key={cat}
-            className={`quick-filter ${filters.category === cat ? 'active' : ''}`}
-            onClick={() => setFilters({...filters, category: filters.category === cat ? 'all' : cat})}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      {/* محتوى الإعلانات */}
-      <div className={`announcements-content ${viewMode}`}>
-        {sortedAnnouncements.length === 0 ? (
-          <div className="empty-state">
-            <RiNotificationBadgeLine className="empty-icon" />
-            <h3>لا توجد إعلانات لعرضها</h3>
-            <p>حاول تعديل عوامل التصفية أو البحث عن شيء مختلف</p>
-          </div>
-        ) : viewMode === 'list' ? (
-          <div className="announcements-list">
-            {sortedAnnouncements.map(ann => (
+      <div className="announcements-list">
+        {filteredAnnouncements.length > 0 ? (
+          filteredAnnouncements.map(announcement => (
+            <div 
+              key={announcement.id}
+              className={`announcement-card ${announcement.priority} ${expandedAnnouncement === announcement.id ? 'expanded' : ''}`}
+            >
               <div 
-                key={ann.id}
-                className={`announcement-card ${ann.priority} ${ann.read ? '' : 'unread'} ${ann.pinned ? 'pinned' : ''}`}
+                className="announcement-header"
+                onClick={() => toggleAnnouncement(announcement.id)}
               >
-                <div className="card-header" onClick={() => toggleExpand(ann.id)}>
-                  <div className="card-badge">
-                    {ann.priority === 'high' && (
-                      <span className="priority-badge high">عاجل</span>
-                    )}
-                    {!ann.read && (
-                      <span className="unread-badge">جديد</span>
-                    )}
-                  </div>
-                  
-                  <div className="card-main">
-                    <div className="card-title">
-                      <h3>{ann.title}</h3>
-                      {ann.pinned && (
-                        <FiStar className="pin-icon" />
-                      )}
-                    </div>
-                    <div className="card-meta">
-                      <span className="category">{ann.category}</span>
-                      <span className="date">
-                        <FiCalendar /> {new Date(ann.date).toLocaleDateString('ar-SA')}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <button 
-                    className="toggle-btn"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleExpand(ann.id);
-                    }}
-                  >
-                    {expandedId === ann.id ? <FiChevronUp /> : <FiChevronDown />}
-                  </button>
+                <div className="announcement-type" style={{ backgroundColor: announcementTypes[announcement.type].color }}>
+                  {announcementTypes[announcement.type].icon}
+                  <span>{announcementTypes[announcement.type].name}</span>
                 </div>
                 
-                {expandedId === ann.id && (
-                  <div className="card-details">
-                    <div className="card-content">
-                      <p>{ann.content}</p>
-                      
-                      {ann.attachments.length > 0 && (
-                        <div className="attachments">
-                          <h4>المرفقات:</h4>
-                          <div className="attachment-list">
-                            {ann.attachments.map((file, idx) => (
-                              <div key={idx} className="attachment-item">
-                                <div className="file-info">
-                                  <span className="file-name">{file.name}</span>
-                                  <span className="file-size">{file.size}</span>
-                                </div>
-                                <button className="download-btn">
-                                  <FiDownload /> تحميل
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    
-                    <div className="card-actions">
-                      <button 
-                        className={`action-btn ${ann.read ? 'read' : ''}`}
-                        onClick={() => toggleRead(ann.id)}
-                      >
-                        {ann.read ? <FiEyeOff /> : <FiEye />}
-                        <span>{ann.read ? 'وضع غير مقروء' : 'وضع مقروء'}</span>
-                      </button>
-                      <button 
-                        className={`action-btn ${ann.pinned ? 'pinned' : ''}`}
-                        onClick={() => togglePin(ann.id)}
-                      >
-                        <FiStar />
-                        <span>{ann.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</span>
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="announcements-grid">
-            {sortedAnnouncements.map(ann => (
-              <div 
-                key={ann.id}
-                className={`announcement-card ${ann.priority} ${ann.read ? '' : 'unread'} ${ann.pinned ? 'pinned' : ''}`}
-                onClick={() => {
-                  toggleExpand(ann.id === expandedId ? null : ann.id);
-                  markAsRead(ann.id);
-                }}
-              >
-                <div className="card-badge">
-                  {ann.priority === 'high' && (
-                    <span className="priority-badge high">عاجل</span>
-                  )}
-                  {!ann.read && (
-                    <span className="unread-badge">جديد</span>
-                  )}
+                <div className="announcement-title">
+                  <h3>{announcement.title}</h3>
+                  {announcement.isNew && <span className="new-badge">جديد</span>}
                 </div>
                 
-                {ann.pinned && (
-                  <FiStar className="pin-icon" />
-                )}
-                
-                <div className="card-main">
-                  <h3>{ann.title}</h3>
-                  <p className="card-excerpt">
-                    {ann.content.substring(0, 100)}{ann.content.length > 100 ? '...' : ''}
-                  </p>
-                </div>
-                
-                <div className="card-footer">
-                  <span className="category">{ann.category}</span>
-                  <span className="date">
-                    <FiCalendar /> {new Date(ann.date).toLocaleDateString('ar-SA')}
+                <div className="announcement-meta">
+                  <span className="announcement-date">
+                    <FiCalendar />
+                    {formatDate(announcement.date)}
+                  </span>
+                  <span className="announcement-author">
+                    <FaChalkboardTeacher />
+                    {announcement.author}
                   </span>
                 </div>
+                
+                <div className="expand-icon">
+                  {expandedAnnouncement === announcement.id ? <FiChevronUp /> : <FiChevronDown />}
+                </div>
               </div>
-            ))}
+              
+              {expandedAnnouncement === announcement.id && (
+                <div className="announcement-details">
+                  <div className="announcement-content">
+                    <p>{announcement.content}</p>
+                  </div>
+                  
+                  {announcement.attachment && (
+                    <div className="announcement-attachment">
+                      <a href="#" className="attachment-link">
+                        <FiBook />
+                        {announcement.attachment}
+                      </a>
+                    </div>
+                  )}
+                  
+                  <div className="announcement-actions">
+                    <button className="action-btn important">
+                      <FiAlertTriangle />
+                      تمييز كمهم
+                    </button>
+                    <button className="action-btn reminder">
+                      <FiBell />
+                      تذكير لاحق
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ))
+        ) : (
+          <div className="no-results">
+            <img src="/images/no-announcements.svg" alt="لا توجد إعلانات" />
+            <h3>لا توجد إعلانات متاحة</h3>
+            <p>لا توجد إعلانات تطابق معايير البحث المحددة</p>
           </div>
         )}
       </div>

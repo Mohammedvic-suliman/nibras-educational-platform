@@ -1,0 +1,472 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.courses-container {
+  padding: 20px;
+  font-family: $font-family-base;
+
+  .courses-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .search-icon {
+          position: absolute;
+          right: 12px;
+          color: $dark-gray;
+        }
+
+        input {
+          padding: 10px 35px 10px 15px;
+          border: 1px solid $light-gray;
+          border-radius: 6px;
+          width: 250px;
+          transition: all 0.3s ease;
+          font-family: $font-family-base;
+
+          &:focus {
+            border-color: $primary-color;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+          }
+        }
+      }
+
+      .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: $white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid $light-gray;
+
+        select {
+          border: none;
+          background: transparent;
+          font-family: $font-family-base;
+          cursor: pointer;
+
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+
+      .export-btn, .print-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        background: $white;
+        border: 1px solid $light-gray;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: $font-family-base;
+
+        &:hover {
+          background: $light-gray;
+        }
+      }
+    }
+  }
+
+  .courses-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid $light-gray;
+    padding-bottom: 5px;
+
+    button {
+      padding: 8px 20px;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: $font-family-base;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      color: $dark-gray;
+
+      &.active {
+        color: $primary-color;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -6px;
+          left: 0;
+          width: 100%;
+          height: 2px;
+          background: $primary-color;
+        }
+      }
+
+      &:hover:not(.active) {
+        background: $light-gray;
+      }
+    }
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 0;
+      color: $dark-gray;
+
+      img {
+        width: 150px;
+        opacity: 0.7;
+        margin-bottom: 20px;
+      }
+
+      h3 {
+        margin: 0 0 10px;
+        color: $text-color;
+      }
+    }
+
+    .course-card {
+      background: $white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 5px;
+
+        h3 {
+          margin: 0;
+          font-size: 18px;
+          color: $primary-color;
+        }
+
+        .course-code {
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+          padding: 3px 10px;
+          border-radius: 20px;
+          font-size: 12px;
+          font-weight: 500;
+        }
+      }
+
+      .course-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin: 10px 0;
+
+        .detail-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 14px;
+          color: $dark-gray;
+
+          svg {
+            color: $primary-color;
+          }
+
+          strong {
+            color: $text-color;
+          }
+        }
+      }
+
+      .progress-container {
+        margin: 15px 0;
+
+        .progress-label {
+          display: flex;
+          justify-content: space-between;
+          margin-bottom: 5px;
+          font-size: 13px;
+          color: $dark-gray;
+        }
+
+        .progress-bar {
+          height: 8px;
+          background: $light-gray;
+          border-radius: 4px;
+          overflow: hidden;
+
+          .progress-fill {
+            height: 100%;
+            background: $secondary-color;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+          }
+        }
+      }
+
+      .upcoming-lesson, .teacher-notes {
+        background: rgba($primary-color, 0.05);
+        padding: 12px;
+        border-radius: 8px;
+        margin: 5px 0;
+
+        h4 {
+          margin: 0 0 8px;
+          font-size: 14px;
+          color: $primary-color;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          &::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            background: $primary-color;
+            border-radius: 50%;
+          }
+        }
+
+        p {
+          margin: 0;
+          font-size: 13px;
+          color: $text-color;
+          line-height: 1.5;
+        }
+      }
+
+      .teacher-notes {
+        background: rgba($secondary-color, 0.05);
+        
+        h4 {
+          color: $secondary-color;
+          
+          &::before {
+            background: $secondary-color;
+          }
+        }
+      }
+
+      .course-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+
+        button {
+          flex: 1;
+          padding: 10px;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-family: $font-family-base;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          font-size: 14px;
+
+          &.btn-primary {
+            background: $primary-color;
+            color: $white;
+
+            &:hover {
+              background: darken($primary-color, 10%);
+            }
+          }
+
+          &.btn-secondary {
+            background: $white;
+            color: $primary-color;
+            border: 1px solid $primary-color;
+
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .courses-container {
+    .courses-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+
+      .header-actions {
+        .search-box {
+          input {
+            background: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+
+            &:focus {
+              box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+            }
+          }
+        }
+
+        .filter-dropdown {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+
+          select {
+            color: $dark-text-primary;
+            background: $dark-bg-tertiary;
+          }
+        }
+
+        .export-btn, .print-btn {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+
+          &:hover {
+            background: $dark-hover-bg;
+          }
+        }
+      }
+    }
+
+    .courses-tabs {
+      border-color: $dark-border-color;
+
+      button {
+        color: $dark-text-secondary;
+
+        &.active {
+          color: $primary-color;
+        }
+
+        &:hover:not(.active) {
+          background: $dark-hover-bg;
+        }
+      }
+    }
+
+    .courses-grid {
+      .course-card {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+
+        .course-header {
+          h3 {
+            color: $primary-color;
+          }
+        }
+
+        .course-details {
+          .detail-item {
+            color: $dark-text-secondary;
+
+            strong {
+              color: $dark-text-primary;
+            }
+          }
+        }
+
+        .upcoming-lesson, .teacher-notes {
+          background: $dark-bg-tertiary;
+
+          p {
+            color: $dark-text-secondary;
+          }
+        }
+
+        .course-actions {
+          .btn-secondary {
+            background: $dark-bg-secondary;
+            color: $primary-color;
+            border-color: $primary-color;
+
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Styles
+@media (max-width: 768px) {
+  .courses-container {
+    .courses-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .header-actions {
+        width: 100%;
+        
+        .search-box {
+          flex: 1;
+          
+          input {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .courses-tabs {
+      overflow-x: auto;
+      padding-bottom: 10px;
+
+      &::-webkit-scrollbar {
+        height: 4px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: $light-gray;
+        border-radius: 2px;
+      }
+    }
+
+    .courses-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

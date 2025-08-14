@@ -1,0 +1,110 @@
+@use "../../../styles/globalVariables" as *;
+
+
+.dashboard {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  font-family: $font-family-base;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  
+  &.rtl {
+    direction: rtl;
+    
+    .sidebar {
+      right: 0;
+      left: auto;
+      
+      .nav-links a.active::after {
+        right: auto;
+        left: 0;
+      }
+    }
+    
+    .header-actions {
+      flex-direction: row-reverse;
+    }
+    
+    .notification-dropdown, 
+    .messages-dropdown,
+    .profile-dropdown,
+    .system-menu-dropdown {
+      left: auto;
+      transform-origin: top right;
+      right: -200px;
+    }
+
+    .profile-dropdown  {
+      right:0 !important;
+    }
+    
+    .content-area, .tab-content {
+      text-align: right;
+    }
+  }
+}
+
+
+.grades-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  
+  .grade-card {
+    background: $white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 200px;
+    
+    h3 {
+      color: $primary-color;
+      margin-top: 0;
+    }
+    
+    .grade-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: $secondary-color;
+    }
+  }
+}
+
+.attendance-alert {
+  background-color: #fff8e1;
+  border-left: 4px solid #ffc107;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 4px;
+  
+  .alert-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ff9800;
+    font-weight: bold;
+  }
+}
+
+
+.dark-mode {
+  .grades-summary .grade-card {
+    background: $dark-bg-tertiary;
+    box-shadow: $dark-shadow;
+    
+    h3 {
+      color: $dark-text-primary;
+    }
+  }
+  
+  .attendance-alert {
+    background-color: #332900;
+    border-left-color: #ffd54f;
+    
+    .alert-title {
+      color: #ffd54f;
+    }
+  }
+}

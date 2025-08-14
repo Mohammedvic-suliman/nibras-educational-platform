@@ -28,3 +28,4 @@ $dark-dropdown-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
 $dark-hover-bg: rgba(255, 255, 255, 0.1);
 $dark-switch-bg: #444;
 $dark-switch-handle: #666;
+$secondary-gradient: linear-gradient(135deg, $secondary-color 0%, darken($secondary-color, 10%) 100%);

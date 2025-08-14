@@ -1,0 +1,407 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.teacher-dashboard {
+  padding: 2rem;
+  color: $text-color;
+
+  .dashboard-header {
+    margin-bottom: 2rem;
+    
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: $primary-color;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      color: $dark-gray;
+      font-size: 1rem;
+    }
+  }
+
+  .stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .stat-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-icon {
+        margin-left: 1rem;
+        padding: 1rem;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stat-info {
+        h3 {
+          font-size: 1.8rem;
+          font-weight: 700;
+          margin-bottom: 0.25rem;
+          color: $dark;
+        }
+
+        p {
+          font-size: 0.9rem;
+          color: $gray;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .dashboard-section {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+
+      h3 {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: $dark;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .view-all {
+        background: none;
+        border: none;
+        color: $primary-color;
+        font-size: 0.9rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: rgba($primary-color, 0.1);
+        }
+      }
+    }
+  }
+
+  .lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+
+    .lecture-card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 1.25rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .lecture-time {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: $primary-color;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      .lecture-details {
+        h4 {
+          font-size: 1.1rem;
+          margin-bottom: 0.5rem;
+          color: $dark;
+        }
+
+        .course-name {
+          color: $gray;
+          font-size: 0.9rem;
+          margin-bottom: 1rem;
+        }
+
+        .lecture-meta {
+          display: flex;
+          gap: 1rem;
+          font-size: 0.85rem;
+          color: $gray;
+
+          span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+          }
+        }
+      }
+
+      .start-btn {
+        position: absolute;
+        top: 1rem;
+        left: 1rem;
+        background: $primary-gradient;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        opacity: 0;
+
+        &:hover {
+          opacity: 1;
+        }
+      }
+
+      &:hover .start-btn {
+        opacity: 1;
+      }
+    }
+  }
+
+  .bottom-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+
+    @media (max-width: 992px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .activities-section, .notifications-section {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .activities-list {
+    .activity-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #f5f5f5;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .activity-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.grading {
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+        }
+
+        &.meeting {
+          background: rgba($secondary-color, 0.1);
+          color: $secondary-color;
+        }
+
+        &.attendance {
+          background: rgba(#f6c23e, 0.1);
+          color: #f6c23e;
+        }
+      }
+
+      .activity-details {
+        h4 {
+          font-size: 1rem;
+          margin-bottom: 0.25rem;
+          color: $dark;
+        }
+
+        p {
+          font-size: 0.9rem;
+          color: $gray;
+          margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+          font-size: 0.8rem;
+          color: $gray;
+        }
+      }
+    }
+  }
+
+  .notifications-list {
+    .notification-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid #f5f5f5;
+      display: flex;
+      gap: 1rem;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      &.important {
+        .notification-badge {
+          background: #e74a3b;
+          color: white;
+        }
+
+        h4 {
+          color: #e74a3b;
+        }
+      }
+
+      .notification-badge {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #eee;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .notification-content {
+        h4 {
+          font-size: 1rem;
+          margin-bottom: 0.25rem;
+          color: $dark;
+        }
+
+        p {
+          font-size: 0.9rem;
+          color: $gray;
+          margin-bottom: 0.25rem;
+        }
+
+        .notification-time {
+          font-size: 0.8rem;
+          color: $gray;
+        }
+      }
+    }
+  }
+}
+
+.dark-mode {
+  .teacher-dashboard {
+    color: $dark-text-primary;
+
+    .dashboard-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      p {
+        color: $dark-text-secondary;
+      }
+    }
+
+    .stat-card, .dashboard-section, 
+    .activities-section, .notifications-section {
+      background-color: $dark-bg-tertiary;
+      box-shadow: $dark-shadow;
+      
+      h3, h4 {
+        color: $dark-text-primary;
+      }
+      
+      p, span {
+        color: $dark-text-secondary;
+      }
+    }
+
+    .lecture-card {
+      border-color: $dark-border-color;
+      background-color: $dark-bg-tertiary;
+      
+      .lecture-details {
+        h4 {
+          color: $dark-text-primary;
+        }
+        
+        .course-name, .lecture-meta {
+          color: $dark-text-secondary;
+        }
+      }
+    }
+
+    .activity-item, .notification-item {
+      border-bottom-color: $dark-border-color;
+    }
+
+    .activity-icon {
+      &.grading {
+        background: rgba($primary-color, 0.2) !important;
+      }
+
+      &.meeting {
+        background: rgba($secondary-color, 0.2) !important;
+      }
+
+      &.attendance {
+        background: rgba(#f6c23e, 0.2) !important;
+      }
+    }
+
+    .notification-badge:not(.important) {
+      background: $dark-switch-bg !important;
+      color: $dark-text-primary !important;
+    }
+
+    .view-all {
+      color: $secondary-color !important;
+      
+      &:hover {
+        background-color: rgba($secondary-color, 0.1) !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-dashboard {
+    padding: 1rem;
+    
+    .stats-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+    
+    .lectures-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -1,7 +1,7 @@
 @use "../../../styles/globalVariables" as *;
 
 
-// الأساسيات
+
 * {
   margin: 0;
   padding: 0;
@@ -24,7 +24,7 @@ body {
   overflow-x: hidden;
 }
 
-// تأثيرات الجراديانت
+
 .gradient-bg {
   background: linear-gradient(135deg, $primary-color 0%, $secondary-color 100%);
   color: $white;
@@ -66,7 +66,7 @@ body {
   }
 }
 
-// تأثيرات الزجاج
+
 .glass-card {
   background: $glass-bg;
   backdrop-filter: blur(10px);
@@ -116,7 +116,7 @@ body {
   }
 }
 
-// شريط التنقل
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -197,7 +197,7 @@ body {
   }
 }
 
-// قسم البطل الرئيسي
+
 .hero-section {
   display: flex;
   justify-content: space-between;
@@ -297,7 +297,7 @@ body {
   50% { transform: translateY(-5px); }
 }
 
-// قسم "تعرف على المزيد"
+
 .more-info-section {
   padding: 6rem 5%;
   background: linear-gradient(to bottom, rgba(249, 251, 253, 0.95), $white);
@@ -397,7 +397,7 @@ body {
   }
 }
 
-// بقية الأقسام...
+
 .beneficiaries-section {
   padding: 6rem 5%;
   background-color: $white;
@@ -652,7 +652,7 @@ body {
   }
 }
 
-// التكيف مع الشاشات الصغيرة
+
 @media (max-width: 992px) {
   .navbar {
     padding: 1rem 3%;
@@ -748,58 +748,113 @@ body {
 }
 
 /* ========== تخصيص شريط التمرير ========== */
+/* ========== شريط التمرير المعدل ========== */
 ::-webkit-scrollbar {
-  width: 12px;
-  height: 12px;
+  width: 8px; /* أكثر نحافة من النسخة السابقة */
+  height: 8px; /* أكثر نحافة للشريط الأفقي */
 }
 
 ::-webkit-scrollbar-track {
-  background: rgba(0, 114, 255, 0.05);
-  border-radius: 10px;
-  margin: 5px;
+  background: rgba(0, 114, 255, 0.03); /* شفافية أعلى */
+  border-radius: 6px;
+  margin: 3px; /* هامش أقل */
+  backdrop-filter: blur(5px); /* تأثير ضبابي حديث */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #1fc675, #0072ff);
-  border-radius: 10px;
-  border: 2px solid rgba(255, 255, 255, 0.8);
-  transition: all 0.3s;
-  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.2);
+  background: linear-gradient(135deg, rgba(#1fc675, 0.9), rgba(#0072ff, 0.9));
+  border-radius: 6px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9); /* حدود أنحف */
+  transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+  box-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.1); /* تأثير إضاءة أكثر دقة */
 
   &:hover {
-    background: linear-gradient(135deg, darken(#1fc675, 5%), darken(#0072ff, 5%));
-    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, rgba(darken(#1fc675, 8%), 0.95), rgba(darken(#0072ff, 8%), 0.95));
+    box-shadow: 
+      inset 0 1px 3px rgba(255, 255, 255, 0.3),
+      0 2px 5px rgba(0, 0, 0, 0.15);
+    transform: scaleX(1.05); /* تأثير تضخيم بسيط عند التحويم */
+  }
+
+  &:active {
+    background: linear-gradient(135deg, darken(#1fc675, 12%), darken(#0072ff, 12%));
   }
 }
 
 ::-webkit-scrollbar-corner {
-  background: white;
+  background: transparent; /* أكثر أناقة */
+  backdrop-filter: blur(2px);
 }
 
-/* لمتصفح فايرفوكس */
+/* ========== لمتصفح فايرفوكس ========== */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #1fc675 #0072ff;
+  scrollbar-color: rgba(#1fc675, 0.7) rgba(#0072ff, 0.1);
 }
 
-body {
-  scrollbar-gutter: stable;
-}
-
-/* ========== تأثيرات التمرير السلس ========== */
+/* ========== تأثيرات التمرير المتقدمة ========== */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* لمنع العناصر من الاختباء خلف شريط التنقل الثابت */
+  scroll-padding-top: 80px;
+  scroll-snap-type: y proximity; /* تأثير snap عند التمرير */
 }
 
-/* ========== تأثيرات التمرير الديناميكي ========== */
+/* أقسام الصفحة مع تأثير snap */
+section {
+  scroll-snap-align: start;
+  scroll-margin-top: 80px;
+}
+
+/* ========== تحسينات الأداء والحركة ========== */
 @media (prefers-reduced-motion: no-preference) {
-  .glass-card, .feature-card, .beneficiary-card {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  :root {
+    scroll-timeline: --page-scroll block;
   }
 
-  .hero-section, .more-info-section, .beneficiaries-section, 
-  .about-section, .contact-section {
-    scroll-margin-top: 80px;
+  /* تأثيرات حركية دقيقة */
+  ::-webkit-scrollbar-thumb {
+    animation: scrollbar-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes scrollbar-pulse {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.8; }
+  }
+}
+
+/* ========== التكيف مع الوضع الليلي ========== */
+@media (prefers-color-scheme: dark) {
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, rgba(#1fc675, 0.8), rgba(#0072ff, 0.8));
+    border-color: rgba(0, 0, 0, 0.3);
+    box-shadow: 
+      inset 0 1px 2px rgba(0, 0, 0, 0.2),
+      0 1px 3px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+      background: linear-gradient(135deg, rgba(lighten(#1fc675, 5%), 0.9), rgba(lighten(#0072ff, 5%), 0.9));
+    }
+  }
+
+  html {
+    scrollbar-color: rgba(#1fc675, 0.6) rgba(#0072ff, 0.05);
+  }
+}
+
+/* ========== تحسينات للشاشات الصغيرة ========== */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-width: 1px;
   }
 }

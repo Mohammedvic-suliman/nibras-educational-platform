@@ -32,6 +32,7 @@
     .system-menu-dropdown {
       left: auto;
       transform-origin: top right;
+      right: -200px;
     }
 
     .profile-dropdown  {
@@ -1002,7 +1003,7 @@
   }
 
   .content-container {
-    height: 100%;
+    height: 97%;
     display: flex;
     flex-direction: column;
     background-color: white;
@@ -1416,4 +1417,5 @@
   opacity: 1 !important;
   visibility: visible !important;
   transition: transform 0.3s ease, opacity 0.1s ease !important;
+  right: -150px !important;
 }

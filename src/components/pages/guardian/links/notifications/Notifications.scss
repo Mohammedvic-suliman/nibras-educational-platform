@@ -1,0 +1,532 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.notifications-container {
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: $light-gray;
+  
+  .notifications-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .header-icon {
+        color: $secondary-color;
+      }
+    }
+    
+    .header-actions {
+      .mark-all-read {
+        padding: 0.5rem 1rem;
+        background: $primary-color;
+        color: $white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        &:hover {
+          background: darken($primary-color, 10%);
+        }
+        
+        &:disabled {
+          background: $dark-gray;
+          cursor: not-allowed;
+          opacity: 0.7;
+        }
+      }
+    }
+  }
+  
+  .notifications-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-weight: 500;
+        color: $dark;
+      }
+      
+      select {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: 1px solid $dark-gray;
+        background: $white;
+        min-width: 150px;
+        cursor: pointer;
+      }
+    }
+  }
+  
+  .notifications-tabs {
+    display: flex;
+    border-bottom: 1px solid $dark-gray;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      
+      &.active {
+        color: $primary-color;
+        font-weight: bold;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: $primary-gradient;
+          border-radius: 3px 3px 0 0;
+        }
+      }
+      
+      &:hover:not(.active) {
+        background: rgba($primary-color, 0.05);
+      }
+      
+      .tab-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .notifications-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: $dark-gray;
+      
+      .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+    }
+    
+    .notification-item {
+      background: $white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 1rem;
+      border-left: 4px solid;
+      transition: all 0.2s ease;
+      
+      &.unread {
+        background: rgba($primary-color, 0.05);
+      }
+      
+      &.important {
+        box-shadow: 0 0 0 2px rgba($secondary-color, 0.3);
+      }
+      
+      .notification-header {
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        
+        .notification-meta {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          
+          .notification-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+          }
+          
+          .notification-title {
+            h4 {
+              margin: 0;
+              font-size: 1.1rem;
+            }
+            
+            .notification-info {
+              display: flex;
+              gap: 1rem;
+              margin-top: 0.25rem;
+              font-size: 0.8rem;
+              color: $dark-gray;
+              flex-wrap: wrap;
+              
+              span {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+              }
+            }
+          }
+        }
+        
+        .notification-actions {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          
+          .star-btn {
+            background: transparent;
+            border: none;
+            color: $dark-gray;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+            
+            &:hover {
+              color: $secondary-color;
+            }
+            
+            &.active {
+              color: $secondary-color;
+            }
+          }
+          
+          .expand-toggle {
+            color: $dark-gray;
+            transition: transform 0.2s ease;
+          }
+        }
+      }
+      
+      .notification-details {
+        padding: 0 1.5rem 1.5rem;
+        border-top: 1px solid $light-gray;
+        
+        .notification-content {
+          margin: 1rem 0;
+          
+          p {
+            margin: 0 0 1rem 0;
+            line-height: 1.6;
+          }
+          
+          .payment-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba($secondary-color, 0.05);
+            border-radius: 6px;
+            
+            .detail-item {
+              display: flex;
+              gap: 0.5rem;
+              
+              .detail-label {
+                font-weight: 500;
+              }
+              
+              .detail-value {
+                color: $secondary-color;
+                font-weight: bold;
+              }
+            }
+            
+            .pay-now-btn {
+              padding: 0.5rem 1rem;
+              background: $secondary-color;
+              color: $white;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                background: darken($secondary-color, 10%);
+              }
+            }
+          }
+          
+          .severity-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            
+            .severity-dot {
+              width: 10px;
+              height: 10px;
+              border-radius: 50%;
+              
+              &.high {
+                background: #e74a3b;
+              }
+              
+              &.medium {
+                background: #f6c23e;
+              }
+              
+              &.low {
+                background: #1cc88a;
+              }
+            }
+            
+            .severity-text {
+              font-size: 0.9rem;
+            }
+          }
+          
+          .sender-info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed $light-gray;
+            display: flex;
+            gap: 0.5rem;
+            
+            .sender-label {
+              font-weight: 500;
+            }
+          }
+        }
+        
+        .notification-footer {
+          display: flex;
+          justify-content: flex-end;
+          gap: 1rem;
+          
+          button {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            
+            &.mark-read-btn {
+              background: rgba($primary-color, 0.1);
+              color: $primary-color;
+              border: 1px solid rgba($primary-color, 0.3);
+              
+              &:hover {
+                background: rgba($primary-color, 0.2);
+              }
+            }
+            
+            &.delete-btn {
+              background: rgba($error-color, 0.1);
+              color: $error-color;
+              border: 1px solid rgba($error-color, 0.3);
+              
+              &:hover {
+                background: rgba($error-color, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+.dark-mode {
+  .notifications-container {
+    background-color: $dark-bg-secondary;
+    
+    .notifications-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      .header-actions {
+        .mark-all-read {
+          background: $primary-color;
+          
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+          
+          &:disabled {
+            background: $dark-gray;
+          }
+        }
+      }
+    }
+    
+    .notifications-filters {
+      .filter-group {
+        label {
+          color: $dark-text-secondary;
+        }
+        
+        select {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-secondary;
+        }
+      }
+    }
+    
+    .notifications-tabs {
+      border-bottom-color: $dark-border-color;
+      
+      .tab-btn {
+        color: $dark-text-secondary;
+        
+        &.active {
+          color: $primary-color;
+        }
+        
+        &:hover:not(.active) {
+          background: rgba($primary-color, 0.1);
+        }
+      }
+    }
+    
+    .notifications-list {
+      .empty-state {
+        color: $dark-text-tertiary;
+      }
+      
+      .notification-item {
+        background: $dark-bg-tertiary;
+        box-shadow: $dark-shadow;
+        
+        &.unread {
+          background: rgba($primary-color, 0.1);
+        }
+        
+        &.important {
+          box-shadow: 0 0 0 2px rgba($secondary-color, 0.3);
+        }
+        
+        .notification-header {
+          .notification-title {
+            h4 {
+              color: $dark-text-primary;
+            }
+            
+            .notification-info {
+              color: $dark-text-tertiary;
+            }
+          }
+        }
+        
+        .notification-details {
+          border-top-color: $dark-border-color;
+          
+          .notification-content {
+            p {
+              color: $dark-text-secondary;
+            }
+            
+            .payment-details {
+              background: rgba($secondary-color, 0.1);
+              
+              .detail-value {
+                color: $secondary-color;
+              }
+            }
+            
+            .sender-info {
+              border-top-color: $dark-border-color;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+@media (max-width: 768px) {
+  .notifications-container {
+    padding: 1rem;
+    
+    .notifications-header {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    
+    .notifications-filters {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .notifications-tabs {
+      .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        
+        .tab-icon {
+          font-size: 0.9rem;
+        }
+      }
+    }
+    
+    .notification-item {
+      .notification-header {
+        padding: 1rem;
+        
+        .notification-meta {
+          gap: 0.75rem;
+          
+          .notification-icon {
+            font-size: 1.2rem;
+          }
+        }
+      }
+      
+      .notification-details {
+        padding: 0 1rem 1rem;
+      }
+    }
+  }
+}

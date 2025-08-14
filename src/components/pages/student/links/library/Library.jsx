@@ -183,7 +183,7 @@ const Library = () => {
                 {material.isFeatured && <span className="featured-badge">مميز</span>}
                 {material.price > 0 && (
                   <div className="price-tag">
-                    <FiShoppingCart /> {material.price} ريال
+                    <FiShoppingCart /> {material.price} جنيه
                   </div>
                 )}
               </div>

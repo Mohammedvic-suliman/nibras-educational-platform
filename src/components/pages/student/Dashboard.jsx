@@ -9,6 +9,7 @@ import {
   FiCheckCircle, FiClipboard, FiBookmark, FiDownload, FiShoppingCart,
   FiWifiOff
 } from "react-icons/fi";
+import { BiCreditCard } from "react-icons/bi";
 import { GrAnnounce } from "react-icons/gr";
 import { ImProfile } from "react-icons/im";
 import TheMain from "./links/theMain/TheMain";
@@ -24,6 +25,7 @@ import Attendance from "./links/attendance/Attendance";
 import Achievements from "./links/achievements/Achievements";
 import Profile from "./links/profile/Profile";
 import Settings from "./links/settings/Settings";
+import Payment from "./links/payment/Payment";
 
 const Dashboard = () => {
   const [darkMode, setDarkMode] = useState(false);
@@ -196,9 +198,9 @@ const Dashboard = () => {
   ]);
 
   const [purchases, setPurchases] = useState([
-    { id: 1, item: "دورة الرياضيات المتقدمة", price: "150 ريال", date: "2023-09-15", status: "مكتمل" },
-    { id: 2, item: "حزمة الكتب العلمية", price: "200 ريال", date: "2023-10-02", status: "قيد التوصيل" },
-    { id: 3, item: "اشتراك سنوي", price: "500 ريال", date: "2023-08-20", status: "مكتمل" }
+    { id: 1, item: "دورة الرياضيات المتقدمة", price: "150 جنيه", date: "2023-09-15", status: "مكتمل" },
+    { id: 2, item: "حزمة الكتب العلمية", price: "200 جنيه", date: "2023-10-02", status: "قيد التوصيل" },
+    { id: 3, item: "اشتراك سنوي", price: "500 جنيه", date: "2023-08-20", status: "مكتمل" }
   ]);
 
   return (
@@ -439,6 +441,19 @@ const Dashboard = () => {
               <FiShoppingCart className="nav-icon" />
               <span className="nav-label">المشتريات</span>
               {activeTab === "purchases" && <div className="active-indicator"></div>}
+            </a>
+
+            <a 
+              href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                setActiveTab("payment");
+              }}
+              className={activeTab === "payment" ? "active" : ""}
+            >
+              <BiCreditCard className="nav-icon" />
+              <span className="nav-label">سداد</span>
+              {activeTab === "payment" && <div className="active-indicator"></div>}
             </a>
           </div>
 
@@ -756,6 +771,7 @@ const Dashboard = () => {
             {activeTab === "bookmarks" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
             {activeTab === "downloads" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
             {activeTab === "purchases" &&<div className="tab-content">محتويات الإعدادات قريباً</div>}
+            {activeTab === "payment" && <Payment/>}
           </div>
         </div>
       </div>

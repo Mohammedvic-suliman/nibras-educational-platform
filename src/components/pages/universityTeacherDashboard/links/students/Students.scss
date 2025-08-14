@@ -1,0 +1,640 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.students-management {
+  padding: 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+  border-radius: 12px;
+  
+  .control-bar {
+    margin-bottom: 1.5rem;
+    
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: $primary-color;
+      margin-bottom: 1.5rem;
+    }
+    
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      
+      .search-filter {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        
+        .search-box {
+          position: relative;
+          min-width: 250px;
+          
+          .search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $dark-gray;
+          }
+          
+          input {
+            width: 100%;
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 1px solid $light-gray;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            
+            &:focus {
+              outline: none;
+              border-color: $primary-color;
+              box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+          }
+        }
+        
+        .course-select {
+          padding: 0.75rem 1rem;
+          border: 1px solid $light-gray;
+          border-radius: 8px;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+          }
+        }
+        
+        .filter-btn {
+          padding: 0.75rem 1.25rem;
+          background-color: white;
+          border: 1px solid $light-gray;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background-color: $light-gray;
+          }
+        }
+      }
+      
+      .actions {
+        display: flex;
+        gap: 0.75rem;
+        
+        .action-btn {
+          padding: 0.75rem 1.25rem;
+          background-color: white;
+          border: 1px solid $light-gray;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background-color: $light-gray;
+          }
+        }
+      }
+    }
+  }
+  
+  .students-table-container {
+    flex: 1;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    
+    .students-table {
+      width: 100%;
+      border-collapse: collapse;
+      
+      thead {
+        background-color: #f5f7fa;
+        
+        th {
+          padding: 1rem;
+          text-align: right;
+          font-weight: 600;
+          color: $dark-gray;
+          font-size: 0.85rem;
+          border-bottom: 1px solid $light-gray;
+        }
+      }
+      
+      tbody {
+        tr {
+          transition: all 0.2s ease;
+          border-bottom: 1px solid $light-gray;
+          
+          &:hover {
+            background-color: #f9fafb;
+          }
+          
+          td {
+            padding: 1rem;
+            text-align: right;
+            font-size: 0.9rem;
+            
+            .student-info {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              
+              .avatar {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background-color: $primary-color;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 600;
+                font-size: 0.9rem;
+              }
+            }
+            
+            .email-link {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              color: $primary-color;
+              text-decoration: none;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                text-decoration: underline;
+              }
+            }
+            
+            .attendance-info {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              
+              .attendance-bar {
+                flex: 1;
+                height: 6px;
+                background-color: #e9ecef;
+                border-radius: 3px;
+                overflow: hidden;
+                
+                .attendance-progress {
+                  height: 100%;
+                  border-radius: 3px;
+                }
+              }
+              
+              .attendance-percentage {
+                font-size: 0.8rem;
+                color: $dark-gray;
+                min-width: 40px;
+                text-align: left;
+              }
+            }
+            
+            .contact-actions {
+              display: flex;
+              gap: 0.5rem;
+              
+              .icon-btn {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: 1px solid $light-gray;
+                border-radius: 50%;
+                color: $dark-gray;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  background-color: $light-gray;
+                  color: $primary-color;
+                }
+              }
+            }
+            
+            .student-actions {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              
+              .action-btn {
+                padding: 0.5rem 1rem;
+                background-color: rgba($primary-color, 0.1);
+                border: none;
+                border-radius: 6px;
+                color: $primary-color;
+                font-size: 0.8rem;
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  background-color: rgba($primary-color, 0.2);
+                }
+              }
+              
+              .more-btn {
+                width: 32px;
+                height: 32px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: none;
+                border: 1px solid $light-gray;
+                border-radius: 50%;
+                color: $dark-gray;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  background-color: $light-gray;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    
+    .attendance-modal {
+      background-color: white;
+      border-radius: 12px;
+      width: 500px;
+      max-width: 95%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid $light-gray;
+        
+        h3 {
+          margin: 0;
+          color: $primary-color;
+        }
+        
+        .close-btn {
+          background: none;
+          border: none;
+          font-size: 1.5rem;
+          color: $dark-gray;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            color: $primary-color;
+          }
+        }
+      }
+      
+      .modal-body {
+        padding: 1.5rem;
+        
+        .student-info {
+          display: flex;
+          align-items: center;
+          gap: 1.5rem;
+          margin-bottom: 2rem;
+          
+          .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: $primary-color;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+            
+            &.large {
+              width: 80px;
+              height: 80px;
+              font-size: 1.5rem;
+            }
+          }
+          
+          .details {
+            h4 {
+              margin: 0 0 0.25rem;
+              font-size: 1.1rem;
+            }
+            
+            p {
+              margin: 0.25rem 0;
+              color: $dark-gray;
+              font-size: 0.9rem;
+            }
+          }
+        }
+        
+        .attendance-stats {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1rem;
+          margin-bottom: 2rem;
+          
+          .stat-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            
+            .stat-icon {
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 1.25rem;
+              
+              &.present {
+                background-color: rgba(#4CAF50, 0.1);
+                color: #4CAF50;
+              }
+              
+              &.absent {
+                background-color: rgba(#F44336, 0.1);
+                color: #F44336;
+              }
+              
+              &.percentage {
+                background-color: rgba($primary-color, 0.1);
+                color: $primary-color;
+              }
+            }
+            
+            .stat-info {
+              h4 {
+                margin: 0;
+                font-size: 1.25rem;
+              }
+              
+              p {
+                margin: 0.25rem 0 0;
+                font-size: 0.8rem;
+                color: $dark-gray;
+              }
+            }
+          }
+        }
+        
+        .attendance-actions {
+          display: flex;
+          gap: 1rem;
+          
+          button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &.present-btn {
+              background-color: rgba(#4CAF50, 0.1);
+              color: #4CAF50;
+              
+              &:hover {
+                background-color: rgba(#4CAF50, 0.2);
+              }
+            }
+            
+            &.absent-btn {
+              background-color: rgba(#F44336, 0.1);
+              color: #F44336;
+              
+              &:hover {
+                background-color: rgba(#F44336, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* أنماط الوضع الليلي */
+.dark-mode {
+  .students-management {
+    background-color: $dark-bg-secondary;
+    
+    .control-bar {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      .controls {
+        .search-filter {
+          .search-box {
+            input {
+              background-color: $dark-bg-tertiary;
+              border-color: $dark-border-color;
+              color: $dark-text-primary;
+            }
+          }
+          
+          .course-select {
+            background-color: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+          }
+          
+          .filter-btn {
+            background-color: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+          }
+        }
+        
+        .actions .action-btn {
+          background-color: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+        }
+      }
+    }
+    
+    .students-table-container {
+      background-color: $dark-bg-tertiary;
+      box-shadow: none;
+      
+      .students-table {
+        thead {
+          background-color: $dark-bg-secondary;
+          
+          th {
+            color: $dark-text-tertiary;
+            border-bottom-color: $dark-border-color;
+          }
+        }
+        
+        tbody {
+          tr {
+            border-bottom-color: $dark-border-color;
+            
+            &:hover {
+              background-color: $dark-hover-bg;
+            }
+            
+            td {
+              .student-info .avatar {
+                background-color: $primary-color;
+              }
+              
+              .email-link {
+                color: $primary-color;
+              }
+              
+              .attendance-info .attendance-bar {
+                background-color: $dark-bg-secondary;
+              }
+              
+              .contact-actions .icon-btn {
+                border-color: $dark-border-color;
+                color: $dark-text-tertiary;
+                
+                &:hover {
+                  background-color: $dark-hover-bg;
+                  color: $primary-color;
+                }
+              }
+              
+              .student-actions {
+                .action-btn {
+                  background-color: rgba($primary-color, 0.1);
+                  color: $primary-color;
+                }
+                
+                .more-btn {
+                  border-color: $dark-border-color;
+                  color: $dark-text-tertiary;
+                  
+                  &:hover {
+                    background-color: $dark-hover-bg;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .modal-overlay .attendance-modal {
+      background-color: $dark-bg-tertiary;
+      
+      .modal-header {
+        border-bottom-color: $dark-border-color;
+        
+        h3 {
+          color: $dark-text-primary;
+        }
+      }
+      
+      .modal-body {
+        .student-info {
+          .avatar {
+            background-color: $primary-color;
+          }
+          
+          .details {
+            h4 {
+              color: $dark-text-primary;
+            }
+          }
+        }
+        
+        .attendance-stats .stat-card {
+          background-color: $dark-bg-secondary;
+        }
+      }
+    }
+  }
+}
+
+/* التصميم المتجاوب */
+@media (max-width: 992px) {
+  .students-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .control-bar .controls {
+    flex-direction: column;
+    align-items: flex-start;
+    
+    .search-filter {
+      width: 100%;
+      
+      .search-box {
+        min-width: 100%;
+      }
+    }
+  }
+  
+  .attendance-stats {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .attendance-actions {
+    flex-direction: column;
+  }
+}

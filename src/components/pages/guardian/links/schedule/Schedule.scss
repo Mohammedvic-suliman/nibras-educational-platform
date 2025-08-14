@@ -1,0 +1,597 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.schedule-container {
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: $light-gray;
+  
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .header-icon {
+        color: $secondary-color;
+      }
+    }
+    
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      
+      .view-mode {
+        display: flex;
+        border-radius: 8px;
+        overflow: hidden;
+        background: $white;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        
+        .view-btn {
+          padding: 0.5rem 1rem;
+          border: none;
+          background: transparent;
+          cursor: pointer;
+          font-size: 0.9rem;
+          transition: all 0.2s ease;
+          
+          &.active {
+            background: $primary-gradient;
+            color: $white;
+          }
+          
+          &:hover:not(.active) {
+            background: rgba($primary-color, 0.1);
+          }
+        }
+      }
+      
+      .week-navigation {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        
+        .nav-btn {
+          padding: 0.5rem 1rem;
+          border: 1px solid $dark-gray;
+          border-radius: 6px;
+          background: $white;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background: $light-gray;
+          }
+        }
+        
+        .week-label {
+          font-weight: bold;
+          padding: 0 0.5rem;
+        }
+      }
+      
+      .print-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: $white;
+        border: 1px solid $dark-gray;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: $light-gray;
+        }
+      }
+    }
+  }
+  
+  .student-selector {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    
+    .selector-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-weight: 500;
+        color: $dark;
+      }
+      
+      select {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: 1px solid $dark-gray;
+        background: $white;
+        min-width: 200px;
+        cursor: pointer;
+      }
+    }
+  }
+  
+  .schedule-tabs {
+    display: flex;
+    border-bottom: 1px solid $dark-gray;
+    margin-bottom: 1.5rem;
+    
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      transition: all 0.2s ease;
+      
+      &.active {
+        color: $primary-color;
+        font-weight: bold;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: $primary-gradient;
+          border-radius: 3px 3px 0 0;
+        }
+      }
+      
+      &:hover:not(.active) {
+        background: rgba($primary-color, 0.05);
+      }
+      
+      .tab-icon {
+        font-size: 1.1rem;
+      }
+    }
+  }
+  
+  .schedule-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+    
+    .classes-schedule {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .day-schedule {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        overflow: hidden;
+        
+        .day-header {
+          padding: 1rem 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            background: rgba($primary-color, 0.05);
+          }
+          
+          .day-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            
+            h3 {
+              margin: 0;
+              font-size: 1.2rem;
+            }
+            
+            .date {
+              color: $dark-gray;
+              font-size: 0.9rem;
+            }
+          }
+          
+          .day-toggle {
+            color: $dark-gray;
+            transition: transform 0.2s ease;
+          }
+        }
+        
+        .classes-list {
+          border-top: 1px solid $light-gray;
+          
+          .class-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            gap: 1.5rem;
+            border-bottom: 1px solid $light-gray;
+            transition: all 0.2s ease;
+            
+            &:last-child {
+              border-bottom: none;
+            }
+            
+            &:hover {
+              background: rgba($primary-color, 0.05);
+            }
+            
+            .class-time {
+              min-width: 120px;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              color: $secondary-color;
+              font-weight: 500;
+              
+              .time-icon {
+                font-size: 1.1rem;
+              }
+            }
+            
+            .class-details {
+              flex: 1;
+              
+              .subject {
+                margin: 0 0 0.5rem 0;
+                font-size: 1.1rem;
+              }
+              
+              .meta {
+                display: flex;
+                gap: 1rem;
+                color: $dark-gray;
+                font-size: 0.9rem;
+                
+                .type {
+                  padding: 0.2rem 0.5rem;
+                  border-radius: 4px;
+                  background: rgba($secondary-color, 0.1);
+                  color: darken($secondary-color, 10%);
+                  
+                  &.lab {
+                    background: rgba($primary-color, 0.1);
+                    color: darken($primary-color, 10%);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .exams-schedule {
+      .exams-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        
+        .exam-item {
+          background: $white;
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          display: flex;
+          overflow: hidden;
+          
+          .exam-date {
+            min-width: 100px;
+            background: $primary-gradient;
+            color: $white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            
+            .date-day {
+              font-size: 0.9rem;
+              margin-bottom: 0.5rem;
+            }
+            
+            .date-num {
+              font-size: 1.8rem;
+              font-weight: bold;
+              line-height: 1;
+            }
+            
+            .date-month {
+              font-size: 0.9rem;
+              margin-top: 0.5rem;
+            }
+          }
+          
+          .exam-details {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            
+            .subject {
+              margin: 0 0 1rem 0;
+              color: $primary-color;
+            }
+            
+            .exam-meta {
+              display: flex;
+              gap: 2rem;
+              margin-bottom: 1rem;
+              flex-wrap: wrap;
+              
+              .meta-item {
+                display: flex;
+                gap: 0.5rem;
+                
+                .meta-label {
+                  font-weight: 500;
+                  color: $dark;
+                }
+                
+                .meta-value {
+                  color: $dark-gray;
+                }
+              }
+            }
+            
+            .important-notes {
+              padding: 0.75rem;
+              background: #fff8e1;
+              border-radius: 6px;
+              border-right: 3px solid #ffc107;
+              
+              .notes-label {
+                font-weight: 500;
+                color: #ff9800;
+                display: block;
+                margin-bottom: 0.25rem;
+              }
+              
+              p {
+                margin: 0;
+                color: $dark;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// أنماط الوضع الليلي
+.dark-mode {
+  .schedule-container {
+    background-color: $dark-bg-secondary;
+    
+    .schedule-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      .controls {
+        .view-mode {
+          background: $dark-bg-tertiary;
+          
+          .view-btn {
+            color: $dark-text-secondary;
+            
+            &.active {
+              color: $white;
+            }
+            
+            &:hover:not(.active) {
+              background: rgba($primary-color, 0.2);
+            }
+          }
+        }
+        
+        .week-navigation {
+          .nav-btn {
+            background: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-secondary;
+            
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+          }
+          
+          .week-label {
+            color: $dark-text-primary;
+          }
+        }
+        
+        .print-btn {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-secondary;
+          
+          &:hover {
+            background: rgba($primary-color, 0.1);
+          }
+        }
+      }
+    }
+    
+    .student-selector {
+      .selector-group {
+        label {
+          color: $dark-text-secondary;
+        }
+        
+        select {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-secondary;
+        }
+      }
+    }
+    
+    .schedule-tabs {
+      border-bottom-color: $dark-border-color;
+      
+      .tab-btn {
+        color: $dark-text-secondary;
+        
+        &.active {
+          color: $primary-color;
+        }
+        
+        &:hover:not(.active) {
+          background: rgba($primary-color, 0.1);
+        }
+      }
+    }
+    
+    .schedule-content {
+      .classes-schedule {
+        .day-schedule {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .day-header {
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+            
+            h3 {
+              color: $dark-text-primary;
+            }
+          }
+          
+          .classes-list {
+            border-top-color: $dark-border-color;
+            
+            .class-item {
+              border-bottom-color: $dark-border-color;
+              
+              &:hover {
+                background: rgba($primary-color, 0.1);
+              }
+              
+              .class-details {
+                .subject {
+                  color: $dark-text-primary;
+                }
+                
+                .meta {
+                  color: $dark-text-tertiary;
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      .exams-schedule {
+        .exam-item {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .exam-details {
+            .subject {
+              color: $primary-color;
+            }
+            
+            .exam-meta {
+              .meta-label {
+                color: $dark-text-secondary;
+              }
+              
+              .meta-value {
+                color: $dark-text-tertiary;
+              }
+            }
+            
+            .important-notes {
+              background: #332900;
+              border-right-color: #ffd54f;
+              
+              .notes-label {
+                color: #ffd54f;
+              }
+              
+              p {
+                color: $dark-text-secondary;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// تصميم متجاوب
+@media (max-width: 768px) {
+  .schedule-container {
+    padding: 1rem;
+    
+    .schedule-header {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+    
+    .student-selector {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .schedule-tabs {
+      .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .exams-schedule {
+      .exam-item {
+        flex-direction: column;
+        
+        .exam-date {
+          flex-direction: row;
+          justify-content: space-between;
+          padding: 0.75rem 1rem;
+          
+          .date-day, .date-month {
+            font-size: 0.8rem;
+          }
+          
+          .date-num {
+            font-size: 1.2rem;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,788 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.communication-container {
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: $light-gray;
+  
+  .communication-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .header-icon {
+        color: $secondary-color;
+      }
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      
+      button {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        
+        &.new-message-btn {
+          background: $primary-color;
+          color: $white;
+          border: none;
+          
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+        }
+        
+        &.new-meeting-btn {
+          background: $secondary-color;
+          color: $white;
+          border: none;
+          
+          &:hover {
+            background: darken($secondary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+  
+  .communication-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-weight: 500;
+        color: $dark;
+      }
+      
+      select {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: 1px solid $dark-gray;
+        background: $white;
+        min-width: 150px;
+        cursor: pointer;
+      }
+    }
+  }
+  
+  .communication-tabs {
+    display: flex;
+    border-bottom: 1px solid $dark-gray;
+    margin-bottom: 1.5rem;
+    
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      transition: all 0.2s ease;
+      
+      &.active {
+        color: $primary-color;
+        font-weight: bold;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: $primary-gradient;
+          border-radius: 3px 3px 0 0;
+        }
+      }
+      
+      &:hover:not(.active) {
+        background: rgba($primary-color, 0.05);
+      }
+      
+      .tab-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .communication-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: $dark-gray;
+      
+      .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+    }
+    
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .message-item {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.2s ease;
+        
+        &.unread {
+          background: rgba($primary-color, 0.05);
+          border-left: 4px solid $primary-color;
+        }
+        
+        .message-header {
+          padding: 1rem 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          
+          .message-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            
+            .message-icon {
+              font-size: 1.5rem;
+              color: $primary-color;
+              flex-shrink: 0;
+            }
+            
+            .message-info {
+              h4 {
+                margin: 0;
+                font-size: 1.1rem;
+              }
+              
+              .message-details {
+                display: flex;
+                gap: 1rem;
+                margin-top: 0.25rem;
+                font-size: 0.8rem;
+                color: $dark-gray;
+                flex-wrap: wrap;
+                
+                span {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.25rem;
+                }
+              }
+            }
+          }
+          
+          .expand-toggle {
+            color: $dark-gray;
+            transition: transform 0.2s ease;
+          }
+        }
+        
+        .message-details-expanded {
+          padding: 0 1.5rem 1.5rem;
+          border-top: 1px solid $light-gray;
+          
+          .message-content {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba($primary-color, 0.05);
+            border-radius: 6px;
+            
+            p {
+              margin: 0;
+              line-height: 1.6;
+            }
+          }
+          
+          .message-replies {
+            margin-top: 1.5rem;
+            
+            h5 {
+              margin: 0 0 1rem 0;
+              font-size: 1rem;
+              color: $dark-gray;
+            }
+            
+            .reply-item {
+              background: $white;
+              border: 1px solid $light-gray;
+              border-radius: 6px;
+              padding: 1rem;
+              margin-bottom: 1rem;
+              
+              .reply-header {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+                
+                .reply-sender {
+                  font-weight: 500;
+                  color: $primary-color;
+                }
+                
+                .reply-date {
+                  color: $dark-gray;
+                }
+              }
+              
+              .reply-content {
+                p {
+                  margin: 0;
+                  line-height: 1.6;
+                }
+              }
+            }
+          }
+          
+          .message-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            
+            .reply-btn {
+              padding: 0.5rem 1rem;
+              background: $primary-color;
+              color: $white;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                background: darken($primary-color, 10%);
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      
+      .contact-card {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+          width: 60px;
+          height: 60px;
+          background: rgba($primary-color, 0.1);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: 1rem;
+          color: $primary-color;
+        }
+        
+        .contact-info {
+          h4 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+          }
+          
+          .contact-subject {
+            margin: 0 0 0.25rem 0;
+            color: $secondary-color;
+            font-weight: 500;
+          }
+          
+          .contact-school {
+            margin: 0;
+            color: $dark-gray;
+            font-size: 0.9rem;
+          }
+        }
+        
+        .contact-actions {
+          display: flex;
+          gap: 0.5rem;
+          margin-top: 1.5rem;
+          
+          button {
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            transition: all 0.2s ease;
+            
+            &.message-btn {
+              background: rgba($primary-color, 0.1);
+              color: $primary-color;
+              border: none;
+              
+              &:hover {
+                background: rgba($primary-color, 0.2);
+              }
+            }
+            
+            &.meeting-btn {
+              background: rgba($secondary-color, 0.1);
+              color: $secondary-color;
+              border: none;
+              
+              &:hover {
+                background: rgba($secondary-color, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    
+    .modal-content {
+      background: $white;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      
+      .modal-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid $light-gray;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        h3 {
+          margin: 0;
+          font-size: 1.2rem;
+          color: $primary-color;
+        }
+        
+        .close-btn {
+          background: transparent;
+          border: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: $dark-gray;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            color: $error-color;
+          }
+        }
+      }
+      
+      form {
+        padding: 1.5rem;
+        
+        .form-group {
+          margin-bottom: 1.5rem;
+          
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: $dark;
+          }
+          
+          input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            border: 1px solid $dark-gray;
+            font-family: $font-family-base;
+            font-size: 1rem;
+            
+            &:focus {
+              outline: none;
+              border-color: $primary-color;
+              box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+            }
+          }
+          
+          textarea {
+            resize: vertical;
+            min-height: 100px;
+          }
+          
+          .radio-group {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            
+            label {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              font-weight: normal;
+              cursor: pointer;
+            }
+          }
+        }
+        
+        .form-actions {
+          display: flex;
+          justify-content: flex-end;
+          gap: 1rem;
+          margin-top: 2rem;
+          
+          button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            
+            &.cancel-btn {
+              background: $white;
+              border: 1px solid $dark-gray;
+              
+              &:hover {
+                background: $light-gray;
+              }
+            }
+            
+            &.send-btn {
+              background: $primary-color;
+              color: $white;
+              border: none;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              
+              &:hover {
+                background: darken($primary-color, 10%);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+.dark-mode {
+  .communication-container {
+    background-color: $dark-bg-secondary;
+    
+    .communication-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      .header-actions {
+        button {
+          &.new-message-btn {
+            background: $primary-color;
+            
+            &:hover {
+              background: darken($primary-color, 10%);
+            }
+          }
+          
+          &.new-meeting-btn {
+            background: $secondary-color;
+            
+            &:hover {
+              background: darken($secondary-color, 10%);
+            }
+          }
+        }
+      }
+    }
+    
+    .communication-filters {
+      .filter-group {
+        label {
+          color: $dark-text-secondary;
+        }
+        
+        select {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-secondary;
+        }
+      }
+    }
+    
+    .communication-tabs {
+      border-bottom-color: $dark-border-color;
+      
+      .tab-btn {
+        color: $dark-text-secondary;
+        
+        &.active {
+          color: $primary-color;
+        }
+        
+        &:hover:not(.active) {
+          background: rgba($primary-color, 0.1);
+        }
+      }
+    }
+    
+    .communication-content {
+      .empty-state {
+        color: $dark-text-tertiary;
+      }
+      
+      .messages-list {
+        .message-item {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          &.unread {
+            background: rgba($primary-color, 0.1);
+            border-left-color: $primary-color;
+          }
+          
+          .message-info {
+            h4 {
+              color: $dark-text-primary;
+            }
+            
+            .message-details {
+              color: $dark-text-tertiary;
+            }
+          }
+          
+          .message-details-expanded {
+            border-top-color: $dark-border-color;
+            
+            .message-content {
+              background: rgba($primary-color, 0.1);
+              
+              p {
+                color: $dark-text-secondary;
+              }
+            }
+            
+            .message-replies {
+              .reply-item {
+                background: $dark-bg-secondary;
+                border-color: $dark-border-color;
+                
+                .reply-content {
+                  p {
+                    color: $dark-text-secondary;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      .contacts-grid {
+        .contact-card {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .contact-icon {
+            background: rgba($primary-color, 0.2);
+            color: $primary-color;
+          }
+          
+          .contact-info {
+            h4 {
+              color: $dark-text-primary;
+            }
+            
+            .contact-school {
+              color: $dark-text-tertiary;
+            }
+          }
+          
+          .contact-actions {
+            button {
+              &.message-btn {
+                background: rgba($primary-color, 0.2);
+                color: $primary-color;
+                
+                &:hover {
+                  background: rgba($primary-color, 0.3);
+                }
+              }
+              
+              &.meeting-btn {
+                background: rgba($secondary-color, 0.2);
+                color: $secondary-color;
+                
+                &:hover {
+                  background: rgba($secondary-color, 0.3);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .modal-overlay {
+      .modal-content {
+        background: $dark-bg-tertiary;
+        
+        .modal-header {
+          border-bottom-color: $dark-border-color;
+          
+          h3 {
+            color: $dark-text-primary;
+          }
+        }
+        
+        form {
+          .form-group {
+            label {
+              color: $dark-text-secondary;
+            }
+            
+            input, select, textarea {
+              background: $dark-bg-secondary;
+              border-color: $dark-border-color;
+              color: $dark-text-secondary;
+              
+              &:focus {
+                border-color: $primary-color;
+                box-shadow: 0 0 0 2px rgba($primary-color, 0.3);
+              }
+            }
+          }
+          
+          .form-actions {
+            button {
+              &.cancel-btn {
+                background: $dark-bg-secondary;
+                border-color: $dark-border-color;
+                color: $dark-text-secondary;
+                
+                &:hover {
+                  background: $dark-bg-primary;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+@media (max-width: 768px) {
+  .communication-container {
+    padding: 1rem;
+    
+    .communication-header {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    
+    .communication-filters {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .communication-tabs {
+      .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        
+        .tab-icon {
+          font-size: 0.9rem;
+        }
+      }
+    }
+    
+    .contacts-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .modal-overlay {
+      .modal-content {
+        width: 95%;
+        max-height: 85vh;
+      }
+    }
+  }
+}

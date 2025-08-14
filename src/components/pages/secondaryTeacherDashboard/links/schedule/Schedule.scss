@@ -1,0 +1,659 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.schedule-container {
+  padding: 20px;
+  font-family: $font-family-base;
+
+  .schedule-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    h2 {
+      margin: 0;
+      font-size: 24px;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+
+        .search-icon {
+          position: absolute;
+          right: 12px;
+          color: $dark-gray;
+        }
+
+        input {
+          padding: 10px 35px 10px 15px;
+          border: 1px solid $light-gray;
+          border-radius: 6px;
+          width: 250px;
+          transition: all 0.3s ease;
+          font-family: $font-family-base;
+
+          &:focus {
+            border-color: $primary-color;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+          }
+        }
+      }
+
+      .filter-dropdown {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: $white;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid $light-gray;
+
+        select {
+          border: none;
+          background: transparent;
+          font-family: $font-family-base;
+          cursor: pointer;
+
+          &:focus {
+            outline: none;
+          }
+        }
+      }
+
+      .add-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 15px;
+        background: $primary-color;
+        color: $white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: $font-family-base;
+
+        &:hover {
+          background: darken($primary-color, 10%);
+        }
+      }
+    }
+  }
+
+  .week-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: $white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: $white;
+      border: 1px solid $light-gray;
+      border-radius: 6px;
+      padding: 8px 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: $font-family-base;
+
+      &:hover {
+        background: $light-gray;
+      }
+    }
+
+    .week-range {
+      font-weight: 500;
+      color: $primary-color;
+    }
+  }
+
+  .schedule-actions {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      background: $white;
+      border: 1px solid $light-gray;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: $font-family-base;
+
+      &:hover {
+        background: $light-gray;
+      }
+    }
+  }
+
+  .schedule-grid {
+    background: $white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+
+    .grid-header {
+      display: grid;
+      grid-template-columns: 120px repeat(5, 1fr);
+      background: $primary-color;
+      color: $white;
+      font-weight: 500;
+
+      .time-column {
+        padding: 12px;
+        text-align: center;
+        border-right: 1px solid rgba($white, 0.2);
+      }
+
+      .day-header {
+        padding: 12px;
+        text-align: center;
+        border-right: 1px solid rgba($white, 0.2);
+
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+
+    .grid-body {
+      .time-row {
+        display: grid;
+        grid-template-columns: 120px repeat(5, 1fr);
+        border-bottom: 1px solid $light-gray;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .time-cell {
+          padding: 12px;
+          text-align: center;
+          border-right: 1px solid $light-gray;
+          font-size: 14px;
+          color: $dark-gray;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .class-cell {
+          padding: 4px;
+          border-right: 1px solid $light-gray;
+          min-height: 60px;
+          transition: all 0.2s ease;
+
+          &:last-child {
+            border-right: none;
+          }
+
+          &.occupied {
+            cursor: pointer;
+
+            &:hover {
+              background: rgba($primary-color, 0.05);
+            }
+          }
+
+          &.lab {
+            background: rgba($secondary-color, 0.03);
+          }
+
+          .class-item {
+            height: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border-left: 3px solid;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+
+            .class-subject {
+              font-weight: 500;
+              font-size: 14px;
+              margin-bottom: 5px;
+            }
+
+            .class-details {
+              display: flex;
+              justify-content: space-between;
+              font-size: 12px;
+              color: $dark-gray;
+            }
+
+            .class-type {
+              position: absolute;
+              top: 4px;
+              left: 4px;
+              background: $secondary-color;
+              color: $white;
+              font-size: 10px;
+              padding: 2px 6px;
+              border-radius: 4px;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .add-class-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+
+    .modal-content {
+      background: $white;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid $light-gray;
+
+        h3 {
+          margin: 0;
+          color: $primary-color;
+        }
+
+        .close-btn {
+          background: none;
+          border: none;
+          font-size: 24px;
+          cursor: pointer;
+          color: $dark-gray;
+          transition: all 0.3s ease;
+
+          &:hover {
+            color: $error-color;
+          }
+        }
+      }
+
+      .modal-body {
+        padding: 20px;
+
+        .form-row {
+          display: flex;
+          gap: 15px;
+          margin-bottom: 15px;
+
+          .form-group {
+            flex: 1;
+          }
+        }
+
+        .form-group {
+          margin-bottom: 15px;
+
+          label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+          }
+
+          input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid $light-gray;
+            border-radius: 6px;
+            font-family: $font-family-base;
+            transition: all 0.3s ease;
+
+            &:focus {
+              border-color: $primary-color;
+              outline: none;
+              box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+          }
+
+          .type-options {
+            display: flex;
+            gap: 10px;
+
+            .type-option {
+              flex: 1;
+              padding: 10px;
+              border: 1px solid $light-gray;
+              border-radius: 6px;
+              text-align: center;
+              cursor: pointer;
+              transition: all 0.3s ease;
+
+              input {
+                display: none;
+              }
+
+              &.active {
+                border-color: $primary-color;
+                background: rgba($primary-color, 0.1);
+                color: $primary-color;
+              }
+            }
+          }
+        }
+      }
+
+      .modal-footer {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 20px;
+        border-top: 1px solid $light-gray;
+
+        .delete-btn {
+          display: flex;
+          align-items: center;
+          gap: 6px;
+          padding: 8px 15px;
+          background: rgba($error-color, 0.1);
+          color: $error-color;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &:hover {
+            background: rgba($error-color, 0.2);
+          }
+        }
+
+        .action-buttons {
+          display: flex;
+          gap: 10px;
+
+          button {
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: $font-family-base;
+            font-weight: 500;
+            transition: all 0.3s ease;
+
+            &.cancel-btn {
+              background: $white;
+              border: 1px solid $light-gray;
+
+              &:hover {
+                background: $light-gray;
+              }
+            }
+
+            &.confirm-btn {
+              background: $primary-color;
+              color: $white;
+              border: none;
+
+              &:hover {
+                background: darken($primary-color, 10%);
+              }
+
+              &:disabled {
+                background: $light-gray;
+                cursor: not-allowed;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .schedule-container {
+    .schedule-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+
+      .header-actions {
+        .search-box {
+          input {
+            background: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+
+            &:focus {
+              box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+            }
+          }
+        }
+
+        .filter-dropdown {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+
+          select {
+            color: $dark-text-primary;
+            background: $dark-bg-tertiary;
+          }
+        }
+      }
+    }
+
+    .week-navigation {
+      background: $dark-bg-secondary;
+      box-shadow: $dark-shadow;
+
+      .nav-btn {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+        color: $dark-text-primary;
+
+        &:hover {
+          background: $dark-hover-bg;
+        }
+      }
+    }
+
+    .schedule-actions {
+      .action-btn {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+        color: $dark-text-primary;
+
+        &:hover {
+          background: $dark-hover-bg;
+        }
+      }
+    }
+
+    .schedule-grid {
+      background: $dark-bg-secondary;
+      box-shadow: $dark-shadow;
+
+      .grid-header {
+        background: $primary-color;
+      }
+
+      .grid-body {
+        .time-row {
+          border-color: $dark-border-color;
+
+          .time-cell {
+            border-color: $dark-border-color;
+            color: $dark-text-secondary;
+          }
+
+          .class-cell {
+            border-color: $dark-border-color;
+
+            &.occupied:hover {
+              background: $dark-hover-bg;
+            }
+
+            &.lab {
+              background: rgba($secondary-color, 0.05);
+            }
+
+            .class-item {
+              .class-details {
+                color: $dark-text-secondary;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .add-class-modal {
+      .modal-content {
+        background: $dark-bg-secondary;
+        border: 1px solid $dark-border-color;
+
+        .modal-header {
+          border-color: $dark-border-color;
+        }
+
+        .modal-body {
+          .form-group {
+            input, select {
+              background: $dark-bg-tertiary;
+              border-color: $dark-border-color;
+              color: $dark-text-primary;
+
+              &:focus {
+                box-shadow: 0 0 0 3px rgba($primary-color, 0.2);
+              }
+            }
+
+            .type-options {
+              .type-option {
+                background: $dark-bg-tertiary;
+                border-color: $dark-border-color;
+
+                &.active {
+                  border-color: $primary-color;
+                  background: rgba($primary-color, 0.2);
+                }
+              }
+            }
+          }
+        }
+
+        .modal-footer {
+          border-color: $dark-border-color;
+
+          .action-buttons {
+            .cancel-btn {
+              background: $dark-bg-tertiary;
+              border-color: $dark-border-color;
+              color: $dark-text-primary;
+
+              &:hover {
+                background: $dark-hover-bg;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive Styles
+@media (max-width: 992px) {
+  .schedule-container {
+    .schedule-grid {
+      overflow-x: auto;
+
+      .grid-header, .grid-body .time-row {
+        min-width: 800px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-container {
+    .schedule-header {
+      flex-direction: column;
+      align-items: flex-start;
+
+      .header-actions {
+        width: 100%;
+        
+        .search-box {
+          flex: 1;
+          
+          input {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .week-navigation {
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+
+      .nav-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .schedule-actions {
+      flex-wrap: wrap;
+
+      .action-btn {
+        flex: 1;
+        min-width: 150px;
+      }
+    }
+
+    .add-class-modal {
+      .modal-content {
+        margin: 20px;
+
+        .form-row {
+          flex-direction: column;
+          gap: 15px;
+        }
+      }
+    }
+  }
+}

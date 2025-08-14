@@ -1,0 +1,1067 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.assignments-premium {
+  padding: 2rem;
+  height: 100%;
+  overflow-y: auto;
+  background: #f8fafc;
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($primary-color, 0.1);
+
+    .header-content {
+      h1 {
+        font-size: 2rem;
+        font-weight: 800;
+        color: $primary-color;
+        margin: 0 0 0.5rem;
+        display: flex;
+        align-items: center;
+
+        .header-icon {
+          margin-left: 1rem;
+        }
+      }
+
+      p {
+        margin: 0;
+        color: $dark-gray;
+        font-size: 1rem;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+
+      .action-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.8rem 1.5rem;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+        &.export {
+          background: $primary-color;
+          color: white;
+
+          &:hover {
+            background: darken($primary-color, 5%);
+            box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+          }
+        }
+
+        &.print {
+          background: white;
+          color: $primary-color;
+          border: 1px solid $primary-color;
+
+          &:hover {
+            background: rgba($primary-color, 0.05);
+          }
+        }
+      }
+    }
+  }
+
+  .student-profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+
+    .profile-card {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .avatar-container {
+        position: relative;
+        margin-left: 1.5rem;
+
+        .student-avatar {
+          width: 80px;
+          height: 80px;
+          border-radius: 50%;
+          border: 3px solid white;
+          object-fit: cover;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .performance-badge {
+          position: absolute;
+          bottom: -5px;
+          right: -5px;
+          background: $primary-gradient;
+          color: white;
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-size: 0.9rem;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          z-index: 2;
+
+          .trend-icon {
+            margin-right: 0.3rem;
+            color: white;
+          }
+        }
+      }
+
+      .profile-info {
+        flex: 1;
+
+        h2 {
+          margin: 0 0 0.3rem;
+          font-size: 1.5rem;
+          color: $text-color;
+        }
+
+        .institution {
+          margin: 0 0 0.5rem;
+          color: $primary-color;
+          font-weight: 600;
+          font-size: 1rem;
+        }
+
+        .meta-info {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .grade-level {
+            background: rgba($primary-color, 0.1);
+            color: $primary-color;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+          }
+
+          .divider {
+            color: $gray;
+            opacity: 0.5;
+          }
+
+          .average-grade {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: $secondary-color;
+            font-weight: 600;
+          }
+        }
+      }
+    }
+
+    .student-switcher {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+
+      .switch-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: none;
+        padding: 0;
+        background: none;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s ease;
+
+        &::after {
+          content: '';
+          position: absolute;
+          top: -3px;
+          left: -3px;
+          right: -3px;
+          bottom: -3px;
+          border-radius: 50%;
+          border: 2px solid transparent;
+          transition: all 0.3s ease;
+        }
+
+        &.active {
+          &::after {
+            border-color: $primary-color;
+          }
+        }
+
+        .mini-avatar {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid white;
+          box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+  }
+
+  .view-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .view-toggle {
+      display: flex;
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 12px;
+      padding: 0.3rem;
+
+      .toggle-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.7rem 1.5rem;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-weight: 600;
+        color: $gray;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+
+        &.active {
+          background: white;
+          color: $primary-color;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+      }
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+
+      .filter-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        label {
+          font-weight: 600;
+          color: $dark-gray;
+          font-size: 0.9rem;
+        }
+
+        select {
+          padding: 0.7rem 1rem;
+          border-radius: 8px;
+          border: 1px solid rgba(0, 0, 0, 0.1);
+          background: white;
+          font-family: $font-family-base;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          min-width: 120px;
+
+          &:focus {
+            outline: none;
+            border-color: $primary-color;
+            box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+          }
+        }
+      }
+    }
+  }
+
+  .stats-view {
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+
+      .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        &.completion-rate {
+          border-top: 4px solid $primary-color;
+        }
+
+        &.subjects-distribution {
+          border-top: 4px solid $secondary-color;
+          grid-column: span 2;
+        }
+
+        &.upcoming-deadlines {
+          border-top: 4px solid #ff9f43;
+        }
+
+        .stat-header {
+          margin-bottom: 1.5rem;
+
+          h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.2rem;
+            color: $text-color;
+          }
+
+          .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: $primary-color;
+          }
+        }
+
+        .chart-container {
+          height: 200px;
+        }
+
+        .deadlines-list {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+
+          .deadline-item {
+            background: rgba(0, 0, 0, 0.02);
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+
+            &:hover {
+              background: rgba($primary-color, 0.05);
+            }
+
+            .subject-badge {
+              display: inline-block;
+              padding: 0.3rem 0.8rem;
+              background: rgba($primary-color, 0.1);
+              color: $primary-color;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+              margin-bottom: 0.5rem;
+            }
+
+            .assignment-title {
+              font-weight: 600;
+              margin-bottom: 0.3rem;
+              color: $text-color;
+            }
+
+            .due-date {
+              display: flex;
+              align-items: center;
+              gap: 0.3rem;
+              font-size: 0.85rem;
+              color: $gray;
+            }
+
+            .priority-badge {
+              display: inline-block;
+              margin-top: 0.5rem;
+              padding: 0.3rem 0.8rem;
+              border-radius: 20px;
+              font-size: 0.75rem;
+              font-weight: 600;
+
+              &.high {
+                background: rgba(#ff4757, 0.1);
+                color: #ff4757;
+              }
+
+              &.medium {
+                background: rgba(#ff9f43, 0.1);
+                color: #ff9f43;
+              }
+
+              &.low {
+                background: rgba(#1fc675, 0.1);
+                color: #1fc675;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .assignments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .assignment-card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+
+      &.completed {
+        border-left: 4px solid #1fc675;
+      }
+
+      &.in-progress {
+        border-left: 4px solid #ff9f43;
+      }
+
+      &.pending {
+        border-left: 4px solid #ff6b6b;
+      }
+
+      &.expanded {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .assignment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: rgba($primary-color, 0.03);
+        }
+
+        .assignment-info {
+          flex: 1;
+
+          .subject-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba($primary-color, 0.1);
+            color: $primary-color;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+          }
+
+          h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.2rem;
+            color: $text-color;
+          }
+
+          .meta-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: $gray;
+
+            .due-date, .teacher {
+              display: flex;
+              align-items: center;
+              gap: 0.3rem;
+            }
+
+            .priority-badge {
+              padding: 0.3rem 0.6rem;
+              border-radius: 20px;
+              font-size: 0.75rem;
+              font-weight: 600;
+
+              &.high {
+                background: rgba(#ff4757, 0.1);
+                color: #ff4757;
+              }
+
+              &.medium {
+                background: rgba(#ff9f43, 0.1);
+                color: #ff9f43;
+              }
+
+              &.low {
+                background: rgba(#1fc675, 0.1);
+                color: #1fc675;
+              }
+            }
+          }
+        }
+
+        .assignment-status {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+
+          .status-completed {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #1fc675;
+            font-weight: 600;
+
+            .grade-badge {
+              background: rgba(#1fc675, 0.1);
+              padding: 0.3rem 0.6rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+            }
+          }
+
+          .status-in-progress {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ff9f43;
+
+            .progress-bar {
+              width: 100px;
+              height: 6px;
+              background: rgba(#ff9f43, 0.2);
+              border-radius: 3px;
+              overflow: hidden;
+              position: relative;
+
+              .progress-fill {
+                height: 100%;
+                background: #ff9f43;
+                transition: width 0.5s ease;
+              }
+
+              .progress-text {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 0.6rem;
+                font-weight: 600;
+                color: white;
+              }
+            }
+          }
+
+          .status-pending {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ff6b6b;
+            font-weight: 600;
+          }
+
+          .expand-icon {
+            transition: transform 0.3s ease;
+
+            &.expanded {
+              transform: rotate(180deg);
+            }
+          }
+        }
+      }
+
+      .assignment-details {
+        padding: 0 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+        .details-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 2rem;
+          padding: 1.5rem 0;
+
+          @media (max-width: 992px) {
+            grid-template-columns: 1fr;
+          }
+
+          h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0 0 1rem;
+            color: $primary-color;
+            font-size: 1rem;
+          }
+
+          .description-section {
+            p {
+              margin: 0;
+              color: $gray;
+              line-height: 1.6;
+            }
+          }
+
+          .attachments-section {
+            .attachments-list {
+              display: flex;
+              flex-direction: column;
+              gap: 0.8rem;
+
+              .attachment-item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.8rem;
+                background: rgba(0, 0, 0, 0.02);
+                border-radius: 8px;
+
+                .file-info {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.8rem;
+
+                  .file-icon {
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: rgba($primary-color, 0.1);
+                    color: $primary-color;
+
+                    &.pdf {
+                      background: rgba(#ff4757, 0.1);
+                      color: #ff4757;
+                    }
+
+                    &.doc, &.docx {
+                      background: rgba(#2b579a, 0.1);
+                      color: #2b579a;
+                    }
+
+                    &.xls, &.xlsx {
+                      background: rgba(#217346, 0.1);
+                      color: #217346;
+                    }
+                  }
+
+                  .file-meta {
+                    display: flex;
+                    flex-direction: column;
+
+                    .file-name {
+                      font-weight: 600;
+                      color: $text-color;
+                    }
+
+                    .file-size {
+                      font-size: 0.8rem;
+                      color: $gray;
+                    }
+                  }
+                }
+
+                .download-btn {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.3rem;
+                  padding: 0.5rem 1rem;
+                  background: $primary-color;
+                  color: white;
+                  border: none;
+                  border-radius: 6px;
+                  font-size: 0.8rem;
+                  cursor: pointer;
+                  transition: all 0.3s ease;
+
+                  &:hover {
+                    background: darken($primary-color, 5%);
+                  }
+                }
+              }
+            }
+          }
+
+          .submission-section {
+            .submission-details {
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+
+              .detail-row {
+                display: flex;
+                gap: 1.5rem;
+
+                @media (max-width: 576px) {
+                  flex-direction: column;
+                  gap: 0.5rem;
+                }
+              }
+
+              .detail-item {
+                flex: 1;
+
+                &.full-width {
+                  flex: 0 0 100%;
+                }
+
+                .label {
+                  display: block;
+                  font-weight: 600;
+                  margin-bottom: 0.3rem;
+                  color: $text-color;
+                }
+
+                .value {
+                  color: $gray;
+
+                  &.grade {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.3rem;
+                    color: $secondary-color;
+                    font-weight: 600;
+                  }
+
+                  &.feedback {
+                    background: rgba(0, 0, 0, 0.02);
+                    padding: 0.8rem;
+                    border-radius: 8px;
+                    display: block;
+                  }
+                }
+              }
+            }
+          }
+
+          .teacher-section {
+            .teacher-card {
+              display: flex;
+              align-items: center;
+              gap: 1rem;
+              padding: 1rem;
+              background: rgba(0, 0, 0, 0.02);
+              border-radius: 12px;
+              position: relative;
+
+              .teacher-avatar {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid white;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+              }
+
+              .teacher-info {
+                flex: 1;
+
+                h5 {
+                  margin: 0 0 0.2rem;
+                  color: $text-color;
+                }
+
+                p {
+                  margin: 0 0 0.3rem;
+                  color: $primary-color;
+                  font-size: 0.9rem;
+                }
+
+                .teacher-email {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.3rem;
+                  font-size: 0.8rem;
+                  color: $gray;
+                  text-decoration: none;
+                  transition: color 0.3s ease;
+
+                  &:hover {
+                    color: $primary-color;
+                  }
+                }
+              }
+
+              .message-btn {
+                display: flex;
+                align-items: center;
+                gap: 0.3rem;
+                padding: 0.6rem 1rem;
+                background: $secondary-color;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                font-size: 0.8rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+
+                &:hover {
+                  background: darken($secondary-color, 5%);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .no-assignments {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+      .empty-icon {
+        color: $gray;
+        margin-bottom: 1rem;
+      }
+
+      h3 {
+        margin: 0 0 0.5rem;
+        color: $text-color;
+      }
+
+      p {
+        margin: 0 0 1.5rem;
+        color: $gray;
+      }
+
+      .reset-filters {
+        padding: 0.7rem 1.5rem;
+        background: $primary-color;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background: darken($primary-color, 5%);
+        }
+      }
+    }
+  }
+}
+
+// Dark Mode Styles
+.dark-mode {
+  .assignments-premium {
+    background: $dark-bg-primary;
+
+    .dashboard-header {
+      border-bottom-color: $dark-border-color;
+
+      .header-content {
+        h1 {
+          color: $dark-text-primary;
+        }
+
+        p {
+          color: $dark-text-tertiary;
+        }
+      }
+
+      .header-actions {
+        .action-btn {
+          &.export {
+            background: $primary-color;
+            color: white;
+          }
+
+          &.print {
+            background: $dark-bg-secondary;
+            color: $dark-text-primary;
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .student-profile {
+      .profile-card {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+
+        .profile-info {
+          h2 {
+            color: $dark-text-primary;
+          }
+
+          .meta-info {
+            .grade-level {
+              background: rgba($primary-color, 0.2);
+              color: $primary-color;
+            }
+
+            .average-grade {
+              color: $secondary-color;
+            }
+          }
+        }
+      }
+    }
+
+    .view-controls {
+      .view-toggle {
+        background: $dark-bg-tertiary;
+
+        .toggle-btn {
+          color: $dark-text-secondary;
+
+          &.active {
+            background: $dark-bg-secondary;
+            color: $primary-color;
+          }
+        }
+      }
+
+      .filter-controls {
+        .filter-group {
+          label {
+            color: $dark-text-secondary;
+          }
+
+          select {
+            background: $dark-bg-secondary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+
+            &:focus {
+              border-color: $primary-color;
+              box-shadow: 0 0 0 2px rgba($primary-color, 0.3);
+            }
+          }
+        }
+      }
+    }
+
+    .stats-view {
+      .stat-card {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+
+        .stat-header {
+          h3 {
+            color: $dark-text-primary;
+          }
+        }
+
+        .deadlines-list {
+          .deadline-item {
+            background: $dark-bg-tertiary;
+
+            &:hover {
+              background: rgba($primary-color, 0.1);
+            }
+
+            .assignment-title {
+              color: $dark-text-primary;
+            }
+          }
+        }
+      }
+    }
+
+    .assignments-list {
+      .assignment-card {
+        background: $dark-bg-secondary;
+        border-color: $dark-border-color;
+
+        &.expanded {
+          box-shadow: $dark-dropdown-shadow;
+        }
+
+        .assignment-header {
+          &:hover {
+            background: rgba($primary-color, 0.1);
+          }
+
+          .assignment-info {
+            h3 {
+              color: $dark-text-primary;
+            }
+
+            .subject-badge {
+              background: rgba($primary-color, 0.2);
+            }
+          }
+        }
+
+        .assignment-details {
+          border-top-color: $dark-border-color;
+
+          .details-grid {
+            h4 {
+              color: $primary-color;
+            }
+
+            .attachments-section {
+              .attachment-item {
+                background: $dark-bg-tertiary;
+
+                .file-info {
+                  .file-name {
+                    color: $dark-text-primary;
+                  }
+                }
+              }
+            }
+
+            .submission-section {
+              .submission-details {
+                .detail-item {
+                  .label {
+                    color: $dark-text-secondary;
+                  }
+
+                  .feedback {
+                    background: $dark-bg-tertiary;
+                  }
+                }
+              }
+            }
+
+            .teacher-section {
+              .teacher-card {
+                background: $dark-bg-tertiary;
+
+                .teacher-info {
+                  h5 {
+                    color: $dark-text-primary;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .no-assignments {
+        background: $dark-bg-secondary;
+        box-shadow: $dark-shadow;
+
+        h3 {
+          color: $dark-text-primary;
+        }
+      }
+    }
+  }
+}

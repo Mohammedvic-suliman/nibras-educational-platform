@@ -3,6 +3,7 @@
 .library-container {
   padding: 2rem;
   font-family: $font-family-base;
+  overflow-y: scroll;
 
   .library-header {
     margin-bottom: 2rem;

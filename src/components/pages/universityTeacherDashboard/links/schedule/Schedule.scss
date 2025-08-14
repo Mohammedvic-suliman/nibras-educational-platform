@@ -1,0 +1,920 @@
+@use "../../../../../styles/globalVariables" as *;
+
+
+.academic-schedule {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f9fafb;
+  padding: 1.5rem;
+  border-radius: 12px;
+  
+  .control-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    
+    .view-switcher {
+      display: flex;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.5rem;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      
+      .view-btn {
+        padding: 0.75rem 1.25rem;
+        border: none;
+        background: none;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        color: $dark-gray;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+        }
+        
+        &.active {
+          background: $primary-color;
+          color: white;
+          box-shadow: 0 2px 8px rgba($primary-color, 0.2);
+        }
+      }
+    }
+    
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      
+      .primary-btn {
+        padding: 0.75rem 1.5rem;
+        background: $primary-color;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: darken($primary-color, 5%);
+          box-shadow: 0 2px 8px rgba($primary-color, 0.3);
+        }
+      }
+      
+      .icon-btn {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: white;
+        border: none;
+        border-radius: 8px;
+        color: $dark-gray;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: rgba($primary-color, 0.1);
+          color: $primary-color;
+        }
+      }
+    }
+  }
+  
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-size: 0.85rem;
+        color: $dark-gray;
+      }
+      
+      select {
+        padding: 0.5rem 1rem;
+        border: 1px solid $light-gray;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:focus {
+          outline: none;
+          border-color: $primary-color;
+        }
+      }
+    }
+    
+    .week-navigation {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      
+      button {
+        padding: 0.5rem 1rem;
+        background: white;
+        border: 1px solid $light-gray;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: rgba($primary-color, 0.1);
+          border-color: $primary-color;
+        }
+      }
+      
+      .current-week {
+        font-weight: 500;
+        color: $primary-color;
+      }
+    }
+  }
+  
+  .schedule-content {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+    
+    .weekly-view {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      
+      .week-header {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+        margin-bottom: 1rem;
+        
+        .day-header {
+          text-align: center;
+          padding: 1rem;
+          background: #f8f9fa;
+          border-radius: 8px;
+          
+          .day-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+          }
+          
+          .day-date {
+            font-size: 0.85rem;
+            color: $dark-gray;
+          }
+        }
+      }
+      
+      .week-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 1rem;
+        flex: 1;
+        
+        .day-column {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          
+          .event-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            transition: all 0.2s ease;
+            
+            &:hover {
+              transform: translateY(-2px);
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            
+            &.lecture {
+              border-left: 3px solid $primary-color;
+            }
+            
+            &.exam {
+              border-left: 3px solid #f39c12;
+            }
+            
+            &.assignment {
+              border-left: 3px solid #2ecc71;
+            }
+            
+            &.high {
+              background: rgba(231, 76, 60, 0.05);
+            }
+            
+            .event-time {
+              font-size: 0.9rem;
+              color: $dark-gray;
+              margin-left: 0.5rem;
+              font-weight: 500;
+            }
+            
+            .event-main {
+              flex: 1;
+              
+              h4 {
+                margin: 0 0 0.5rem;
+                font-size: 0.95rem;
+              }
+              
+              .event-meta {
+                display: flex;
+                flex-direction: column;
+                gap: 0.25rem;
+                font-size: 0.8rem;
+                color: $dark-gray;
+                
+                span {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.25rem;
+                }
+              }
+            }
+            
+            .event-actions {
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              
+              .action-btn {
+                background: none;
+                border: none;
+                color: $dark-gray;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                
+                &:hover {
+                  color: $primary-color;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .exams-view {
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+        
+        .exam-card {
+          background: white;
+          border-radius: 10px;
+          padding: 1.5rem;
+          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+          transition: all 0.2s ease;
+          
+          &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          }
+          
+          .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            
+            .exam-title {
+              h4 {
+                margin: 0 0 0.25rem;
+              }
+              
+              .exam-course {
+                font-size: 0.85rem;
+                color: $dark-gray;
+              }
+            }
+            
+            .important-icon {
+              color: #e74c3c;
+            }
+          }
+          
+          .exam-details {
+            .detail-row {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              margin-bottom: 0.75rem;
+              font-size: 0.9rem;
+              color: $dark-gray;
+            }
+          }
+          
+          .exam-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            
+            .action-btn {
+              padding: 0.5rem 1rem;
+              border: none;
+              border-radius: 6px;
+              font-size: 0.85rem;
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &:first-child {
+                background: rgba($primary-color, 0.1);
+                color: $primary-color;
+                
+                &:hover {
+                  background: rgba($primary-color, 0.2);
+                }
+              }
+              
+              &:last-child {
+                background: rgba(#f39c12, 0.1);
+                color: #f39c12;
+                
+                &:hover {
+                  background: rgba(#f39c12, 0.2);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .tasks-view {
+      .tasks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        
+        .task-item {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1rem;
+          background: white;
+          border-radius: 8px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+          transition: all 0.2s ease;
+          
+          &:hover {
+            transform: translateX(3px);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+          }
+          
+          .task-checkbox {
+            .checkbox {
+              width: 18px;
+              height: 18px;
+              border: 2px solid $light-gray;
+              border-radius: 4px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                border-color: $primary-color;
+              }
+            }
+          }
+          
+          .task-main {
+            flex: 1;
+            
+            .task-header {
+              display: flex;
+              align-items: center;
+              gap: 0.75rem;
+              margin-bottom: 0.5rem;
+              
+              h4 {
+                margin: 0;
+                font-size: 0.95rem;
+              }
+              
+              .task-course {
+                font-size: 0.8rem;
+                font-weight: 500;
+              }
+            }
+            
+            .task-details {
+              display: flex;
+              gap: 1rem;
+              font-size: 0.8rem;
+              color: $dark-gray;
+              
+              span {
+                display: flex;
+                align-items: center;
+                gap: 0.25rem;
+              }
+            }
+          }
+          
+          .task-actions {
+            .action-btn {
+              background: none;
+              border: none;
+              color: $dark-gray;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                color: $primary-color;
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .analytics-view {
+      .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        
+        .stat-card {
+          background: white;
+          border-radius: 10px;
+          padding: 1.5rem;
+          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          
+          .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+          }
+          
+          .stat-info {
+            h4 {
+              margin: 0;
+              font-size: 1.5rem;
+              color: $primary-color;
+            }
+            
+            p {
+              margin: 0.25rem 0 0;
+              font-size: 0.85rem;
+              color: $dark-gray;
+            }
+          }
+        }
+      }
+      
+      .charts-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        
+        .chart-card {
+          background: white;
+          border-radius: 10px;
+          padding: 1.5rem;
+          box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+          
+          h4 {
+            margin: 0 0 1.5rem;
+            font-size: 1rem;
+            color: $primary-color;
+          }
+          
+          .chart-placeholder {
+            height: 250px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $dark-gray;
+          }
+        }
+      }
+    }
+  }
+  
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    
+    .event-modal {
+      background: white;
+      border-radius: 12px;
+      width: 600px;
+      max-width: 95%;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+      
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid $light-gray;
+        
+        h3 {
+          margin: 0;
+          color: $primary-color;
+        }
+        
+        .close-btn {
+          background: none;
+          border: none;
+          font-size: 1.5rem;
+          color: $dark-gray;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &:hover {
+            color: $primary-color;
+          }
+        }
+      }
+      
+      .modal-body {
+        padding: 1.5rem;
+        
+        .form-group {
+          margin-bottom: 1.5rem;
+          
+          label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: $dark-gray;
+          }
+          
+          .type-selector {
+            display: flex;
+            gap: 0.5rem;
+            
+            .type-btn {
+              flex: 1;
+              padding: 0.75rem;
+              background: #f8f9fa;
+              border: none;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.5rem;
+              font-size: 0.9rem;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &.active {
+                background: $primary-color;
+                color: white;
+                box-shadow: 0 2px 8px rgba($primary-color, 0.2);
+              }
+            }
+          }
+          
+          input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid $light-gray;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            
+            &:focus {
+              outline: none;
+              border-color: $primary-color;
+              box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+            }
+          }
+        }
+        
+        .form-row {
+          display: flex;
+          gap: 1rem;
+          
+          .form-group {
+            flex: 1;
+          }
+        }
+        
+        .importance-selector {
+          display: flex;
+          gap: 0.5rem;
+          
+          .importance-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &.low {
+              background: rgba($secondary-color, 0.1);
+              color: $secondary-color;
+              
+              &:hover {
+                background: rgba($secondary-color, 0.2);
+              }
+            }
+            
+            &.high {
+              background: rgba(#e74c3c, 0.1);
+              color: #e74c3c;
+              
+              &:hover {
+                background: rgba(#e74c3c, 0.2);
+              }
+            }
+          }
+        }
+      }
+      
+      .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        padding: 1rem 1.5rem;
+        border-top: 1px solid $light-gray;
+        
+        button {
+          padding: 0.75rem 1.5rem;
+          border-radius: 8px;
+          font-size: 0.9rem;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          
+          &.cancel-btn {
+            background: none;
+            border: 1px solid $light-gray;
+            
+            &:hover {
+              background: $light-gray;
+            }
+          }
+          
+          &.save-btn {
+            background: $primary-color;
+            color: white;
+            border: none;
+            
+            &:hover {
+              background: darken($primary-color, 5%);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* أنماط الوضع الليلي */
+.dark-mode {
+  .academic-schedule {
+    background-color: $dark-bg-secondary;
+    
+    .control-bar {
+      .view-switcher {
+        background: $dark-bg-tertiary;
+        
+        .view-btn {
+          color: $dark-text-tertiary;
+          
+          &:hover {
+            background: $dark-hover-bg;
+            color: $dark-text-primary;
+          }
+          
+          &.active {
+            background: $primary-color;
+            color: white;
+          }
+        }
+      }
+      
+      .actions {
+        .primary-btn {
+          background: $primary-color;
+        }
+        
+        .icon-btn {
+          background: $dark-bg-tertiary;
+          color: $dark-text-tertiary;
+          
+          &:hover {
+            background: $dark-hover-bg;
+            color: $primary-color;
+          }
+        }
+      }
+    }
+    
+    .filter-bar {
+      background: $dark-bg-tertiary;
+      
+      .filter-group {
+        label {
+          color: $dark-text-tertiary;
+        }
+        
+        select {
+          background: $dark-bg-secondary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+        }
+      }
+      
+      .week-navigation {
+        button {
+          background: $dark-bg-secondary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+          
+          &:hover {
+            background: $dark-hover-bg;
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+    
+    .schedule-content {
+      background: $dark-bg-tertiary;
+      box-shadow: none;
+      
+      .weekly-view {
+        .week-header .day-header {
+          background: $dark-bg-secondary;
+        }
+        
+        .week-grid .day-column .event-card {
+          background: $dark-bg-secondary;
+          box-shadow: none;
+          
+          &:hover {
+            background: lighten($dark-bg-secondary, 5%);
+          }
+        }
+      }
+      
+      .exams-view .cards-grid .exam-card,
+      .tasks-view .tasks-list .task-item,
+      .analytics-view .stats-cards .stat-card,
+      .analytics-view .charts-container .chart-card {
+        background: $dark-bg-secondary;
+        box-shadow: none;
+      }
+    }
+    
+    .modal-overlay .event-modal {
+      background: $dark-bg-tertiary;
+      
+      .modal-header {
+        border-bottom-color: $dark-border-color;
+      }
+      
+      .modal-body {
+        .form-group {
+          .type-selector .type-btn {
+            background: $dark-bg-secondary;
+            color: $dark-text-primary;
+            
+            &.active {
+              background: $primary-color;
+              color: white;
+            }
+          }
+          
+          input, select {
+            background: $dark-bg-secondary;
+            border-color: $dark-border-color;
+            color: $dark-text-primary;
+          }
+        }
+        
+        .importance-selector .importance-btn {
+          &.low {
+            background: rgba($secondary-color, 0.1);
+            color: $secondary-color;
+          }
+          
+          &.high {
+            background: rgba(#e74c3c, 0.1);
+            color: #e74c3c;
+          }
+        }
+      }
+      
+      .modal-footer {
+        border-top-color: $dark-border-color;
+        
+        .cancel-btn {
+          background: $dark-bg-secondary;
+          border-color: $dark-border-color;
+          color: $dark-text-primary;
+        }
+      }
+    }
+  }
+}
+
+/* التصميم المتجاوب */
+@media (max-width: 1200px) {
+  .weekly-view .week-header,
+  .weekly-view .week-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  
+  .analytics-view .stats-cards {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .control-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 1rem;
+    
+    .view-switcher {
+      width: 100%;
+      overflow-x: auto;
+    }
+    
+    .actions {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+  
+  .filter-bar {
+    flex-direction: column;
+    align-items: flex-start !important;
+    
+    .week-navigation {
+      margin-right: 0 !important;
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+  
+  .weekly-view .week-header,
+  .weekly-view .week-grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .analytics-view {
+    .stats-cards,
+    .charts-container {
+      grid-template-columns: 1fr !important;
+    }
+  }
+}

@@ -1,252 +1,429 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
-  FiBook, 
-  FiAward, 
-  FiClock, 
-  FiAlertTriangle, 
-  FiChevronRight, 
-  FiExternalLink,
-  FiBarChart2,
-  FiCheckCircle
+  FiBook, FiCalendar, FiAward, FiBell, FiBarChart2, 
+  FiClock, FiBookmark, FiDownload, FiHelpCircle, FiFilter,
+  FiChevronDown, FiChevronUp
 } from 'react-icons/fi';
-import { 
-  RiBook2Line, 
-  RiSurveyLine,
-  RiCalendarTodoLine
-} from 'react-icons/ri';
-import { 
-  BsGraphUp, 
-  BsCalendarCheck,
-  BsThreeDotsVertical
-} from 'react-icons/bs';
-import { 
-  MdOutlineScience, 
-  MdOutlineCalculate,
-  MdOutlineAssignment
-} from 'react-icons/md';
-import "./TheMain.scss"
+import { RiGraduationCapLine } from 'react-icons/ri';
+import { BsGraphUp, BsThreeDotsVertical } from 'react-icons/bs';
+import { MdOutlineQuiz, MdOutlineAssignment } from 'react-icons/md';
+import { motion, AnimatePresence } from 'framer-motion';
+import './TheMain.scss';
+
+const ProgressRing = ({ progress, color, size = 80, strokeWidth = 8 }) => {
+  const radius = (size - strokeWidth) / 2;
+  const circumference = radius * 2 * Math.PI;
+  const strokeDashoffset = circumference - (progress / 100) * circumference;
+
+  return (
+    <div className="progress-ring">
+      <svg width={size} height={size} className="progress-ring-svg">
+        <circle
+          className="progress-ring-circle-bg"
+          stroke="#f0f0f0"
+          strokeWidth={strokeWidth}
+          fill="transparent"
+          r={radius}
+          cx={size / 2}
+          cy={size / 2}
+        />
+        <circle
+          className="progress-ring-circle"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          fill="transparent"
+          r={radius}
+          cx={size / 2}
+          cy={size / 2}
+          strokeDasharray={`${circumference} ${circumference}`}
+          style={{ strokeDashoffset }}
+          transform={`rotate(-90 ${size / 2} ${size / 2})`}
+        />
+      </svg>
+      <span className="progress-text" style={{ color }}>{progress}%</span>
+    </div>
+  );
+};
+
+const UnifiedTable = ({ courses, exams, announcements, now }) => {
+  const [activeTab, setActiveTab] = useState('all');
+  const [sortConfig, setSortConfig] = useState({ key: 'date', direction: 'desc' });
+  const [expandedRows, setExpandedRows] = useState([]);
+
+  const toggleRow = (id) => {
+    setExpandedRows(prev => 
+      prev.includes(id) ? prev.filter(rowId => rowId !== id) : [...prev, id]
+    );
+  };
+
+  const requestSort = (key) => {
+    setSortConfig(prev => ({
+      key,
+      direction: prev.key === key && prev.direction === 'asc' ? 'desc' : 'asc'
+    }));
+  };
+
+  const getSortedData = () => {
+    const allData = [
+      ...courses.map(item => ({ 
+        ...item, 
+        type: 'course',
+        date: new Date(),
+        status: 'مستمر'
+      })),
+      ...exams.map(item => ({ 
+        ...item, 
+        type: 'exam',
+        date: item.startTime,
+        status: now < new Date(item.startTime) ? 'قريب' : 
+               now > new Date(item.startTime) && now < new Date(new Date(item.startTime).getTime() + parseInt(item.duration) * 60000) ? 
+               'جاري التنفيذ' : 'منتهي'
+      })),
+      ...announcements.map(item => ({ 
+        ...item, 
+        type: 'announcement',
+        date: item.date,
+        status: 'جديد'
+      }))
+    ];
+
+    return [...allData].sort((a, b) => {
+      if (sortConfig.key === 'date') {
+        return sortConfig.direction === 'asc' 
+          ? new Date(a.date) - new Date(b.date)
+          : new Date(b.date) - new Date(a.date);
+      }
+      return sortConfig.direction === 'asc'
+        ? a[sortConfig.key]?.localeCompare(b[sortConfig.key])
+        : b[sortConfig.key]?.localeCompare(a[sortConfig.key]);
+    });
+  };
+
+  const renderItemIcon = (type) => {
+    switch(type) {
+      case 'course': return <FiBook className="item-icon course-icon" />;
+      case 'exam': return <MdOutlineQuiz className="item-icon exam-icon" />;
+      case 'announcement': return <FiBell className="item-icon announcement-icon" />;
+      default: return <FiBook className="item-icon" />;
+    }
+  };
+
+  const renderStatusBadge = (status) => {
+    let bgColor, textColor;
+    switch(status) {
+      case 'قريب': 
+        bgColor = '#6366F1'; 
+        textColor = '#EEF2FF';
+        break;
+      case 'جاري التنفيذ': 
+        bgColor = '#10B981'; 
+        textColor = '#ECFDF5';
+        break;
+      case 'منتهي': 
+        bgColor = '#6B7280'; 
+        textColor = '#F9FAFB';
+        break;
+      case 'جديد': 
+        bgColor = '#F59E0B'; 
+        textColor = '#FFFBEB';
+        break;
+      default: 
+        bgColor = '#3B82F6'; 
+        textColor = '#EFF6FF';
+    }
+    return (
+      <span className="status-badge" style={{ backgroundColor: bgColor, color: textColor }}>
+        {status}
+      </span>
+    );
+  };
+
+  const renderItemDetails = (item) => {
+    switch(item.type) {
+      case 'course':
+        return (
+          <div className="item-details">
+            <div className="detail-row">
+              <span>المدرس:</span>
+              <strong>{item.instructor}</strong>
+            </div>
+            <div className="detail-row">
+              <span>الفصول:</span>
+              <strong>{item.chapters}</strong>
+            </div>
+            <div className="progress-container">
+              <ProgressRing progress={item.progress} color={item.color} size={60} strokeWidth={6} />
+              <button className="action-btn" style={{ backgroundColor: item.color }}>
+                استمر في التعلم
+              </button>
+            </div>
+          </div>
+        );
+      case 'exam':
+        return (
+          <div className="item-details">
+            <div className="detail-row">
+              <span>النوع:</span>
+              <strong>{item.type}</strong>
+            </div>
+            <div className="detail-row">
+              <span>المدة:</span>
+              <strong>{item.duration}</strong>
+            </div>
+            <div className="detail-row">
+              <span>المدرس:</span>
+              <strong>{item.author}</strong>
+            </div>
+            <div className="exam-stats">
+              <div className="stat-item">
+                <span>الأسئلة:</span>
+                <strong>{item.questions}</strong>
+              </div>
+              <div className="stat-item">
+                <span>المشاركون:</span>
+                <strong>{item.participants}</strong>
+              </div>
+            </div>
+            <button className="exam-action" style={{ backgroundColor: item.status === 'قريب' ? '#6366F1' : item.status === 'جاري التنفيذ' ? '#10B981' : '#3B82F6' }}>
+              {item.status === 'قريب' ? 'التحضير للاختبار' : item.status === 'جاري التنفيذ' ? 'استئناف الاختبار' : 'عرض النتائج'}
+            </button>
+          </div>
+        );
+      case 'announcement':
+        return (
+          <div className="item-details">
+            <div className="announcement-content">
+              <p>{item.title}</p>
+              <div className="action-buttons">
+                <button className="view-btn">عرض التفاصيل</button>
+                <button className="download-btn">
+                  <FiDownload /> تحميل المرفقات
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="unified-table-container">
+      <div className="table-header">
+        <h2><FiBook /> المحتوى التعليمي</h2>
+        <div className="table-controls">
+          <div className="tabs">
+            <button 
+              className={`tab-btn ${activeTab === 'all' ? 'active' : ''}`}
+              onClick={() => setActiveTab('all')}
+            >
+              الكل
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'courses' ? 'active' : ''}`}
+              onClick={() => setActiveTab('courses')}
+            >
+              المقررات
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'exams' ? 'active' : ''}`}
+              onClick={() => setActiveTab('exams')}
+            >
+              الاختبارات
+            </button>
+            <button 
+              className={`tab-btn ${activeTab === 'announcements' ? 'active' : ''}`}
+              onClick={() => setActiveTab('announcements')}
+            >
+              الإعلانات
+            </button>
+          </div>
+          <button className="filter-btn">
+            <FiFilter /> ترتيب
+          </button>
+        </div>
+      </div>
+
+      <div className="table-responsive">
+        <table className="unified-table">
+          <thead>
+            <tr>
+              <th onClick={() => requestSort('type')}>
+                النوع {sortConfig.key === 'type' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
+              </th>
+              <th onClick={() => requestSort('name')}>
+                العنوان {sortConfig.key === 'name' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
+              </th>
+              <th onClick={() => requestSort('date')}>
+                التاريخ {sortConfig.key === 'date' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
+              </th>
+              <th onClick={() => requestSort('status')}>
+                الحالة {sortConfig.key === 'status' && (sortConfig.direction === 'asc' ? '↑' : '↓')}
+              </th>
+              <th>الإجراءات</th>
+            </tr>
+          </thead>
+          <tbody>
+            {getSortedData()
+              .filter(item => activeTab === 'all' || item.type === activeTab)
+              .map(item => (
+                <React.Fragment key={`${item.type}-${item.id}`}>
+                  <tr className="main-row">
+                    <td>
+                      <div className="type-cell">
+                        {renderItemIcon(item.type)}
+                        <span className="type-text">
+                          {item.type === 'course' ? 'مقرر' : item.type === 'exam' ? 'اختبار' : 'إعلان'}
+                        </span>
+                      </div>
+                    </td>
+                    <td>
+                      <strong>{item.name || item.title}</strong>
+                      {item.type === 'course' && <small>{item.instructor}</small>}
+                    </td>
+                    <td>
+                      {item.type === 'announcement' 
+                        ? new Date(item.date).toLocaleDateString('ar-EG')
+                        : item.type === 'exam'
+                          ? new Date(item.startTime).toLocaleString('ar-EG')
+                          : 'مستمر'}
+                    </td>
+                    <td>
+                      {renderStatusBadge(item.status)}
+                    </td>
+                    <td>
+                      <button 
+                        className="expand-btn"
+                        onClick={() => toggleRow(`${item.type}-${item.id}`)}
+                      >
+                        {expandedRows.includes(`${item.type}-${item.id}`) ? <FiChevronUp /> : <FiChevronDown />}
+                      </button>
+                    </td>
+                  </tr>
+                  {expandedRows.includes(`${item.type}-${item.id}`) && (
+                    <tr className="details-row">
+                      <td colSpan="5">
+                        {renderItemDetails(item)}
+                      </td>
+                    </tr>
+                  )}
+                </React.Fragment>
+              ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
 
 const TheMain = ({ exams, now }) => {
-  // بيانات البطاقات الإحصائية
-  const statsData = [
-    { 
-      id: 1, 
-      title: "المقررات النشطة", 
-      value: 3, 
-      icon: <RiBook2Line className="stat-icon" />, 
-      color: "#6366f1", 
-      trend: 12,
-      desc: "زيادة 12% عن الشهر الماضي"
-    },
-    { 
-      id: 2, 
-      title: "متوسط الدرجات", 
-      value: 84.5, 
-      unit: "%", 
-      icon: <BsGraphUp className="stat-icon" />, 
-      color: "#10b981", 
-      trend: 2.3,
-      desc: "تحسن بمقدار 2.3%"
-    },
-    { 
-      id: 3, 
-      title: "الاختبارات القادمة", 
-      value: exams.filter(e => e.startTime > now).length, 
-      icon: <RiSurveyLine className="stat-icon" />, 
-      color: "#f59e0b", 
-      trend: -1,
-      desc: "انخفاض اختبار واحد"
-    }
+  const stats = [
+    { id: 1, title: 'ساعات الدراسة', value: '48', change: '+12%', icon: <FiClock />, color: '#6366F1' },
+    { id: 2, title: 'الواجبات المكتملة', value: '24', change: '+5%', icon: <MdOutlineAssignment />, color: '#10B981' },
+    { id: 3, title: 'الاختبارات المحلولة', value: '18', change: '+8%', icon: <MdOutlineQuiz />, color: '#3B82F6' },
+    { id: 4, title: 'المستوى التعليمي', value: 'متقدم', icon: <RiGraduationCapLine />, color: '#F59E0B' }
   ];
 
-  // بيانات الجدول الموحد
-  const tableData = [
-    ...exams.filter(e => e.startTime > now).slice(0, 2).map(exam => ({
-      id: `exam-${exam.id}`,
-      type: "exam",
-      icon: <RiCalendarTodoLine />,
-      title: exam.name,
-      meta: `${exam.type} • ${exam.questions} أسئلة`,
-      course: exam.author,
-      time: exam.startTime,
-      progress: null,
-      action: { label: "بدء الاختبار", color: "#4f46e5", icon: <FiExternalLink /> }
-    })),
-    {
-      id: "alert-1",
-      type: "alert",
-      icon: <FiAlertTriangle />,
-      title: "تم رفع واجب في مادة الفيزياء",
-      meta: "موعد التسليم: غدًا",
-      course: "الفيزياء",
-      time: "منذ ساعتين",
-      progress: null,
-      action: { label: "عرض", color: "#d946ef", icon: <MdOutlineAssignment /> }
-    },
-    {
-      id: "alert-2",
-      type: "alert",
-      icon: <FiAlertTriangle />,
-      title: "تم إعلان نتيجة اختبار اللغة العربية",
-      meta: "الدرجة: 85%",
-      course: "اللغة العربية",
-      time: "منذ يوم",
-      progress: null,
-      action: { label: "عرض", color: "#d946ef", icon: <FiBarChart2 /> }
-    },
-    {
-      id: "course-1",
-      type: "course",
-      icon: <MdOutlineScience />,
-      title: "الفيزياء",
-      meta: "أ. سارة عثمان",
-      course: null,
-      time: "نشط",
-      progress: 80,
-      action: { label: "متابعة", color: "#10b981", icon: <FiCheckCircle /> }
-    },
-    {
-      id: "course-2",
-      type: "course",
-      icon: <MdOutlineCalculate />,
-      title: "الرياضيات",
-      meta: "أ. أحمد علي",
-      course: null,
-      time: "قيد التقدم",
-      progress: 40,
-      action: { label: "متابعة", color: "#10b981", icon: <FiCheckCircle /> }
-    }
+  const courses = [
+    { id: 1, name: 'الرياضيات', progress: 75, instructor: 'أ. أحمد علي', chapters: 8, color: '#6366F1' },
+    { id: 2, name: 'الفيزياء', progress: 60, instructor: 'أ. سارة محمد', chapters: 6, color: '#10B981' },
+    { id: 3, name: 'الكيمياء', progress: 45, instructor: 'د. خالد عبدالله', chapters: 5, color: '#3B82F6' },
+    { id: 4, name: 'الأحياء', progress: 30, instructor: 'د. نوره السعد', chapters: 4, color: '#F59E0B' }
+  ];
+
+  const announcements = [
+    { id: 1, title: 'بدء التسجيل في مسابقة الروبوتات', date: '2023-11-15' },
+    { id: 2, title: 'ورشة عمل عن مهارات الحفظ السريع', date: '2023-11-20' },
+    { id: 3, title: 'تحديث جديد على المنصة التعليمية', date: '2023-11-10' }
   ];
 
   return (
-    <div className="academic-dashboard">
-      {/* بطاقات الإحصائيات المطورة */}
-      <div className="stats-container">
-        {statsData.map(stat => (
-          <div key={stat.id} className="stat-card" style={{ "--accent": stat.color }}>
-            <div className="card-header">
-              <div className="stat-icon-container">
+    <div className="the-main">
+      <div className="glass-header">
+        <div className="header-content">
+          <motion.h1 
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
+          >
+            مرحبًا بك في منصتك التعليمية
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 }}
+          >
+            استعد لتحقيق التميز الأكاديمي
+          </motion.p>
+        </div>
+        <div className="header-stats">
+          {stats.map((stat, index) => (
+            <motion.div 
+              key={stat.id}
+              className="stat-card"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 * index }}
+            >
+              <div className="stat-icon" style={{ color: stat.color }}>
                 {stat.icon}
               </div>
-              <div className="stat-trend" data-trend={stat.trend > 0 ? 'up' : 'down'}>
-                {stat.trend > 0 ? '+' : ''}{stat.trend}%
+              <div className="stat-info">
+                <h3>{stat.value}</h3>
+                <p>{stat.title}</p>
               </div>
-            </div>
-            <div className="card-body">
-              <h3 className="stat-title">{stat.title}</h3>
-              <div className="stat-value">
-                {stat.value}
-                {stat.unit && <span className="unit">{stat.unit}</span>}
-              </div>
-              <p className="stat-desc">{stat.desc}</p>
-            </div>
-            <div className="card-wave"></div>
-          </div>
-        ))}
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-      {/* الجدول التفاعلي */}
-      <div className="academic-table-container">
-        <div className="table-controls">
-          <h2 className="table-title">النشاط الأكاديمي</h2>
-          <div className="table-filters">
-            <button className="filter-btn active">الكل</button>
-            <button className="filter-btn">الاختبارات</button>
-            <button className="filter-btn">التنبيهات</button>
-            <button className="filter-btn">المقررات</button>
+      <UnifiedTable 
+        courses={courses} 
+        exams={exams} 
+        announcements={announcements} 
+        now={now}
+      />
+
+      <div className="progress-section">
+        <div className="section-header">
+          <h2><FiBarChart2 /> تقدمي الدراسي</h2>
+        </div>
+        <div className="progress-container">
+          <div className="progress-chart">
+            <div className="chart-header">
+              <h3>معدل الإنجاز الشهري</h3>
+              <span className="percentage">78%</span>
+            </div>
+            <ProgressRing progress={78} color="#6366F1" size={80} strokeWidth={8} />
+            <div className="chart-stats">
+              <div className="stat-item">
+                <span className="stat-value">92%</span>
+                <span className="stat-label">حضور</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-value">85%</span>
+                <span className="stat-label">واجبات</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-value">76%</span>
+                <span className="stat-label">اختبارات</span>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div className="table-wrapper">
-          <table className="academic-table">
-            <thead>
-              <tr>
-                <th className="type-header">النوع</th>
-                <th className="content-header">المحتوى</th>
-                <th className="meta-header">التفاصيل</th>
-                <th className="status-header">الحالة</th>
-                <th className="action-header"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {tableData.map((item) => (
-                <tr key={item.id} className={`data-row ${item.type}-row`}>
-                  <td className="type-cell">
-                    <div className={`type-indicator ${item.type}`}>
-                      {item.icon}
-                      <span className="type-label">
-                        {item.type === 'exam' && 'اختبار'}
-                        {item.type === 'alert' && 'تنبيه'}
-                        {item.type === 'course' && 'مقرر'}
-                      </span>
-                    </div>
-                  </td>
-                  <td className="content-cell">
-                    <div className="content-wrapper">
-                      <h3 className="item-title">{item.title}</h3>
-                      <p className="item-meta">{item.meta}</p>
-                    </div>
-                  </td>
-                  <td className="meta-cell">
-                    {item.course ? (
-                      <div className="course-tag">
-                        <FiBook className="course-icon"/>
-                        <span>{item.course}</span>
-                      </div>
-                    ) : (
-                      <div className="progress-tracker">
-                        <div className="progress-bar">
-                          <div 
-                            className="progress-fill" 
-                            style={{ width: `${item.progress}%` }}
-                          ></div>
-                        </div>
-                        <span className="progress-value">{item.progress}%</span>
-                      </div>
-                    )}
-                  </td>
-                  <td className="status-cell">
-                    {typeof item.time === 'string' ? (
-                      <span className={`status-badge ${item.time.includes('نشط') ? 'active' : 'pending'}`}>
-                        {item.time}
-                      </span>
-                    ) : (
-                      <div className="time-display">
-                        <span className="date">
-                          {item.time.toLocaleDateString('ar-SA', { weekday: 'short', day: 'numeric', month: 'short' })}
-                        </span>
-                        <span className="time">
-                          {item.time.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' })}
-                        </span>
-                      </div>
-                    )}
-                  </td>
-                  <td className="action-cell">
-                    <div className="action-buttons">
-                      <button 
-                        className="main-action"
-                        style={{ backgroundColor: item.action.color }}
-                      >
-                        {item.action.icon}
-                        {item.action.label}
-                      </button>
-                      <button className="menu-action">
-                        <BsThreeDotsVertical />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="table-footer">
-          <div className="rows-counter">عرض 1-{tableData.length} من {tableData.length}</div>
-          <button className="view-all-btn">
-            عرض الكل
-            <FiChevronRight className="chevron-icon"/>
-          </button>
+          <div className="study-tips">
+            <h3>نصائح للدراسة <BsGraphUp /></h3>
+            <ul>
+              <li>خصص 25 دقيقة للدراسة ثم 5 دقائق راحة</li>
+              <li>راجع الدروس أولاً بأول</li>
+              <li>استخدم الخرائط الذهنية للحفظ</li>
+              <li>حل نماذج الاختبارات السابقة</li>
+            </ul>
+            <button className="help-btn">
+              <FiHelpCircle /> مساعدة دراسية
+            </button>
+          </div>
         </div>
       </div>
     </div>

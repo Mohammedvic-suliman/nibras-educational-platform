@@ -1,0 +1,700 @@
+@use "../../../../../styles/globalVariables" as *;
+
+.attendance-container {
+  padding: 1.5rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: $light-gray;
+  
+  .attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    
+    h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: $primary-color;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      .header-icon {
+        color: $secondary-color;
+      }
+    }
+    
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+      
+      button {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        
+        &.print-btn {
+          background: $white;
+          border: 1px solid $dark-gray;
+          
+          &:hover {
+            background: $light-gray;
+          }
+        }
+        
+        &.download-btn {
+          background: $primary-color;
+          color: $white;
+          border: none;
+          
+          &:hover {
+            background: darken($primary-color, 10%);
+          }
+        }
+      }
+    }
+  }
+  
+  .attendance-filters {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      
+      label {
+        font-weight: 500;
+        color: $dark;
+      }
+      
+      select {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: 1px solid $dark-gray;
+        background: $white;
+        min-width: 150px;
+        cursor: pointer;
+      }
+    }
+  }
+  
+  .attendance-tabs {
+    display: flex;
+    border-bottom: 1px solid $dark-gray;
+    margin-bottom: 1.5rem;
+    
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      transition: all 0.2s ease;
+      
+      &.active {
+        color: $primary-color;
+        font-weight: bold;
+        
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: -1px;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: $primary-gradient;
+          border-radius: 3px 3px 0 0;
+        }
+      }
+      
+      &:hover:not(.active) {
+        background: rgba($primary-color, 0.05);
+      }
+      
+      .tab-icon {
+        font-size: 1rem;
+      }
+    }
+  }
+  
+  .attendance-content {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 1rem;
+    
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: $dark-gray;
+      
+      .empty-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        opacity: 0.5;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+    }
+    
+    .daily-attendance {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .attendance-day {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        transition: all 0.2s ease;
+        
+        &.absent {
+          border-left: 4px solid $error-color;
+        }
+        
+        &.late {
+          border-left: 4px solid #f6c23e;
+        }
+        
+        &.early {
+          border-left: 4px solid #36b9cc;
+        }
+        
+        .day-header {
+          padding: 1rem 1.5rem;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          cursor: pointer;
+          
+          .day-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            
+            .status-indicator {
+              .status-icon {
+                font-size: 1.5rem;
+                
+                &.present {
+                  color: $secondary-color;
+                }
+                
+                &.absent {
+                  color: $error-color;
+                }
+                
+                &.late {
+                  color: #f6c23e;
+                }
+                
+                &.early {
+                  color: #36b9cc;
+                }
+              }
+            }
+            
+            .day-info {
+              h4 {
+                margin: 0;
+                font-size: 1.1rem;
+              }
+              
+              .day-details {
+                display: flex;
+                gap: 1rem;
+                margin-top: 0.25rem;
+                font-size: 0.8rem;
+                color: $dark-gray;
+                flex-wrap: wrap;
+                
+                span {
+                  display: flex;
+                  align-items: center;
+                  gap: 0.25rem;
+                }
+                
+                .status-info {
+                  font-weight: 500;
+                  
+                  .absent & {
+                    color: $error-color;
+                  }
+                  
+                  .late & {
+                    color: #f6c23e;
+                  }
+                  
+                  .early & {
+                    color: #36b9cc;
+                  }
+                }
+              }
+            }
+          }
+          
+          .expand-toggle {
+            color: $dark-gray;
+            transition: transform 0.2s ease;
+          }
+        }
+        
+        .day-details-expanded {
+          padding: 0 1.5rem 1.5rem;
+          border-top: 1px solid $light-gray;
+          
+          .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+            
+            .detail-item {
+              display: flex;
+              flex-direction: column;
+              
+              &.full-width {
+                grid-column: 1 / -1;
+              }
+              
+              .detail-label {
+                font-weight: 500;
+                color: $dark-gray;
+                font-size: 0.9rem;
+              }
+              
+              .detail-value {
+                margin-top: 0.25rem;
+                
+                &.status {
+                  &.present {
+                    color: $secondary-color;
+                  }
+                  
+                  &.absent {
+                    color: $error-color;
+                  }
+                  
+                  &.late {
+                    color: #f6c23e;
+                  }
+                  
+                  &.early {
+                    color: #36b9cc;
+                  }
+                }
+              }
+            }
+          }
+          
+          .absence-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            
+            .justify-btn {
+              padding: 0.5rem 1rem;
+              background: rgba($primary-color, 0.1);
+              color: $primary-color;
+              border: 1px solid rgba($primary-color, 0.3);
+              border-radius: 4px;
+              cursor: pointer;
+              transition: all 0.2s ease;
+              
+              &:hover {
+                background: rgba($primary-color, 0.2);
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    .stats-container {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      
+      .stats-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+        
+        .stat-card {
+          background: $white;
+          border-radius: 8px;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          padding: 1.5rem;
+          text-align: center;
+          
+          .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+          }
+          
+          .stat-label {
+            color: $dark-gray;
+            font-size: 0.9rem;
+          }
+          
+          .stat-trend {
+            margin-top: 0.5rem;
+            font-size: 1.5rem;
+            
+            &.up {
+              color: $secondary-color;
+            }
+            
+            &.down {
+              color: $error-color;
+            }
+          }
+        }
+      }
+      
+      .attendance-chart {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 1.5rem;
+        flex: 1;
+        
+        .chart-placeholder {
+          height: 300px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba($primary-color, 0.05);
+          border-radius: 6px;
+          color: $dark-gray;
+        }
+      }
+    }
+    
+    .alerts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      
+      .alert-item {
+        background: $white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.2s ease;
+        
+        &.absent {
+          border-left: 4px solid $error-color;
+        }
+        
+        &.late {
+          border-left: 4px solid #f6c23e;
+        }
+        
+        &.early {
+          border-left: 4px solid #36b9cc;
+        }
+        
+        &.resolved {
+          opacity: 0.7;
+        }
+        
+        .alert-icon {
+          font-size: 1.5rem;
+          color: $error-color;
+          flex-shrink: 0;
+          
+          .late & {
+            color: #f6c23e;
+          }
+          
+          .early & {
+            color: #36b9cc;
+          }
+        }
+        
+        .alert-content {
+          flex: 1;
+          
+          .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            
+            h4 {
+              margin: 0;
+              font-size: 1rem;
+            }
+            
+            .alert-date {
+              font-size: 0.8rem;
+              color: $dark-gray;
+            }
+          }
+          
+          .alert-details {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: $dark-gray;
+            
+            span {
+              display: flex;
+              align-items: center;
+              gap: 0.25rem;
+            }
+          }
+        }
+        
+        .alert-actions {
+          .resolve-btn {
+            padding: 0.5rem 1rem;
+            background: rgba($secondary-color, 0.1);
+            color: $secondary-color;
+            border: 1px solid rgba($secondary-color, 0.3);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:hover {
+              background: rgba($secondary-color, 0.2);
+            }
+          }
+          
+          .resolved-label {
+            padding: 0.5rem 1rem;
+            background: rgba($secondary-color, 0.1);
+            color: $secondary-color;
+            border-radius: 4px;
+            font-size: 0.8rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// أنماط الوضع الليلي
+.dark-mode {
+  .attendance-container {
+    background-color: $dark-bg-secondary;
+    
+    .attendance-header {
+      h2 {
+        color: $dark-text-primary;
+      }
+      
+      .header-actions {
+        button {
+          &.print-btn {
+            background: $dark-bg-tertiary;
+            border-color: $dark-border-color;
+            color: $dark-text-secondary;
+            
+            &:hover {
+              background: $dark-bg-primary;
+            }
+          }
+          
+          &.download-btn {
+            background: $primary-color;
+            
+            &:hover {
+              background: darken($primary-color, 10%);
+            }
+          }
+        }
+      }
+    }
+    
+    .attendance-filters {
+      .filter-group {
+        label {
+          color: $dark-text-secondary;
+        }
+        
+        select {
+          background: $dark-bg-tertiary;
+          border-color: $dark-border-color;
+          color: $dark-text-secondary;
+        }
+      }
+    }
+    
+    .attendance-tabs {
+      border-bottom-color: $dark-border-color;
+      
+      .tab-btn {
+        color: $dark-text-secondary;
+        
+        &.active {
+          color: $primary-color;
+        }
+        
+        &:hover:not(.active) {
+          background: rgba($primary-color, 0.1);
+        }
+      }
+    }
+    
+    .attendance-content {
+      .empty-state {
+        color: $dark-text-tertiary;
+      }
+      
+      .daily-attendance {
+        .attendance-day {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .day-info {
+            h4 {
+              color: $dark-text-primary;
+            }
+            
+            .day-details {
+              color: $dark-text-tertiary;
+            }
+          }
+          
+          .day-details-expanded {
+            border-top-color: $dark-border-color;
+            
+            .details-grid {
+              .detail-item {
+                .detail-label {
+                  color: $dark-text-tertiary;
+                }
+                
+                .detail-value {
+                  color: $dark-text-secondary;
+                }
+              }
+            }
+            
+            .absence-actions {
+              .justify-btn {
+                background: rgba($primary-color, 0.2);
+                border-color: $dark-border-color;
+                color: $primary-color;
+                
+                &:hover {
+                  background: rgba($primary-color, 0.3);
+                }
+              }
+            }
+          }
+        }
+      }
+      
+      .stats-container {
+        .stats-summary {
+          .stat-card {
+            background: $dark-bg-tertiary;
+            box-shadow: $dark-shadow;
+            
+            .stat-label {
+              color: $dark-text-tertiary;
+            }
+          }
+        }
+        
+        .attendance-chart {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .chart-placeholder {
+            background: rgba($primary-color, 0.1);
+            color: $dark-text-tertiary;
+          }
+        }
+      }
+      
+      .alerts-container {
+        .alert-item {
+          background: $dark-bg-tertiary;
+          box-shadow: $dark-shadow;
+          
+          .alert-content {
+            .alert-header {
+              .alert-date {
+                color: $dark-text-tertiary;
+              }
+            }
+            
+            .alert-details {
+              color: $dark-text-tertiary;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// تصميم متجاوب
+@media (max-width: 768px) {
+  .attendance-container {
+    padding: 1rem;
+    
+    .attendance-header {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+    
+    .attendance-filters {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .attendance-tabs {
+      .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+        
+        .tab-icon {
+          font-size: 0.9rem;
+        }
+      }
+    }
+    
+    .stats-summary {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+}
